@@ -4,7 +4,7 @@ import CoreGraphics
 /// Handles tap detection logic - separated for testability
 class TapDetector {
     let tapTimeThreshold: TimeInterval
-    let tapMovementThreshold: CGFloat
+    let tapMovementThreshold: CGFloat  // Cursor movement in screen points
 
     private var touchStartTime: Date?
     private var touchStartLocation: CGPoint?

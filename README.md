@@ -169,11 +169,10 @@ Values are clamped to 0.1–0.95. Restart the app after using `defaults write`.
 If taps are too sensitive or not sensitive enough, you can adjust the settings:
 
 1. Open `MultitouchManager.swift` in a text editor
-2. Find these lines near the top:
-   ```swift
-   tapTimeThreshold: 0.25,      // How long a tap can be (seconds)
-   tapMovementThreshold: 0.08    // How much finger movement is allowed
-   ```
+2. Find the `TapDetector` initializer near the top. It sets `tapTimeThreshold`
+   to 0.25 seconds. To override the default of 5 screen points, pass
+   `tapMovementThreshold` for cursor movement. Adjust `surfaceMovementThreshold`
+   separately for finger movement on the mouse surface (normalized from 0 to 1).
 3. Make the numbers **smaller** for stricter detection, **larger** for more lenient
 4. Save and run `./build.sh` again
 

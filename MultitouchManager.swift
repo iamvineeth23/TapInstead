@@ -5,7 +5,7 @@ import AppKit
 // Swift wrapper for Multitouch framework
 class MultitouchManager {
     private var devices: [MTDeviceRef] = []
-    private var tapDetector = TapDetector(tapTimeThreshold: 0.25, tapMovementThreshold: 0.08)
+    private var tapDetector = TapDetector(tapTimeThreshold: 0.25)
     private var twoFingerTapDetector = TwoFingerTapDetector(tapTimeThreshold: 0.35, movementThreshold: 0.12)
     private var isEnabled = true
     private var isDragLockAvailable = false
