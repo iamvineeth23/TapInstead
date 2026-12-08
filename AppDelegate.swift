@@ -34,14 +34,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var hasShownAccessibilityInstructions = false
     private weak var dragLockStatusItem: NSMenuItem?
     private var reconnectTimer: Timer?
+    private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupMenuBar()
 
         let workspaceNotifications = NSWorkspace.shared.notificationCenter
-        workspaceNotifications.addObserver(self, selector: #selector(willSleep), name: NSWorkspace.willSleepNotification, object: nil)
-        workspaceNotifications.addObserver(self, selector: #selector(didWake), name: NSWorkspace.didWakeNotification, object: nil)
+        workspaceObservers = [
+            workspaceNotifications.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+                self?.willSleep()
+            },
+            workspaceNotifications.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+                self?.didWake()
+            }
+        ]
         ensureAccessibilityAndStart()
     }
 
@@ -65,33 +72,44 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        NSWorkspace.shared.notificationCenter.removeObserver(self)
-        reconnectTimer?.invalidate()
+        workspaceObservers.forEach { NSWorkspace.shared.notificationCenter.removeObserver($0) }
+        workspaceObservers.removeAll()
+        cancelReconnect()
         multitouchManager?.stop()
         tearDownDragEventTap()
     }
 
-    @objc private func willSleep() {
+    private func willSleep() {
         isSleeping = true
-        reconnectTimer?.invalidate()
-        reconnectTimer = nil
+        cancelReconnect()
         multitouchManager?.stop()
     }
 
-    @objc private func didWake() {
+    private func didWake() {
         isSleeping = false
         if let manager = multitouchManager {
-            retryMultitouchConnection(for: manager)
+            manager.stop()
+            connectMultitouch(for: manager)
         }
     }
 
-    private func retryMultitouchConnection(for manager: MultitouchManager) {
+    private func cancelReconnect() {
         reconnectTimer?.invalidate()
-        // Bluetooth devices may take a few seconds to appear after wake.
-        let deadline = ProcessInfo.processInfo.systemUptime + 10
-        reconnectTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak manager] timer in
-            if manager?.start() != false || ProcessInfo.processInfo.systemUptime >= deadline {
+        reconnectTimer = nil
+    }
+
+    private func connectMultitouch(for manager: MultitouchManager) {
+        cancelReconnect()
+        guard !manager.start() else { return }
+
+        // Keep checking while awake in case the mouse takes longer to reconnect.
+        reconnectTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self, weak manager] timer in
+            guard let self = self else {
                 timer.invalidate()
+                return
+            }
+            if manager?.start() != false {
+                self.cancelReconnect()
             }
         }
     }
@@ -248,8 +266,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.updateDragLockStatus(isLocked: isLocked)
             }
         }
-        if !isSleeping && !manager.start() {
-            retryMultitouchConnection(for: manager)
+        if !isSleeping {
+            connectMultitouch(for: manager)
         }
 
         if !canTransformDragEvents {
