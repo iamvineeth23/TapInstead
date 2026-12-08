@@ -31,9 +31,10 @@ class MultitouchManager {
         MultitouchManager.sharedInstance = self
     }
 
-    func start() {
+    func start() -> Bool {
+        guard devices.isEmpty else { return true }
         guard let deviceList = MTDeviceCreateList() else {
-            return
+            return false
         }
 
         let deviceArray = deviceList.takeRetainedValue() as NSArray
@@ -51,6 +52,7 @@ class MultitouchManager {
                 MTDeviceStart(device, 0)
             }
         }
+        return !devices.isEmpty
     }
 
     func stop() {
@@ -156,26 +158,18 @@ class MultitouchManager {
                     touchStartX = touch.normalized.position.x
                     touchStartY = touch.normalized.position.y
                     tapDetector.touchBegan(at: cgLocation)
-                } else if activeTouch == touch.identifier {
+                } else if activeTouch == touch.identifier && tapDetector.isTracking {
                     // Same touch continuing - check if finger moved too much on surface (scrolling)
                     let deltaX = abs(touch.normalized.position.x - touchStartX)
                     let deltaY = abs(touch.normalized.position.y - touchStartY)
                     let surfaceMovement = max(deltaX, deltaY)
 
                     if surfaceMovement > surfaceMovementThreshold {
-                        // Finger moved too much on surface - likely scrolling, cancel tap
+                        // Reject the tap but keep the contact active until the finger lifts.
+                        // Otherwise the next frame of this swipe can start a new tap.
                         tapDetector.reset()
-                        activeTouch = -1
-                        touchStartX = 0.0
-                        touchStartY = 0.0
                     } else {
-                        // Check cursor movement too (physical mouse movement cancels tap)
-                        let moved = tapDetector.touchMoved(to: cgLocation)
-                        if moved {
-                            activeTouch = -1
-                            touchStartX = 0.0
-                            touchStartY = 0.0
-                        }
+                        _ = tapDetector.touchMoved(to: cgLocation)
                     }
                 }
             }

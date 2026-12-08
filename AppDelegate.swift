@@ -33,10 +33,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var hasRequestedAccessibilityPrompt = false
     private var hasShownAccessibilityInstructions = false
     private weak var dragLockStatusItem: NSMenuItem?
+    private var reconnectTimer: Timer?
+    private var isSleeping = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupMenuBar()
 
+        let workspaceNotifications = NSWorkspace.shared.notificationCenter
+        workspaceNotifications.addObserver(self, selector: #selector(willSleep), name: NSWorkspace.willSleepNotification, object: nil)
+        workspaceNotifications.addObserver(self, selector: #selector(didWake), name: NSWorkspace.didWakeNotification, object: nil)
         ensureAccessibilityAndStart()
     }
 
@@ -60,8 +65,35 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        NSWorkspace.shared.notificationCenter.removeObserver(self)
+        reconnectTimer?.invalidate()
         multitouchManager?.stop()
         tearDownDragEventTap()
+    }
+
+    @objc private func willSleep() {
+        isSleeping = true
+        reconnectTimer?.invalidate()
+        reconnectTimer = nil
+        multitouchManager?.stop()
+    }
+
+    @objc private func didWake() {
+        isSleeping = false
+        if let manager = multitouchManager {
+            retryMultitouchConnection(for: manager)
+        }
+    }
+
+    private func retryMultitouchConnection(for manager: MultitouchManager) {
+        reconnectTimer?.invalidate()
+        // Bluetooth devices may take a few seconds to appear after wake.
+        let deadline = ProcessInfo.processInfo.systemUptime + 10
+        reconnectTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak manager] timer in
+            if manager?.start() != false || ProcessInfo.processInfo.systemUptime >= deadline {
+                timer.invalidate()
+            }
+        }
     }
 
     func setupMenuBar() {
@@ -191,6 +223,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         let canTransformDragEvents = setUpDragEventTap()
         let manager = MultitouchManager()
+        manager.setEnabled(isEnabled)
         manager.setDragLockAvailable(canTransformDragEvents)
         multitouchManager = manager
 
@@ -215,7 +248,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.updateDragLockStatus(isLocked: isLocked)
             }
         }
-        manager.start()
+        if !isSleeping && !manager.start() {
+            retryMultitouchConnection(for: manager)
+        }
 
         if !canTransformDragEvents {
             dragLockStatusItem?.title = "Drag Lock: Unavailable"
