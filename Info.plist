@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>MouseToucher</string>
+    <string>MagicTap</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
@@ -13,7 +13,9 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
-    <string>Mouse Toucher</string>
+    <string>MagicTap</string>
+    <key>CFBundleDisplayName</key>
+    <string>MagicTap</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -29,8 +31,8 @@
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Mouse Toucher needs to monitor mouse events to detect taps on your Magic Mouse.</string>
+    <string>MagicTap needs to monitor mouse events to detect taps on your Magic Mouse.</string>
     <key>NSAccessibilityUsageDescription</key>
-    <string>Mouse Toucher requires accessibility permissions to detect taps on your Magic Mouse and simulate clicks.</string>
+    <string>MagicTap requires accessibility permissions to detect taps on your Magic Mouse and simulate clicks.</string>
 </dict>
 </plist>

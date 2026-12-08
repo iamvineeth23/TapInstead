@@ -33,7 +33,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var hasRequestedAccessibilityPrompt = false
     private var hasShownAccessibilityInstructions = false
     private weak var dragLockStatusItem: NSMenuItem?
-    private var reconnectTimer: Timer?
+    private var deviceRefreshTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
 
@@ -57,7 +57,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         hasShownAccessibilityInstructions = true
         let alert = NSAlert()
         alert.messageText = "Accessibility Permission Required"
-        alert.informativeText = "Mouse Toucher needs accessibility permissions to simulate clicks.\n\nPlease grant permission in:\nSystem Settings > Privacy & Security > Accessibility\n\nAfter enabling, return to Mouse Toucher. The app will begin working as soon as permission is granted."
+        alert.informativeText = "MagicTap needs accessibility permissions to simulate clicks.\n\nPlease grant permission in:\nSystem Settings > Privacy & Security > Accessibility\n\nAfter enabling, return to MagicTap. The app will begin working as soon as permission is granted."
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Open System Settings")
         alert.addButton(withTitle: "Quit")
@@ -74,14 +74,16 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         workspaceObservers.forEach { NSWorkspace.shared.notificationCenter.removeObserver($0) }
         workspaceObservers.removeAll()
-        cancelReconnect()
+        stopDeviceRefresh()
+        multitouchManager?.stopObservingDeviceChanges()
+        multitouchManager?.onDeviceChange = nil
         multitouchManager?.stop()
         tearDownDragEventTap()
     }
 
     private func willSleep() {
         isSleeping = true
-        cancelReconnect()
+        stopDeviceRefresh()
         multitouchManager?.stop()
     }
 
@@ -89,36 +91,37 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         isSleeping = false
         if let manager = multitouchManager {
             manager.stop()
-            connectMultitouch(for: manager)
+            startDeviceRefresh(for: manager)
         }
     }
 
-    private func cancelReconnect() {
-        reconnectTimer?.invalidate()
-        reconnectTimer = nil
+    private func stopDeviceRefresh() {
+        deviceRefreshTimer?.invalidate()
+        deviceRefreshTimer = nil
     }
 
-    private func connectMultitouch(for manager: MultitouchManager) {
-        cancelReconnect()
-        guard !manager.start() else { return }
+    private func startDeviceRefresh(for manager: MultitouchManager, retryInterval: TimeInterval = 2) {
+        stopDeviceRefresh()
+        let isConnected = manager.refreshConnection()
+        // Keep polling as a fallback if IOKit notification registration failed.
+        if isConnected && manager.isObservingDeviceChanges { return }
 
-        // Keep checking while awake in case the mouse takes longer to reconnect.
-        reconnectTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self, weak manager] timer in
-            guard let self = self else {
-                timer.invalidate()
-                return
-            }
-            if manager?.start() != false {
-                self.cancelReconnect()
-            }
+        let interval: TimeInterval = isConnected ? 2 : retryInterval
+        let nextRetryInterval: TimeInterval = isConnected ? 2 : min(retryInterval * 2, 16)
+        let timer = Timer(timeInterval: interval, repeats: false) { [weak self, weak manager] _ in
+            guard let manager = manager else { return }
+            self?.startDeviceRefresh(for: manager, retryInterval: nextRetryInterval)
         }
+        timer.tolerance = 0.5
+        RunLoop.main.add(timer, forMode: .common)
+        deviceRefreshTimer = timer
     }
 
     func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
         if let button = statusItem?.button {
-            button.image = NSImage(systemSymbolName: "computermouse.fill", accessibilityDescription: "Mouse Toucher")
+            button.image = NSImage(systemSymbolName: "computermouse.fill", accessibilityDescription: "MagicTap")
         }
 
         let menu = NSMenu()
@@ -141,9 +144,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(accessibilityItem)
 
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "About Mouse Toucher", action: #selector(showAbout), keyEquivalent: ""))
+        menu.addItem(NSMenuItem(title: "About MagicTap", action: #selector(showAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(NSMenuItem(title: "Quit Mouse Toucher", action: #selector(quit), keyEquivalent: "q"))
+        menu.addItem(NSMenuItem(title: "Quit MagicTap", action: #selector(quit), keyEquivalent: "q"))
 
         statusItem?.menu = menu
     }
@@ -203,7 +206,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func showAbout() {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
         let alert = NSAlert()
-        alert.messageText = "Mouse Toucher"
+        alert.messageText = "MagicTap"
         alert.informativeText = """
         Tap-to-click for Magic Mouse
 
@@ -266,8 +269,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.updateDragLockStatus(isLocked: isLocked)
             }
         }
+        manager.onDeviceChange = { [weak self, weak manager] in
+            guard let self = self, let manager = manager, !self.isSleeping else { return }
+            self.startDeviceRefresh(for: manager)
+        }
+        manager.observeDeviceChanges()
         if !isSleeping {
-            connectMultitouch(for: manager)
+            startDeviceRefresh(for: manager)
         }
 
         if !canTransformDragEvents {

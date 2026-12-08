@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Test runner script for Mouse Toucher
+# Test runner script for MagicTap
 
-echo "=== Mouse Toucher Test Suite ==="
+echo "=== MagicTap Test Suite ==="
 echo ""
 
 # Run tests using Swift Package Manager

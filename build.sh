@@ -1,14 +1,14 @@
 #!/bin/bash
 
-# Build script for Mouse Toucher app (Production)
+# Build script for MagicTap app (Production)
 
-APP_NAME="MouseToucher"
+APP_NAME="MagicTap"
 BUNDLE_ID="com.mousetoucher.app"
 BUILD_DIR="build"
 APP_PATH="$BUILD_DIR/$APP_NAME.app"
 
 echo "=========================================="
-echo "Building Mouse Toucher (Universal Binary)"
+echo "Building MagicTap (Universal Binary)"
 echo "=========================================="
 
 # Clean previous build

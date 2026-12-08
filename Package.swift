@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "MouseToucher",
+    name: "MagicTap",
     platforms: [
         .macOS(.v11)
     ],
@@ -21,7 +21,7 @@ let package = Package(
                 "Tests", "build", "AppDelegate.swift", "MultitouchManager.swift",
                 "Preferences.swift", "main.swift", "MultitouchBridge.h", "Info.plist",
                 "README.md", "TESTING.md", "LICENSE", "mousetoucher-dark.png",
-                "mousetoucher-light.png", "build.sh", "run_tests.sh"
+                "mousetoucher-light.png", "logo.png", "build.sh", "run_tests.sh"
             ],
             sources: ["TapDetector.swift", "TwoFingerTapDetector.swift"]
         ),

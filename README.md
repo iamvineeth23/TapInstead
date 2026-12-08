@@ -1,14 +1,10 @@
-# Mouse Toucher
+# MagicTap
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="mousetoucher-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="mousetoucher-light.png">
-  <img alt="Mouse Toucher Logo" src="mousetoucher-light.png">
-</picture>
+![MagicTap Logo](logo.png)
 
-**Finally, tap-to-click for your Apple Magic Mouse!** (v1.1)
+**Tap-to-click for your Apple Magic Mouse!**
 
-Mouse Toucher brings trackpad-style tap-to-click functionality to the Apple Magic Mouse. Simply tap the left or right side of your mouse surface to click - no more pressing down the button.
+MagicTap brings trackpad-style tap-to-click functionality to the Apple Magic Mouse. Simply tap the left or right side of your mouse surface to click - no more pressing down the button.
 
 ## ✨ Features
 
@@ -29,33 +25,26 @@ Mouse Toucher brings trackpad-style tap-to-click functionality to the Apple Magi
 
 ### Option 1: Use Pre-Built Binary (Recommended)
 
-A universal binary (works on both Apple Silicon and Intel Macs) is included in the `build` folder.
-
-```bash
-# Navigate to the repository
-cd /path/to/mousetoucher-claude
-
-# Copy to Applications
-cp -r build/MouseToucher.app /Applications/
-```
+Download a prebuilt app from [MagicTap Releases](https://github.com/iamvineeth23/MagicTap/releases), unzip it, and move it to Applications. Use the build instructions below to try the current source.
 
 ### Option 2: Build From Source
 
 If you prefer to build it yourself:
 
 ```bash
-cd /path/to/mousetoucher-claude
+git clone https://github.com/iamvineeth23/MagicTap.git
+cd MagicTap
 ./build.sh   # Builds and ad-hoc codesigns the app so Accessibility permissions stick
-cp -r build/MouseToucher.app /Applications/
+cp -r build/MagicTap.app /Applications/
 ```
 
 ### Grant Permissions
 
-1. Open **MouseToucher** from your Applications folder
+1. Open **MagicTap** from your Applications folder
 2. You'll see a permission request - click **"Open System Settings"**
-3. In **Privacy & Security → Accessibility**, enable **MouseToucher** ✓
-   - If the app is missing, click the **+** button and add it from `/Applications/MouseToucher.app`
-4. Return to MouseToucher – it will begin working automatically once the toggle is on (no relaunch needed)
+3. In **Privacy & Security → Accessibility**, enable **MagicTap** ✓
+   - If the app is missing, click the **+** button and add it from `/Applications/MagicTap.app`
+4. Return to MagicTap – it will begin working automatically once the toggle is on (no relaunch needed)
 
 That's it! You'll see a mouse icon in your menu bar.
 
@@ -74,7 +63,7 @@ That's it! You'll see a mouse icon in your menu bar.
 Quickly tap the touch surface with two fingers to hold the primary mouse button down. Move the
 mouse to drag without keeping either finger on the touch surface, then two-finger tap again to
 release. As a safety fallback, a one-finger tap also releases an active drag lock without
-producing another click. Disabling or quitting Mouse Toucher releases it as well.
+producing another click. Disabling or quitting MagicTap releases it as well.
 
 The drag event transformer is enabled only while drag lock is active, so normal pointer movement
 and one-finger tap-to-click do not pass through it.
@@ -97,21 +86,21 @@ Click the mouse icon in your menu bar to:
 
 ## 🔧 Auto-Start on Login (Optional)
 
-To have MouseToucher start automatically when you log in:
+To have MagicTap start automatically when you log in:
 
 1. Open **System Settings**
 2. Go to **General → Login Items**
 3. Click the **+** button
-4. Select **MouseToucher** from your Applications folder
+4. Select **MagicTap** from your Applications folder
 5. Click **Add**
 
-Now MouseToucher will launch every time you start your Mac!
+Now MagicTap will launch every time you start your Mac!
 
 ## ⚠️ Important Information
 
 ### About Private Frameworks
 
-MouseToucher uses Apple's private **MultitouchSupport** framework to detect touches on your Magic Mouse. 
+MagicTap uses Apple's private **MultitouchSupport** framework to detect touches on your Magic Mouse.
 
 **What this means:**
 
@@ -124,7 +113,7 @@ MouseToucher uses Apple's private **MultitouchSupport** framework to detect touc
 
 ### Accessibility Permissions
 
-MouseToucher requires **Accessibility permissions** to:
+MagicTap requires **Accessibility permissions** to:
 
 1. **Detect** when you tap the Magic Mouse surface
 2. **Send** click events to your Mac
@@ -137,8 +126,8 @@ These permissions are granted by you in System Settings and can be revoked at an
 
 **Check permissions:**
 1. Go to **System Settings → Privacy & Security → Accessibility**
-2. Make sure **MouseToucher** is in the list and **checked** ✓
-3. If it disappeared (after rebuilding), click **+** and re-add `/Applications/MouseToucher.app`
+2. Make sure **MagicTap** is in the list and **checked** ✓
+3. If it disappeared (after rebuilding), click **+** and re-add `/Applications/MagicTap.app`
 4. Toggle the checkbox off/on once — the app will detect the change immediately
 
 **Verify Magic Mouse:**
@@ -150,7 +139,7 @@ These permissions are granted by you in System Settings and can be revoked at an
 
 **"App is damaged" error:**
 - This is normal for apps not from the App Store
-- Right-click MouseToucher → **Open** → Click **Open** again in the dialog
+- Right-click MagicTap → **Open** → Click **Open** again in the dialog
 - Or: Go to **System Settings → Privacy & Security** and click **Open Anyway**
 
 ### Adjusting the left/right click boundary
@@ -178,17 +167,17 @@ If taps are too sensitive or not sensitive enough, you can adjust the settings:
 
 ## 🗑️ Uninstalling
 
-To remove MouseToucher:
+To remove MagicTap:
 
 ```bash
 # Remove the app
-rm -rf /Applications/MouseToucher.app
+rm -rf /Applications/MagicTap.app
 
 # Remove from Login Items (if you added it)
-# System Settings → General → Login Items → Remove MouseToucher
+# System Settings → General → Login Items → Remove MagicTap
 
 # Revoke permissions (optional)
-# System Settings → Privacy & Security → Accessibility → Remove MouseToucher
+# System Settings → Privacy & Security → Accessibility → Remove MagicTap
 ```
 
 ## 💬 Feedback & Support
@@ -196,20 +185,16 @@ rm -rf /Applications/MouseToucher.app
 Having issues? Want to suggest a feature?
 
 - **Check** the Troubleshooting section above
-- **Open an issue** on GitHub if you find a bug
-- **Contribute** submit a pull request
+- [Open an issue](https://github.com/iamvineeth23/MagicTap/issues) if you find a bug
+- [Submit a pull request](https://github.com/iamvineeth23/MagicTap/pulls) to contribute
 - **Share** with others who want tap-to-click for Magic Mouse!
 
 ## 🙏 Credits
 
-This was 'vibe coded' using Claude Code (Sonnet 4.5)
+MagicTap was forked from [MouseToucher by slopcore](https://github.com/slopcore/mousetoucher).
 
-Built to solve a frustrating gap in macOS - why doesn't the Magic Mouse have tap-to-click when the trackpad does?
+This was originally 'vibe coded' using Claude Code (Sonnet 4.5) and built to solve a frustrating gap in macOS - why doesn't the Magic Mouse have tap-to-click when the trackpad does?
 
-Thanks to the reverse engineering community for documenting the MultitouchSupport framework, making apps like this possible.
+I have forked it and further added fixes and new features. 
 
 ---
-
-**Enjoy your new tap-to-click Magic Mouse!** 🎉
-
-*Made for Mac users who love the Magic Mouse but wish it had tap-to-click.*

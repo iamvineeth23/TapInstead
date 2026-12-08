@@ -1,15 +1,15 @@
-# Mouse Toucher - Testing Documentation
+# MagicTap - Testing Documentation
 
 ## Overview
 
-This document describes the testing strategy and implementation for the Mouse Toucher application. The test suite ensures the quality and reliability of tap detection, gesture processing, and drag-lock functionality.
+This document describes the testing strategy and implementation for the MagicTap application. The test suite ensures the quality and reliability of tap detection, gesture processing, and drag-lock functionality.
 
 ## Test Architecture
 
 The codebase is structured to isolate core gesture logic for maximum testability:
 
 ```
-MouseToucher/
+MagicTap/
 ├── TapDetector.swift             # Single-finger tap logic (pure Swift, unit-tested)
 ├── TwoFingerTapDetector.swift    # Two-finger tap logic (pure Swift, unit-tested)
 ├── MultitouchManager.swift       # MultitouchSupport bridge & gesture coordinator

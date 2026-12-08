@@ -1,10 +1,22 @@
 import Foundation
 import CoreGraphics
 import AppKit
+import IOKit
 
 // Swift wrapper for Multitouch framework
 class MultitouchManager {
+    private static let serviceClass = "AppleMultitouchDevice"
+    private static var defaultIOKitPort: mach_port_t {
+        if #available(macOS 12, *) {
+            return kIOMainPortDefault
+        }
+        return 0  // A null Mach port selects the IOKit default on macOS 11.
+    }
+
     private var devices: [MTDeviceRef] = []
+    private var externalDeviceIDs: Set<UInt64>?
+    private var notificationPort: IONotificationPortRef?
+    private var deviceNotifications: [io_iterator_t] = []
     private var tapDetector = TapDetector(tapTimeThreshold: 0.25)
     private var twoFingerTapDetector = TwoFingerTapDetector(tapTimeThreshold: 0.35, movementThreshold: 0.12)
     private var isEnabled = true
@@ -25,17 +37,90 @@ class MultitouchManager {
 
     var onClickSynthesized: ((CGPoint, Bool) -> Void)?
     var onDragLockChanged: ((CGPoint, Bool) -> Void)?
+    var onDeviceChange: (() -> Void)?
+    var isObservingDeviceChanges: Bool { notificationPort != nil }
     private(set) var isDragLocked = false
 
     init() {
         MultitouchManager.sharedInstance = self
     }
 
-    func start() -> Bool {
-        guard devices.isEmpty else { return true }
-        guard let deviceList = MTDeviceCreateList() else {
-            return false
+    func observeDeviceChanges() {
+        guard notificationPort == nil, let port = IONotificationPortCreate(Self.defaultIOKitPort) else { return }
+        notificationPort = port
+        let context = Unmanaged.passUnretained(self).toOpaque()
+
+        for notification in [kIOFirstMatchNotification, kIOTerminatedNotification] {
+            var iterator: io_iterator_t = 0
+            let result = IOServiceAddMatchingNotification(
+                port, notification, IOServiceMatching(Self.serviceClass), { context, iterator in
+                    guard let context = context else { return }
+                    let manager = Unmanaged<MultitouchManager>.fromOpaque(context).takeUnretainedValue()
+                    MultitouchManager.drainDeviceNotification(iterator)
+                    manager.onDeviceChange?()
+                }, context, &iterator
+            )
+            guard result == KERN_SUCCESS else {
+                stopObservingDeviceChanges()
+                return
+            }
+            deviceNotifications.append(iterator)
+            // IOKit arms the notification only after its initial iterator is drained.
+            Self.drainDeviceNotification(iterator)
         }
+        IONotificationPortSetDispatchQueue(port, .main)
+    }
+
+    func stopObservingDeviceChanges() {
+        deviceNotifications.forEach { IOObjectRelease($0) }
+        deviceNotifications.removeAll()
+        if let port = notificationPort {
+            IONotificationPortDestroy(port)
+            notificationPort = nil
+        }
+    }
+
+    private static func drainDeviceNotification(_ iterator: io_iterator_t) {
+        while case let service = IOIteratorNext(iterator), service != 0 {
+            IOObjectRelease(service)
+        }
+    }
+
+    func refreshConnection() -> Bool {
+        if let currentIDs = externalMultitouchDeviceIDs() {
+            if let externalDeviceIDs = externalDeviceIDs, externalDeviceIDs != currentIDs {
+                stop()
+            }
+            externalDeviceIDs = currentIDs
+        }
+        start()
+        return !devices.isEmpty
+    }
+
+    private func externalMultitouchDeviceIDs() -> Set<UInt64>? {
+        // The multitouch service is published independently of its mouse input interfaces.
+        var iterator: io_iterator_t = 0
+        let result = IOServiceGetMatchingServices(
+            Self.defaultIOKitPort, IOServiceMatching(Self.serviceClass), &iterator
+        )
+        guard result == KERN_SUCCESS else { return nil }
+        defer { IOObjectRelease(iterator) }
+
+        var ids: Set<UInt64> = []
+        while case let service = IOIteratorNext(iterator), service != 0 {
+            defer { IOObjectRelease(service) }
+            let builtIn = IORegistryEntryCreateCFProperty(service, "MT Built-In" as CFString, nil, 0)
+            if builtIn?.takeRetainedValue() as? Bool == true { continue }
+
+            var id: UInt64 = 0
+            guard IORegistryEntryGetRegistryEntryID(service, &id) == KERN_SUCCESS else { return nil }
+            ids.insert(id)
+        }
+        return IOIteratorIsValid(iterator) != 0 ? ids : nil
+    }
+
+    private func start() {
+        guard devices.isEmpty, let deviceList = MTDeviceCreateList() else { return }
 
         let deviceArray = deviceList.takeRetainedValue() as NSArray
         let count = CFArrayGetCount(deviceArray)
@@ -52,7 +137,6 @@ class MultitouchManager {
                 MTDeviceStart(device, 0)
             }
         }
-        return !devices.isEmpty
     }
 
     func stop() {
