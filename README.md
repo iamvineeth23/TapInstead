@@ -130,6 +130,8 @@ These permissions are granted by you in System Settings and can be revoked at an
 3. If it disappeared (after rebuilding), click **+** and re-add `/Applications/MagicTap.app`
 4. Toggle the checkbox off/on once — the app will detect the change immediately
 
+If you're upgrading from MouseToucher, add and enable MagicTap separately. You can remove the old MouseToucher entry if you no longer use it.
+
 **Verify Magic Mouse:**
 1. Go to **System Settings → Bluetooth**
 2. Your Magic Mouse should show as "Connected"
@@ -148,7 +150,7 @@ Use **Right Click Zone** in the menu bar. If you want a value that isn't offered
 directly and it will show up in the menu:
 
 ```bash
-defaults write com.mousetoucher.app rightClickThreshold 0.75
+defaults write io.github.iamvineeth23.magictap rightClickThreshold 0.75
 ```
 
 Values are clamped to 0.1–0.95. Restart the app after using `defaults write`.

@@ -8,8 +8,7 @@ enum Preferences {
     /// A tap with normalized x above this value is a right click.
     static let defaultRightClickThreshold: Float = 0.6
 
-    /// Values offered in the menu bar. Anything set outside this list (e.g. via
-    /// `defaults write com.mousetoucher.app rightClickThreshold 0.75`) is still honoured.
+    /// Values offered in the menu bar. Custom values set via `defaults write` are also honoured.
     static let rightClickThresholdChoices: [Float] = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
     static let minRightClickThreshold: Float = 0.1
@@ -17,10 +16,13 @@ enum Preferences {
 
     static var rightClickThreshold: Float {
         get {
-            guard UserDefaults.standard.object(forKey: rightClickThresholdKey) != nil else {
-                return defaultRightClickThreshold
+            let defaults = UserDefaults.standard
+            if defaults.object(forKey: rightClickThresholdKey) != nil {
+                return clamp(defaults.float(forKey: rightClickThresholdKey))
             }
-            return clamp(UserDefaults.standard.float(forKey: rightClickThresholdKey))
+            // Read the old click zone until one is saved under MagicTap's bundle identifier.
+            let legacyValue = defaults.persistentDomain(forName: "com.mousetoucher.app")?[rightClickThresholdKey]
+            return clamp((legacyValue as? NSNumber)?.floatValue ?? defaultRightClickThreshold)
         }
         set {
             UserDefaults.standard.set(clamp(newValue), forKey: rightClickThresholdKey)

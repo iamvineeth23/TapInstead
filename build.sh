@@ -3,7 +3,6 @@
 # Build script for MagicTap app (Production)
 
 APP_NAME="MagicTap"
-BUNDLE_ID="com.mousetoucher.app"
 BUILD_DIR="build"
 APP_PATH="$BUILD_DIR/$APP_NAME.app"
 
@@ -80,6 +79,19 @@ rm "$BUILD_DIR/${APP_NAME}_arm64" "$BUILD_DIR/${APP_NAME}_x86_64"
 
 # Copy Info.plist
 cp Info.plist "$APP_PATH/Contents/"
+
+# Crop the artwork above the wordmark in logo.png before signing.
+echo "🎨 Creating app icon..."
+if ! (
+    ICON_DIR=$(mktemp -d) || exit 1
+    trap 'rm -rf "$ICON_DIR"' EXIT
+    sips -c 876 876 --cropOffset 96 182 logo.png --out "$ICON_DIR/icon.png" >/dev/null &&
+        sips -z 512 512 -s format icns "$ICON_DIR/icon.png" \
+            --out "$APP_PATH/Contents/Resources/AppIcon.icns" >/dev/null
+); then
+    echo "❌ Failed to create the app icon from logo.png!"
+    exit 1
+fi
 
 # Ad-hoc sign the app bundle so macOS Accessibility permissions persist
 echo "[34m[1m[0m"
