@@ -36,6 +36,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var deviceRefreshTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
+    private var tapClickGeneration = 0
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupMenuBar()
@@ -72,6 +73,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        tapClickGeneration += 1
         workspaceObservers.forEach { NSWorkspace.shared.notificationCenter.removeObserver($0) }
         workspaceObservers.removeAll()
         stopDeviceRefresh()
@@ -83,6 +85,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func willSleep() {
         isSleeping = true
+        tapClickGeneration += 1
         stopDeviceRefresh()
         multitouchManager?.stop()
     }
@@ -153,6 +156,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func toggleEnabled() {
         isEnabled.toggle()
+        tapClickGeneration += 1
         if let menu = statusItem?.menu,
            let item = menu.items.first {
             item.state = isEnabled ? .on : .off
@@ -248,14 +252,15 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         manager.setDragLockAvailable(canTransformDragEvents)
         multitouchManager = manager
 
-        manager.onClickSynthesized = { [weak self] location, isRightClick in
-            self?.synthesizeClick(at: location, isRightClick: isRightClick)
+        manager.onTapCandidate = { [weak self] location, isRightClick in
+            self?.queueTapClick(at: location, isRightClick: isRightClick)
         }
         manager.onDragLockChanged = { [weak self] location, isLocked in
             guard let self = self else { return }
 
             DispatchQueue.main.async { [weak self] in
                 guard let self = self else { return }
+                self.tapClickGeneration += 1
 
                 // Enable the transformer before mouse-down, and disable it only after mouse-up.
                 // It is therefore absent from the normal one-finger click path.
@@ -380,6 +385,27 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             return true
         }
         return matchingDisplayCount > 0
+    }
+
+    private func queueTapClick(at location: CGPoint, isRightClick: Bool) {
+        let sessionScrollCount = CGEventSource.counterForEventType(.combinedSessionState, eventType: .scrollWheel)
+        let hardwareScrollCount = CGEventSource.counterForEventType(.hidSystemState, eventType: .scrollWheel)
+        let timeSinceSessionScroll = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .scrollWheel)
+        let timeSinceHardwareScroll = CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .scrollWheel)
+        guard min(timeSinceSessionScroll, timeSinceHardwareScroll) >= 0.12 else { return }
+
+        // Quartz can post the scroll event after MultitouchSupport reports finger lift.
+        let deadline = DispatchTime.now() + .milliseconds(80)
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.isEnabled, !self.isSleeping else { return }
+            let generation = self.tapClickGeneration
+            DispatchQueue.main.asyncAfter(deadline: deadline) { [weak self] in
+                guard let self = self, generation == self.tapClickGeneration,
+                      CGEventSource.counterForEventType(.combinedSessionState, eventType: .scrollWheel) == sessionScrollCount,
+                      CGEventSource.counterForEventType(.hidSystemState, eventType: .scrollWheel) == hardwareScrollCount else { return }
+                self.synthesizeClick(at: location, isRightClick: isRightClick)
+            }
+        }
     }
 
     func synthesizeClick(at location: CGPoint, isRightClick: Bool) {

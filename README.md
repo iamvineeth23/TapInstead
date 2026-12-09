@@ -79,7 +79,7 @@ Download a fresh copy from [MagicTap Releases](https://github.com/iamvineeth23/M
 
 ### Adjusting tap sensitivity in source
 
-In [MultitouchManager.swift](Sources/MagicTap/MultitouchManager.swift), adjust `tapTimeThreshold` for tap duration (default 0.25 seconds) or pass `tapMovementThreshold` for cursor movement (default 5 screen points). The separate `surfaceMovementThreshold` controls finger movement on a normalized 0–1 scale. Smaller values make detection stricter. Run `./build.sh` after changing the thresholds.
+In [MultitouchManager.swift](Sources/MagicTap/MultitouchManager.swift), adjust `tapTimeThreshold` for tap duration (default 0.25 seconds) or pass `tapMovementThreshold` for cursor movement (default 5 screen points). The separate `surfaceMovementThreshold` limits finger displacement on the mouse surface (default 0.045 on a normalized 0–1 scale). Smaller values make detection stricter. Run `./build.sh` after changing the thresholds.
 
 ## Uninstallation
 

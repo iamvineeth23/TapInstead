@@ -24,7 +24,11 @@ class MultitouchManager {
     private var activeTouch: Int32 = -1
     private var touchStartX: Float = 0.0
     private var touchStartY: Float = 0.0
-    private var surfaceMovementThreshold: Float = 0.15  // Max finger movement on surface (0-1 scale)
+    private let surfaceMovementThreshold: Float = 0.045  // Max finger displacement in normalized surface units
+    private let scrollQuietInterval: TimeInterval = 0.12
+    private var touchStartTimestamp: TimeInterval = 0
+    private var touchIsSwipe = false
+    private var lastSwipeEndTimestamp: TimeInterval?
 
     /// Taps with a normalized x above this are right clicks. Configurable from the menu bar.
     var rightClickThreshold: Float = Preferences.rightClickThreshold {
@@ -35,7 +39,7 @@ class MultitouchManager {
 
     fileprivate static var sharedInstance: MultitouchManager?
 
-    var onClickSynthesized: ((CGPoint, Bool) -> Void)?
+    var onTapCandidate: ((CGPoint, Bool) -> Void)?
     var onDragLockChanged: ((CGPoint, Bool) -> Void)?
     var onDeviceChange: (() -> Void)?
     var isObservingDeviceChanges: Bool { notificationPort != nil }
@@ -165,14 +169,14 @@ class MultitouchManager {
         isDragLockAvailable = available
     }
 
-    func processTouches(_ touches: UnsafeMutablePointer<MTTouch>, numTouches: Int, timestamp: Double) {
+    func processTouches(_ touches: UnsafePointer<MTTouch>?, numTouches: Int, timestamp: Double) {
         guard isEnabled else { return }
 
-        // The callback comes from a private framework; don't trust a negative count.
-        guard numTouches >= 0 else { return }
+        // A lift can arrive as an empty frame with no touch buffer.
+        guard numTouches >= 0, numTouches == 0 || touches != nil else { return }
+        let frame = UnsafeBufferPointer(start: touches, count: numTouches)
 
-        let surfaceTouches = (0..<numTouches).map { index in
-            let touch = touches[index]
+        let surfaceTouches = frame.map { touch in
             return SurfaceTouch(
                 identifier: touch.identifier,
                 position: CGPoint(
@@ -208,53 +212,53 @@ class MultitouchManager {
         }
 
         if numTouches == 0 {
-            if activeTouch != -1 {
-                // Get cursor position directly from CGEvent (already in correct coordinate space)
-                let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
-
-                if isDragLocked {
-                    // Fallback release: a clean one-finger tap releases an active drag lock without
-                    // producing another click. Moving the mouse or resting a finger while dragging
-                    // is not a tap and will not release the lock.
-                    if tapDetector.touchEnded(at: cgLocation) != nil {
-                        releaseDragLock()
-                    }
-                } else if let tapLocation = tapDetector.touchEnded(at: cgLocation) {
-                    let isRightClick = touchStartX > rightClickThreshold
-                    onClickSynthesized?(tapLocation, isRightClick)
-                }
-                activeTouch = -1
-                touchStartX = 0.0
-                touchStartY = 0.0
+            guard activeTouch != -1 else { return }
+            defer { cancelSingleTouchTracking() }
+            if touchIsSwipe {
+                lastSwipeEndTimestamp = timestamp
+                return
             }
+
+            let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
+            guard let tapLocation = tapDetector.touchEnded(at: cgLocation) else { return }
+            if isDragLocked {
+                releaseDragLock()
+                return
+            }
+
+            // A quick retouch can be part of the same scroll even when it barely moves.
+            if let lastSwipeEndTimestamp = lastSwipeEndTimestamp,
+               (0..<scrollQuietInterval).contains(touchStartTimestamp - lastSwipeEndTimestamp) {
+                return
+            }
+            onTapCandidate?(tapLocation, touchStartX > rightClickThreshold)
             return
         }
 
         if numTouches == 1 {
-            let touch = touches[0]
+            let touch = frame[0]
+            // Make-touch and touching frames can start a tap. Break-touch frames
+            // can still report movement, but out-of-range frames cannot start one.
+            guard (3...5).contains(touch.state) else { return }
             // Get cursor position directly from CGEvent (already in correct coordinate space)
             let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
 
-            if touch.state == 4 || touch.state == 7 {
-                if activeTouch == -1 {
-                    // New touch started - record starting position on surface
-                    activeTouch = touch.identifier
-                    touchStartX = touch.normalized.position.x
-                    touchStartY = touch.normalized.position.y
-                    tapDetector.touchBegan(at: cgLocation)
-                } else if activeTouch == touch.identifier && tapDetector.isTracking {
-                    // Same touch continuing - check if finger moved too much on surface (scrolling)
-                    let deltaX = abs(touch.normalized.position.x - touchStartX)
-                    let deltaY = abs(touch.normalized.position.y - touchStartY)
-                    let surfaceMovement = max(deltaX, deltaY)
-
-                    if surfaceMovement > surfaceMovementThreshold {
-                        // Reject the tap but keep the contact active until the finger lifts.
-                        // Otherwise the next frame of this swipe can start a new tap.
-                        tapDetector.reset()
-                    } else {
-                        _ = tapDetector.touchMoved(to: cgLocation)
-                    }
+            if activeTouch == -1 {
+                guard touch.state != 5 else { return }
+                activeTouch = touch.identifier
+                touchStartTimestamp = timestamp
+                touchStartX = touch.normalized.position.x
+                touchStartY = touch.normalized.position.y
+                tapDetector.touchBegan(at: cgLocation)
+            } else if activeTouch == touch.identifier && !touchIsSwipe {
+                let deltaX = touch.normalized.position.x - touchStartX
+                let deltaY = touch.normalized.position.y - touchStartY
+                if hypot(deltaX, deltaY) > surfaceMovementThreshold {
+                    // Keep the rejected contact active until lift-off.
+                    touchIsSwipe = true
+                    tapDetector.reset()
+                } else {
+                    _ = tapDetector.touchMoved(to: cgLocation)
                 }
             }
         } else if numTouches > 1 {
@@ -278,6 +282,7 @@ class MultitouchManager {
     private func resetTouchTracking() {
         twoFingerTapDetector.reset()
         cancelSingleTouchTracking()
+        lastSwipeEndTimestamp = nil
     }
 
     private func cancelSingleTouchTracking() {
@@ -285,6 +290,7 @@ class MultitouchManager {
         activeTouch = -1
         touchStartX = 0.0
         touchStartY = 0.0
+        touchIsSwipe = false
     }
 
     deinit {
@@ -293,8 +299,8 @@ class MultitouchManager {
 }
 
 private func touchCallback(device: Int32, touches: UnsafeMutablePointer<MTTouch>?, numTouches: Int32, timestamp: Double, frame: Int32) -> Int32 {
-    if let manager = MultitouchManager.sharedInstance, let touches = touches {
-        manager.processTouches(touches, numTouches: Int(numTouches), timestamp: timestamp)
-    }
+    MultitouchManager.sharedInstance?.processTouches(
+        touches.map { UnsafePointer($0) }, numTouches: Int(numTouches), timestamp: timestamp
+    )
     return 0
 }

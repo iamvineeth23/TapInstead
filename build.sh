@@ -73,18 +73,11 @@ rm "$BUILD_DIR/${APP_NAME}_arm64" "$BUILD_DIR/${APP_NAME}_x86_64"
 # Copy Info.plist
 cp "$RESOURCE_DIR/Info.plist" "$APP_PATH/Contents/"
 
-# Crop the artwork above the wordmark in logo.png before signing.
+# Package the rounded icon artwork aligned to the macOS icon grid.
 echo "🎨 Creating app icon..."
-if ! (
-    ICON_DIR=$(mktemp -d) || exit 1
-    trap 'rm -rf "$ICON_DIR"' EXIT
-    sips -c 876 876 --cropOffset 96 182 "$RESOURCE_DIR/logo.png" --out "$ICON_DIR/icon.png" >/dev/null &&
-        # Fit the artwork within the macOS icon grid so the system can use it without a tile.
-        sips -p 1054 1054 "$ICON_DIR/icon.png" --out "$ICON_DIR/padded.png" >/dev/null &&
-        sips -z 512 512 -s format icns "$ICON_DIR/padded.png" \
-            --out "$APP_PATH/Contents/Resources/AppIcon.icns" >/dev/null
-); then
-    echo "❌ Failed to create the app icon from logo.png!"
+if ! sips -z 512 512 -s format icns "$RESOURCE_DIR/AppIcon.png" \
+    --out "$APP_PATH/Contents/Resources/AppIcon.icns" >/dev/null; then
+    echo "❌ Failed to create the app icon from AppIcon.png!"
     exit 1
 fi
 
