@@ -14,7 +14,7 @@ MagicTap is a macOS menu bar utility that adds tap-to-click and drag lock to the
 
 ### Download a release
 
-Download the app from [MagicTap Releases](https://github.com/iamvineeth23/MagicTap/releases), unzip it, and move `MagicTap.app` to **Applications**.
+Download `MagicTap.dmg` from [MagicTap Releases](https://github.com/iamvineeth23/MagicTap/releases), open it, and move `MagicTap.app` to **Applications**. The release also includes a source archive, `MagicTap-macOS.zip`.
 
 ### Build from source
 
