@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Test runner script for MagicTap
+# Test runner script for TapInstead
 
-echo "=== MagicTap Test Suite ==="
+echo "=== TapInstead Test Suite ==="
 echo ""
 
 # Run tests using Swift Package Manager

@@ -1,8 +1,8 @@
-# MagicTap - Testing Documentation
+# TapInstead - Testing Documentation
 
 ## Overview
 
-This document describes the testing strategy and implementation for the MagicTap application. The test suite ensures the quality and reliability of tap detection, gesture processing, and drag-lock functionality.
+This document describes the testing strategy and implementation for the TapInstead application. The test suite ensures the quality and reliability of tap detection, gesture processing, and drag-lock functionality.
 
 ## Test Architecture
 
@@ -10,10 +10,10 @@ The codebase is structured to isolate core gesture logic for maximum testability
 
 ```
 Sources/
-├── MagicTap/                     # App lifecycle, multitouch bridge, and settings
-└── MouseToucherLib/              # Single- and two-finger gesture detectors
+├── TapInstead/                     # App lifecycle, multitouch bridge, and settings
+└── TapInsteadLib/              # Single- and two-finger gesture detectors
 Tests/
-└── MouseToucherTests/            # 30 gesture unit tests
+└── TapInsteadTests/            # 30 gesture unit tests
 ```
 
 The pure-logic components (`TapDetector` and `TwoFingerTapDetector`) run independently of system event taps and private frameworks, allowing instant, deterministic unit testing via Swift Package Manager.

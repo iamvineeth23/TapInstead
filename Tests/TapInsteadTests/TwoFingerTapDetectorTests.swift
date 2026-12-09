@@ -1,7 +1,7 @@
 import XCTest
 import CoreGraphics
 
-@testable import MouseToucherLib
+@testable import TapInsteadLib
 
 final class TwoFingerTapDetectorTests: XCTestCase {
     private var detector: TwoFingerTapDetector!

@@ -2,21 +2,21 @@
 import PackageDescription
 
 let package = Package(
-    name: "MagicTap",
+    name: "TapInstead",
     platforms: [
         .macOS(.v11)
     ],
     products: [
         .library(
-            name: "MouseToucherLib",
-            targets: ["MouseToucherLib"]
+            name: "TapInsteadLib",
+            targets: ["TapInsteadLib"]
         )
     ],
     targets: [
-        .target(name: "MouseToucherLib"),
+        .target(name: "TapInsteadLib"),
         .testTarget(
-            name: "MouseToucherTests",
-            dependencies: ["MouseToucherLib"]
+            name: "TapInsteadTests",
+            dependencies: ["TapInsteadLib"]
         )
     ]
 )

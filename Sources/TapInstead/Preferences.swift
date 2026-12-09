@@ -20,8 +20,9 @@ enum Preferences {
             if defaults.object(forKey: rightClickThresholdKey) != nil {
                 return clamp(defaults.float(forKey: rightClickThresholdKey))
             }
-            // Read the old click zone until one is saved under MagicTap's bundle identifier.
-            let legacyValue = defaults.persistentDomain(forName: "com.mousetoucher.app")?[rightClickThresholdKey]
+            // Keep the most recent legacy setting until the user saves one in TapInstead.
+            let legacyValue = defaults.persistentDomain(forName: "io.github.iamvineeth23.magictap")?[rightClickThresholdKey]
+                ?? defaults.persistentDomain(forName: "com.mousetoucher.app")?[rightClickThresholdKey]
             return clamp((legacyValue as? NSNumber)?.floatValue ?? defaultRightClickThreshold)
         }
         set {

@@ -1,16 +1,21 @@
 #!/bin/bash
 
-# Build script for MagicTap app (Production)
+# Build script for TapInstead app (Production)
 
-APP_NAME="MagicTap"
-APP_SOURCES="Sources/MagicTap"
-GESTURE_SOURCES="Sources/MouseToucherLib"
+if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--dmg" ]; }; then
+    echo "Usage: $0 [--dmg]" >&2
+    exit 2
+fi
+
+APP_NAME="TapInstead"
+APP_SOURCES="Sources/TapInstead"
+GESTURE_SOURCES="Sources/TapInsteadLib"
 RESOURCE_DIR="Resources"
 BUILD_DIR="build"
 APP_PATH="$BUILD_DIR/$APP_NAME.app"
 
 echo "=========================================="
-echo "Building MagicTap (Universal Binary)"
+echo "Building TapInstead (Universal Binary)"
 echo "=========================================="
 
 # Clean previous build
@@ -100,6 +105,25 @@ echo ""
 echo "App location: $APP_PATH"
 echo "Architectures: arm64 (Apple Silicon) + x86_64 (Intel)"
 echo ""
+if [ "${1:-}" = "--dmg" ]; then
+    DMG_PATH="$BUILD_DIR/$APP_NAME.dmg"
+    DMG_WORK_DIR=$(mktemp -d "$BUILD_DIR/.dmg.XXXXXX") || exit 1
+    trap 'rm -rf "$DMG_WORK_DIR"' EXIT
+
+    echo "Creating disk image..."
+    if ! mkdir "$DMG_WORK_DIR/image" ||
+        ! ditto "$APP_PATH" "$DMG_WORK_DIR/image/$APP_NAME.app" ||
+        ! hdiutil create -volname "$APP_NAME" -srcfolder "$DMG_WORK_DIR/image" \
+            -format UDZO "$DMG_WORK_DIR/$APP_NAME.dmg" ||
+        ! mv -f "$DMG_WORK_DIR/$APP_NAME.dmg" "$DMG_PATH"; then
+        echo "Failed to create $DMG_PATH" >&2
+        exit 1
+    fi
+
+    echo "DMG location: $DMG_PATH"
+    echo ""
+fi
+
 echo "To run the app:"
 echo "  open $APP_PATH"
 echo ""
