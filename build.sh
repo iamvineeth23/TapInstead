@@ -86,7 +86,9 @@ if ! (
     ICON_DIR=$(mktemp -d) || exit 1
     trap 'rm -rf "$ICON_DIR"' EXIT
     sips -c 876 876 --cropOffset 96 182 logo.png --out "$ICON_DIR/icon.png" >/dev/null &&
-        sips -z 512 512 -s format icns "$ICON_DIR/icon.png" \
+        # Fit the artwork within the macOS icon grid so the system can use it without a tile.
+        sips -p 1054 1054 "$ICON_DIR/icon.png" --out "$ICON_DIR/padded.png" >/dev/null &&
+        sips -z 512 512 -s format icns "$ICON_DIR/padded.png" \
             --out "$APP_PATH/Contents/Resources/AppIcon.icns" >/dev/null
 ); then
     echo "❌ Failed to create the app icon from logo.png!"
