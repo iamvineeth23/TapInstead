@@ -14,7 +14,7 @@ TapInstead is a macOS menu bar utility that adds tap-to-click and drag lock to t
 
 ### Download a release
 
-Download `TapInstead.dmg` from [TapInstead Releases](https://github.com/iamvineeth23/TapInstead/releases), open it, and move `TapInstead.app` to **Applications**. The release also includes a source archive, `TapInstead-macOS.zip`.
+Download `TapInstead.dmg` from [TapInstead Releases](https://github.com/iamvineeth23/TapInstead/releases), open it, and drag `TapInstead.app` onto the **Applications** shortcut. The release also includes a source archive, `TapInstead-macOS.zip`.
 
 ### Build from source
 
@@ -27,7 +27,15 @@ cd TapInstead
 cp -r build/TapInstead.app /Applications/
 ```
 
-Run `./build.sh --dmg` to also create `build/TapInstead.dmg`. Open it with `open build/TapInstead.dmg` to preview the same disk image layout used for GitHub releases.
+To preview the GitHub release disk image locally, install the DMG builder in a virtual environment and build the image.
+
+```bash
+python3 -m venv build/dmg-tools
+source build/dmg-tools/bin/activate
+python -m pip install dmgbuild==1.6.5
+./build.sh --dmg
+open build/TapInstead.dmg
+```
 
 See the [testing guide](docs/TESTING.md) to run the test suite.
 

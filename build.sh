@@ -7,6 +7,11 @@ if [ "$#" -gt 1 ] || { [ "$#" -eq 1 ] && [ "$1" != "--dmg" ]; }; then
     exit 2
 fi
 
+if [ "${1:-}" = "--dmg" ] && ! command -v dmgbuild >/dev/null; then
+    echo "Install the DMG builder with: python3 -m pip install dmgbuild==1.6.5" >&2
+    exit 1
+fi
+
 APP_NAME="TapInstead"
 APP_SOURCES="Sources/TapInstead"
 GESTURE_SOURCES="Sources/TapInsteadLib"
@@ -111,10 +116,8 @@ if [ "${1:-}" = "--dmg" ]; then
     trap 'rm -rf "$DMG_WORK_DIR"' EXIT
 
     echo "Creating disk image..."
-    if ! mkdir "$DMG_WORK_DIR/image" ||
-        ! ditto "$APP_PATH" "$DMG_WORK_DIR/image/$APP_NAME.app" ||
-        ! hdiutil create -volname "$APP_NAME" -srcfolder "$DMG_WORK_DIR/image" \
-            -format UDZO "$DMG_WORK_DIR/$APP_NAME.dmg" ||
+    if ! dmgbuild -s "$RESOURCE_DIR/dmg-settings.py" -D "app=$APP_PATH" \
+        "$APP_NAME" "$DMG_WORK_DIR/$APP_NAME.dmg" ||
         ! mv -f "$DMG_WORK_DIR/$APP_NAME.dmg" "$DMG_PATH"; then
         echo "Failed to create $DMG_PATH" >&2
         exit 1
