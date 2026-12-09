@@ -1,204 +1,96 @@
 # MagicTap
 
-![MagicTap Logo](Resources/logo.png)
+![MagicTap logo](Resources/logo.png)
 
-**Tap-to-click for your Apple Magic Mouse!**
+MagicTap is a macOS menu bar utility that adds tap-to-click and drag lock to the Apple Magic Mouse. Tap the left side for a primary click, tap the right side for a secondary click, or tap with two fingers to toggle drag lock. The physical mouse button remains available.
 
-MagicTap brings trackpad-style tap-to-click functionality to the Apple Magic Mouse. Simply tap the left or right side of your mouse surface to click - no more pressing down the button.
+## Requirements
 
-## ✨ Features
+- macOS 11 (Big Sur) or later
+- A first- or second-generation Apple Magic Mouse connected via Bluetooth
+- Accessibility permission for MagicTap to send mouse events
 
-- 🖱️ **Tap left side** for left-click
-- 🖱️ **Tap right side** for right-click
-- ✌️ **Two-finger tap** to lock/unlock dragging
-- ⚡ **Fast & responsive** - no noticeable delay
-- 🎯 **Easy toggle** on/off from the menu bar
-- 🔒 **Privacy-focused** - runs entirely on your Mac, no network access
+## Installation
 
-## 📋 Requirements
+### Download a release
 
-- macOS 11.0 (Big Sur) or later
-- Apple Magic Mouse (1st or 2nd generation)
-- Your Magic Mouse must be connected via Bluetooth
+Download the app from [MagicTap Releases](https://github.com/iamvineeth23/MagicTap/releases), unzip it, and move `MagicTap.app` to **Applications**.
 
-## 🚀 Installation
+### Build from source
 
-### Option 1: Use Pre-Built Binary (Recommended)
-
-Download a prebuilt app from [MagicTap Releases](https://github.com/iamvineeth23/MagicTap/releases), unzip it, and move it to Applications. Use the build instructions below to try the current source.
-
-### Option 2: Build From Source
-
-If you prefer to build it yourself:
+The build requires the macOS command-line developer tools. It produces an ad-hoc-signed universal app for Apple Silicon and Intel Macs.
 
 ```bash
 git clone https://github.com/iamvineeth23/MagicTap.git
 cd MagicTap
-./build.sh   # Builds and ad-hoc codesigns the app so Accessibility permissions stick
+./build.sh
 cp -r build/MagicTap.app /Applications/
 ```
 
 See the [testing guide](docs/TESTING.md) to run the test suite.
 
-### Grant Permissions
+### Grant permission
 
-1. Open **MagicTap** from your Applications folder
-2. You'll see a permission request - click **"Open System Settings"**
-3. In **Privacy & Security → Accessibility**, enable **MagicTap** ✓
-   - If the app is missing, click the **+** button and add it from `/Applications/MagicTap.app`
-4. Return to MagicTap – it will begin working automatically once the toggle is on (no relaunch needed)
+1. Open **MagicTap** from **Applications** and follow the macOS permission prompt.
+2. In **System Settings → Privacy & Security**, enable **MagicTap** under **Device Control and Data Access** or **Accessibility**, depending on your macOS version.
+3. If MagicTap is missing from the list, click **+** and select `/Applications/MagicTap.app`.
 
-That's it! You'll see a mouse icon in your menu bar.
+The app appears as a mouse icon in the menu bar and starts handling taps when permission is granted.
 
-## 📖 How to Use
+## Usage
 
-### Basic Usage
+Use the menu bar icon to toggle **Tap to Click**, view the drag-lock status, adjust the **Right Click Zone**, or quit the app.
 
-1. Look for the **mouse icon** 🖱️ in your menu bar (top-right of screen)
-2. **Tap anywhere** on your Magic Mouse surface to click
-   - Tap **left side** = normal click
-   - Tap **right side** = right-click (context menu)
-3. You can still click the mouse button normally - tapping is just an additional way to click
+### Drag lock
 
-### Drag Lock
+Tap with two fingers to hold down the primary mouse button, then move the mouse to drag. Tap with two fingers again to release. A one-finger tap also releases an active drag lock without sending another click. Turning off tap-to-click or quitting MagicTap releases the button as well.
 
-Quickly tap the touch surface with two fingers to hold the primary mouse button down. Move the
-mouse to drag without keeping either finger on the touch surface, then two-finger tap again to
-release. As a safety fallback, a one-finger tap also releases an active drag lock without
-producing another click. Disabling or quitting MagicTap releases it as well.
+### Right-click zone
 
-The drag event transformer is enabled only while drag lock is active, so normal pointer movement
-and one-finger tap-to-click do not pass through it.
+The right-click zone starts 60% of the way across the mouse by default. Choose a starting point from 40% to 90% in the **Right Click Zone** menu. MagicTap remembers the setting between launches.
 
-### Menu Bar Controls
-
-Click the mouse icon in your menu bar to:
-
-- **Enable/Disable** tap-to-click (checkmark shows when enabled)
-- **View drag-lock state** – the status changes between Locked and Unlocked
-- **Right Click Zone** – choose where the right-click half of the mouse begins (40%–90% across the surface; default 60%). The choice is remembered between launches.
-- **View About** information
-- **Quit** the app
-
-### Tips
-
-- 💡 Keep your taps **quick and light** for best results
-- 💡 The dividing line between left/right is roughly in the center of the mouse
-- 💡 To disable temporarily, click the menu bar icon and toggle it off
-
-## 🔧 Auto-Start on Login (Optional)
-
-To have MagicTap start automatically when you log in:
-
-1. Open **System Settings**
-2. Go to **General → Login Items**
-3. Click the **+** button
-4. Select **MagicTap** from your Applications folder
-5. Click **Add**
-
-Now MagicTap will launch every time you start your Mac!
-
-## ⚠️ Important Information
-
-### About Private Frameworks
-
-MagicTap uses Apple's private **MultitouchSupport** framework to detect touches on your Magic Mouse.
-
-**What this means:**
-
-- ✅ **Safe to use** - Many apps use this framework
-- ✅ **Works great** on current macOS versions
-- ❌ **Not on Mac App Store** - Apple doesn't allow private frameworks in the App Store
-- ⚠️ **Future updates** - Could potentially break in a major macOS update (though unlikely based on history)
-
-**Privacy:** The app only monitors your Magic Mouse touches. It doesn't collect data, access the internet, or send information anywhere.
-
-### Accessibility Permissions
-
-MagicTap requires **Accessibility permissions** to:
-
-1. **Detect** when you tap the Magic Mouse surface
-2. **Send** click events to your Mac
-
-These permissions are granted by you in System Settings and can be revoked at any time. The app cannot function without them.
-
-## 🐛 Troubleshooting
-
-### Taps aren't working
-
-**Check permissions:**
-1. Go to **System Settings → Privacy & Security → Accessibility**
-2. Make sure **MagicTap** is in the list and **checked** ✓
-3. If it disappeared (after rebuilding), click **+** and re-add `/Applications/MagicTap.app`
-4. Toggle the checkbox off/on once — the app will detect the change immediately
-
-If you're upgrading from MouseToucher, add and enable MagicTap separately. You can remove the old MouseToucher entry if you no longer use it.
-
-**Verify Magic Mouse:**
-1. Go to **System Settings → Bluetooth**
-2. Your Magic Mouse should show as "Connected"
-3. Try moving the mouse to confirm it's working
-
-### App won't launch
-
-**"App is damaged" error:**
-- This is normal for apps not from the App Store
-- Right-click MagicTap → **Open** → Click **Open** again in the dialog
-- Or: Go to **System Settings → Privacy & Security** and click **Open Anyway**
-
-### Adjusting the left/right click boundary
-
-Use **Right Click Zone** in the menu bar. If you want a value that isn't offered there, set it
-directly and it will show up in the menu:
+For a value between the menu presets, set the preference directly and restart MagicTap. Values are clamped to 0.1–0.95.
 
 ```bash
 defaults write io.github.iamvineeth23.magictap rightClickThreshold 0.75
 ```
 
-Values are clamped to 0.1–0.95. Restart the app after using `defaults write`.
+### Launch at login
 
-### Adjusting sensitivity
+In **System Settings → General → Login Items**, add `MagicTap.app` from **Applications**.
 
-If taps are too sensitive or not sensitive enough, you can adjust the settings:
+## Privacy and compatibility
 
-1. Open [MultitouchManager.swift](Sources/MagicTap/MultitouchManager.swift) in a text editor
-2. Find the `TapDetector` initializer near the top. It sets `tapTimeThreshold`
-   to 0.25 seconds. To override the default of 5 screen points, pass
-   `tapMovementThreshold` for cursor movement. Adjust `surfaceMovementThreshold`
-   separately for finger movement on the mouse surface (normalized from 0 to 1).
-3. Make the numbers **smaller** for stricter detection, **larger** for more lenient
-4. Save and run `./build.sh` again
+MagicTap processes touch and pointer events locally and makes no network requests. Drag lock modifies mouse movement events only while a drag is active.
 
-## 🗑️ Uninstalling
+MagicTap uses Apple's private `MultitouchSupport` framework to read touch events. Changes to that framework in future macOS releases may affect compatibility.
 
-To remove MagicTap:
+## Troubleshooting
 
-```bash
-# Remove the app
-rm -rf /Applications/MagicTap.app
+### Taps do not register
 
-# Remove from Login Items (if you added it)
-# System Settings → General → Login Items → Remove MagicTap
+- Confirm that the Magic Mouse is connected in **System Settings → Bluetooth** and that the pointer responds.
+- Check that **Tap to Click** is enabled in the MagicTap menu.
+- Check the app's permission in **Privacy & Security**. If it stopped working after a rebuild, remove the old entry and add the current `MagicTap.app` again.
 
-# Revoke permissions (optional)
-# System Settings → Privacy & Security → Accessibility → Remove MagicTap
-```
+### macOS reports that the app is damaged
 
-## 💬 Feedback & Support
+Download a fresh copy from [MagicTap Releases](https://github.com/iamvineeth23/MagicTap/releases) or build from source. If the error persists, [open an issue](https://github.com/iamvineeth23/MagicTap/issues) with the exact message and your macOS version.
 
-Having issues? Want to suggest a feature?
+### Adjusting tap sensitivity in source
 
-- **Check** the Troubleshooting section above
-- [Open an issue](https://github.com/iamvineeth23/MagicTap/issues) if you find a bug
-- [Submit a pull request](https://github.com/iamvineeth23/MagicTap/pulls) to contribute
-- **Share** with others who want tap-to-click for Magic Mouse!
+In [MultitouchManager.swift](Sources/MagicTap/MultitouchManager.swift), adjust `tapTimeThreshold` for tap duration (default 0.25 seconds) or pass `tapMovementThreshold` for cursor movement (default 5 screen points). The separate `surfaceMovementThreshold` controls finger movement on a normalized 0–1 scale. Smaller values make detection stricter. Run `./build.sh` after changing the thresholds.
 
-## 🙏 Credits
+## Uninstallation
 
-MagicTap was forked from [MouseToucher by slopcore](https://github.com/slopcore/mousetoucher).
+Quit MagicTap and move it from **Applications** to the Trash. If you added it to **Login Items**, remove that entry. You can also remove its permission in **Privacy & Security**.
 
-This was originally 'vibe coded' using Claude Code (Sonnet 4.5) and built to solve a frustrating gap in macOS - why doesn't the Magic Mouse have tap-to-click when the trackpad does?
+## Support and contributions
 
-I have forked it and further added fixes and new features. 
+[Open an issue](https://github.com/iamvineeth23/MagicTap/issues) to report a bug or suggest a feature. For bug reports, include your macOS version, Magic Mouse generation, and steps to reproduce the issue.
 
----
+[Submit a pull request](https://github.com/iamvineeth23/MagicTap/pulls) to contribute changes.
+
+## Credits and license
+
+MagicTap was forked from [MouseToucher by slopcore](https://github.com/slopcore/mousetoucher). It is distributed under the [MIT License](LICENSE).
