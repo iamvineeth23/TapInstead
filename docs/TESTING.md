@@ -9,15 +9,11 @@ This document describes the testing strategy and implementation for the MagicTap
 The codebase is structured to isolate core gesture logic for maximum testability:
 
 ```
-MagicTap/
-├── TapDetector.swift             # Single-finger tap logic (pure Swift, unit-tested)
-├── TwoFingerTapDetector.swift    # Two-finger tap logic (pure Swift, unit-tested)
-├── MultitouchManager.swift       # MultitouchSupport bridge & gesture coordinator
-├── AppDelegate.swift             # Application lifecycle, menu bar & CGEvent posting
-├── Preferences.swift             # Settings persistence
-└── Tests/
-    ├── TapDetectorTests.swift            # 22 unit tests
-    └── TwoFingerTapDetectorTests.swift   # 8 unit tests
+Sources/
+├── MagicTap/                     # App lifecycle, multitouch bridge, and settings
+└── MouseToucherLib/              # Single- and two-finger gesture detectors
+Tests/
+└── MouseToucherTests/            # 30 gesture unit tests
 ```
 
 The pure-logic components (`TapDetector` and `TwoFingerTapDetector`) run independently of system event taps and private frameworks, allowing instant, deterministic unit testing via Swift Package Manager.

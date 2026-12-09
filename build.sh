@@ -3,6 +3,9 @@
 # Build script for MagicTap app (Production)
 
 APP_NAME="MagicTap"
+APP_SOURCES="Sources/MagicTap"
+GESTURE_SOURCES="Sources/MouseToucherLib"
+RESOURCE_DIR="Resources"
 BUILD_DIR="build"
 APP_PATH="$BUILD_DIR/$APP_NAME.app"
 
@@ -22,18 +25,13 @@ mkdir -p "$APP_PATH/Contents/Resources"
 echo "📦 Compiling for Apple Silicon (arm64)..."
 swiftc -o "$BUILD_DIR/${APP_NAME}_arm64" \
     -target arm64-apple-macos11.0 \
-    -import-objc-header MultitouchBridge.h \
+    -import-objc-header "$APP_SOURCES/MultitouchBridge.h" \
     -framework Cocoa \
     -framework ApplicationServices \
     -F /System/Library/PrivateFrameworks \
     -framework MultitouchSupport \
     -Xlinker -rpath -Xlinker /System/Library/PrivateFrameworks \
-    Preferences.swift \
-    TapDetector.swift \
-    TwoFingerTapDetector.swift \
-    MultitouchManager.swift \
-    AppDelegate.swift \
-    main.swift
+    "$APP_SOURCES"/*.swift "$GESTURE_SOURCES"/*.swift
 
 if [ $? -ne 0 ]; then
     echo "❌ arm64 compilation failed!"
@@ -44,18 +42,13 @@ fi
 echo "📦 Compiling for Intel (x86_64)..."
 swiftc -o "$BUILD_DIR/${APP_NAME}_x86_64" \
     -target x86_64-apple-macos11.0 \
-    -import-objc-header MultitouchBridge.h \
+    -import-objc-header "$APP_SOURCES/MultitouchBridge.h" \
     -framework Cocoa \
     -framework ApplicationServices \
     -F /System/Library/PrivateFrameworks \
     -framework MultitouchSupport \
     -Xlinker -rpath -Xlinker /System/Library/PrivateFrameworks \
-    Preferences.swift \
-    TapDetector.swift \
-    TwoFingerTapDetector.swift \
-    MultitouchManager.swift \
-    AppDelegate.swift \
-    main.swift
+    "$APP_SOURCES"/*.swift "$GESTURE_SOURCES"/*.swift
 
 if [ $? -ne 0 ]; then
     echo "❌ x86_64 compilation failed!"
@@ -78,14 +71,14 @@ fi
 rm "$BUILD_DIR/${APP_NAME}_arm64" "$BUILD_DIR/${APP_NAME}_x86_64"
 
 # Copy Info.plist
-cp Info.plist "$APP_PATH/Contents/"
+cp "$RESOURCE_DIR/Info.plist" "$APP_PATH/Contents/"
 
 # Crop the artwork above the wordmark in logo.png before signing.
 echo "🎨 Creating app icon..."
 if ! (
     ICON_DIR=$(mktemp -d) || exit 1
     trap 'rm -rf "$ICON_DIR"' EXIT
-    sips -c 876 876 --cropOffset 96 182 logo.png --out "$ICON_DIR/icon.png" >/dev/null &&
+    sips -c 876 876 --cropOffset 96 182 "$RESOURCE_DIR/logo.png" --out "$ICON_DIR/icon.png" >/dev/null &&
         # Fit the artwork within the macOS icon grid so the system can use it without a tile.
         sips -p 1054 1054 "$ICON_DIR/icon.png" --out "$ICON_DIR/padded.png" >/dev/null &&
         sips -z 512 512 -s format icns "$ICON_DIR/padded.png" \

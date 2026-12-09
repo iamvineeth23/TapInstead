@@ -1,6 +1,6 @@
 # MagicTap
 
-![MagicTap Logo](logo.png)
+![MagicTap Logo](Resources/logo.png)
 
 **Tap-to-click for your Apple Magic Mouse!**
 
@@ -37,6 +37,8 @@ cd MagicTap
 ./build.sh   # Builds and ad-hoc codesigns the app so Accessibility permissions stick
 cp -r build/MagicTap.app /Applications/
 ```
+
+See the [testing guide](docs/TESTING.md) to run the test suite.
 
 ### Grant Permissions
 
@@ -159,7 +161,7 @@ Values are clamped to 0.1–0.95. Restart the app after using `defaults write`.
 
 If taps are too sensitive or not sensitive enough, you can adjust the settings:
 
-1. Open `MultitouchManager.swift` in a text editor
+1. Open [MultitouchManager.swift](Sources/MagicTap/MultitouchManager.swift) in a text editor
 2. Find the `TapDetector` initializer near the top. It sets `tapTimeThreshold`
    to 0.25 seconds. To override the default of 5 screen points, pass
    `tapMovementThreshold` for cursor movement. Adjust `surfaceMovementThreshold`

@@ -13,22 +13,10 @@ let package = Package(
         )
     ],
     targets: [
-        .target(
-            name: "MouseToucherLib",
-            dependencies: [],
-            path: ".",
-            exclude: [
-                "Tests", "build", "AppDelegate.swift", "MultitouchManager.swift",
-                "Preferences.swift", "main.swift", "MultitouchBridge.h", "Info.plist",
-                "README.md", "TESTING.md", "LICENSE", "mousetoucher-dark.png",
-                "mousetoucher-light.png", "logo.png", "build.sh", "run_tests.sh"
-            ],
-            sources: ["TapDetector.swift", "TwoFingerTapDetector.swift"]
-        ),
+        .target(name: "MouseToucherLib"),
         .testTarget(
             name: "MouseToucherTests",
-            dependencies: ["MouseToucherLib"],
-            path: "Tests"
+            dependencies: ["MouseToucherLib"]
         )
     ]
 )
