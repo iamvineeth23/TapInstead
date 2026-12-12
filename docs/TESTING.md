@@ -23,19 +23,24 @@ The pure-logic components (`TapDetector` and `TwoFingerTapDetector`) run indepen
 ### Quick Start
 
 ```bash
-# Run all tests
+# Run gesture and device lifecycle tests
 ./run_tests.sh
 
-# Or use Swift Package Manager directly
+# Run gesture tests only
 swift test
 
 # Run with verbose output
 swift test --verbose
 
-# Run specific test suites
+# Run the device lifecycle check on its own
+bash Tests/DeviceLifecycle/run.sh
+
+# Run specific gesture test suites
 swift test --filter TapDetectorTests
 swift test --filter TwoFingerTapDetectorTests
 ```
+
+The device lifecycle check compiles the production multitouch manager against a mock framework. It verifies that the device stays owned through callback removal and stop, is released after stop, and can restart. It runs without a Magic Mouse or Accessibility access. The manual checklist covers macOS sleep and Bluetooth handling with the real framework.
 
 ## Test Suites
 
@@ -126,3 +131,10 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Second two-finger tap cleanly disengages drag lock (status shows `Unlocked`)
 - [ ] Stationary one-finger tap cleanly releases an active drag lock without producing another click
 - [ ] Disabling tap-to-click or quitting the app automatically releases an active drag lock
+
+### Idle, Sleep and Reconnect
+
+- [ ] With the Magic Mouse connected and idle, let the Mac sleep and wake. Repeat several times and verify TapInstead stays in the menu bar and taps work after each wake.
+- [ ] Turn the Magic Mouse off and on while the Mac stays awake. Verify TapInstead stays running and resumes tap-to-click after reconnecting.
+- [ ] Repeat sleep and disconnect with drag lock active. Verify the synthetic button releases and drag lock shows as unlocked after recovery.
+- [ ] If TapInstead disappears, check Console → Crash Reports for a new TapInstead report.

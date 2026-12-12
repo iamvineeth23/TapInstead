@@ -7,9 +7,7 @@ echo ""
 
 # Run tests using Swift Package Manager
 echo "🧪 Running tests with Swift Package Manager..."
-swift test
-
-if [ $? -eq 0 ]; then
+if swift test "$@" && bash Tests/DeviceLifecycle/run.sh; then
     echo ""
     echo "🎉 All tests passed!"
     exit 0

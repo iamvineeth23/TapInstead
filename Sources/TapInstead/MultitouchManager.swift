@@ -14,6 +14,7 @@ class MultitouchManager {
     }
 
     private var devices: [MTDeviceRef] = []
+    private var retainedDeviceList: CFArray?
     private var externalDeviceIDs: Set<UInt64>?
     private var notificationPort: IONotificationPortRef?
     private var deviceNotifications: [io_iterator_t] = []
@@ -126,7 +127,7 @@ class MultitouchManager {
     private func start() {
         guard devices.isEmpty, let deviceList = MTDeviceCreateList() else { return }
 
-        let deviceArray = deviceList.takeRetainedValue() as NSArray
+        let deviceArray = deviceList.takeRetainedValue()
         let count = CFArrayGetCount(deviceArray)
 
         for i in 0..<count {
@@ -141,17 +142,23 @@ class MultitouchManager {
                 MTDeviceStart(device, 0)
             }
         }
+
+        // The raw device pointers borrow their references from this array.
+        if !devices.isEmpty {
+            retainedDeviceList = deviceArray
+        }
     }
 
     func stop() {
-        releaseDragLock()
-        resetTouchTracking()
-
         for device in devices {
             MTUnregisterContactFrameCallback(device, touchCallback)
             MTDeviceStop(device)
         }
         devices.removeAll()
+        retainedDeviceList = nil
+
+        releaseDragLock()
+        resetTouchTracking()
     }
 
     func setEnabled(_ enabled: Bool) {

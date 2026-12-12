@@ -89,6 +89,10 @@ TapInstead uses Apple's private `MultitouchSupport` framework to read touch even
 
 Download a fresh copy from [TapInstead Releases](https://github.com/iamvineeth23/TapInstead/releases) or build from source. 
 
+### TapInstead disappears from the menu bar
+
+Check **Console → Crash Reports** for a TapInstead report. When reporting the issue, include whether the Mac went to sleep or the Magic Mouse disconnected.
+
 ### Adjusting tap sensitivity in source
 
 In [MultitouchManager.swift](Sources/TapInstead/MultitouchManager.swift), adjust `tapTimeThreshold` for tap duration (default 0.25 seconds) or pass `tapMovementThreshold` for cursor movement (default 5 screen points). The separate `surfaceMovementThreshold` limits finger displacement on the mouse surface (default 0.045 on a normalized 0–1 scale). Smaller values make detection stricter. Run `./build.sh` after changing the thresholds.
