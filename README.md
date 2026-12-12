@@ -2,7 +2,7 @@
 
 ![TapInstead logo](Resources/logo.png)
 
-TapInstead is a macOS menu bar utility that adds tap-to-click and drag lock to the Apple Magic Mouse. Tap the left side for a primary click, tap the right side for a secondary click, or tap with two fingers to toggle drag lock. The physical mouse button remains available.
+TapInstead is a macOS menu bar utility that adds tap-to-click and drag lock to the Apple Magic Mouse. Tap the left side for a primary click, tap the right side for a secondary click, or tap and then touch again to drag. The physical mouse button remains available.
 
 ## Requirements
 
@@ -55,7 +55,7 @@ Use the menu bar icon to toggle **Tap to Click**, view the drag-lock status, adj
 
 ### Drag lock
 
-Tap with two fingers to hold down the primary mouse button, then move the mouse to drag. Tap with two fingers again to release. A one-finger tap also releases an active drag lock without sending another click. Turning off tap-to-click or quitting TapInstead releases the button as well.
+Point at the text or window title bar and tap once on the primary-click side. Touch the primary-click side again within 300 ms, keep your finger on the surface, and move the mouse. Dragging starts after the cursor moves more than five screen points. Lift your finger to release. Turning off tap-to-click or quitting TapInstead also releases the button.
 
 ### Right-click zone
 
@@ -73,7 +73,7 @@ In **System Settings → General → Login Items**, add `TapInstead.app` from **
 
 ## Privacy and compatibility
 
-TapInstead processes touch and pointer events locally and makes no network requests. Drag lock modifies mouse movement events only while a drag is active.
+TapInstead processes touch and pointer events locally and makes no network requests. During a drag, TapInstead converts mouse movement into drag events. A physical click or scroll releases the synthetic button before continuing.
 
 TapInstead uses Apple's private `MultitouchSupport` framework to read touch events. Changes to that framework in future macOS releases may affect compatibility.
 

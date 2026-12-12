@@ -9,7 +9,8 @@ TapInstead is a Swift macOS menu bar utility for Magic Mouse tap-to-click and dr
 - Keep changes focused and preserve existing user edits. Keep app and hardware integration in `Sources/TapInstead/` and testable gesture logic in `Sources/TapInsteadLib/`.
 - Preserve physical clicks, pointer movement, and scrolling. Balance synthetic button events and release drag state on disable, quit, or interruption. Check callback lifetime, thread safety, and reconnect behavior when changing touch handling.
 - Keep touch callbacks lightweight, isolate private `MultitouchSupport` calls, and process input locally. Get approval for new dependencies, permissions, telemetry, network calls, or persistent input logging.
-- Update `README.md` for user-facing changes and `docs/TESTING.md` when verification steps change. Commit, push, or release only when requested.
+- Keep `README.md` concise and focused on core features, installation, setup, and essential usage. Update it when those topics materially change. Omit minor UI changes such as labels, punctuation, and dialog buttons.
+- Update `docs/TESTING.md` when verification steps change. Commit, push, or release only when requested.
 
 ## Verification
 

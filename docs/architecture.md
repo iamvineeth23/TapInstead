@@ -1,13 +1,13 @@
 # TapInstead architecture
 
-TapInstead is a Swift menu bar app that turns touches on an Apple Magic Mouse into macOS mouse events. A one-finger tap produces a primary or secondary click, depending on where the finger lands. A two-finger tap toggles drag lock, which lets the user move the mouse while the app holds the primary button down. Gesture recognition runs locally.
+TapInstead is a Swift menu bar app that turns touches on an Apple Magic Mouse into macOS mouse events. A one-finger tap produces a primary or secondary click, depending on where the finger lands. A primary tap followed by a quick retouch and cursor movement starts a drag that lasts until lift-off. Gesture recognition runs locally.
 
 ## Repository structure
 
 | Location | Responsibility |
 | --- | --- |
 | [Sources/TapInstead/](../Sources/TapInstead/) | App launch, menu bar, Accessibility permission, device lifecycle, settings, and event synthesis. |
-| [Sources/TapInsteadLib/](../Sources/TapInsteadLib/) | Single- and two-finger gesture detectors. They track touch sequences independently of device registration and event posting. |
+| [Sources/TapInsteadLib/](../Sources/TapInsteadLib/) | Tap and tap-drag gesture detectors. They track touch sequences independently of device registration and event posting. |
 | [Tests/TapInsteadTests/](../Tests/TapInsteadTests/) | Swift Package Manager tests for the gesture detectors. |
 | [Resources/](../Resources/) | App bundle metadata, icons, and DMG layout assets. |
 | [Package.swift](../Package.swift), [run_tests.sh](../run_tests.sh) | Define and run the library and test targets. |
@@ -31,20 +31,20 @@ A contact frame contains finger identifiers and normalized surface positions. Th
 
 ## Gesture arbitration
 
-The manager feeds each frame to [TwoFingerTapDetector](../Sources/TapInsteadLib/TwoFingerTapDetector.swift) first. The detector waits for an empty frame, which marks the end of the sequence. Exactly two distinct fingers must have participated, and both must appear together in at least one frame. With the manager-configured thresholds, the sequence must finish in under **350 ms**, and each detected finger's displacement from its initial position must stay below **0.12** in normalized surface units. Fingers can land and lift in different frames.
-
-Once a second finger participates, the manager cancels single-finger tracking until all fingers lift. A rejected two-finger sequence therefore cannot turn into a click when one finger remains on the surface. A recognized sequence toggles drag lock if the session event tap is available.
+Once a second finger participates, the manager cancels tracking and releases any active drag. It ignores remaining contacts until every finger lifts.
 
 ### One-finger tap
 
 1. The manager records the contact identifier, starting surface position, and starting cursor position. During the touch, surface displacement greater than **0.045** marks the contact as a swipe and cancels tap detection.
 2. On lift, [TapDetector](../Sources/TapInsteadLib/TapDetector.swift) accepts a tap if it took less than **250 ms** and the cursor ends less than **5 screen points** from where it started. A sampled cursor displacement greater than 5 points during the touch also cancels the tap.
-3. If drag lock is active, the accepted tap releases it. Otherwise, a quick retouch that began within **120 ms** of a surface swipe ending is discarded. For a remaining candidate, the starting surface X coordinate determines the button. A value strictly above the configured boundary produces a secondary click. [Preferences](../Sources/TapInstead/Preferences.swift) stores that boundary in `UserDefaults`, with a default of **0.6**.
+3. A quick retouch that began within **120 ms** of a surface swipe ending is discarded. For a remaining candidate, the starting surface X coordinate determines the button. A value strictly above the configured boundary produces a secondary click. [Preferences](../Sources/TapInstead/Preferences.swift) stores that boundary in `UserDefaults`, with a default of **0.6**.
 4. The delegate checks Quartz scroll activity in both session and hardware state. It discards the candidate if a scroll occurred less than **120 ms** ago, or if either scroll counter changes during the **80 ms** wait after the candidate. The wait catches scroll events Quartz reports just after finger lift. If the candidate still qualifies and its location is on an active display, the app posts the corresponding button-down and button-up at the cursor position recorded on lift.
 
 ### Drag lock
 
-On lock, the delegate enables a session-level Quartz event tap and posts a synthetic primary button-down. The event tap converts `mouseMoved` events into `leftMouseDragged` events while locked. The app uses a dedicated event source for drag lock so local input can continue during the synthetic hold. On release, the delegate posts primary button-up and disables the event tap. A qualifying single-finger tap or another qualifying two-finger tap can release the lock.
+A qualifying primary tap arms [TapDragDetector](../Sources/TapInsteadLib/TapDragDetector.swift). Another primary contact must begin within **300 ms** of lift-off. The app starts the drag at that contact’s initial cursor position once cursor displacement exceeds **5 screen points**. A surface swipe or recent scroll prevents activation.
+
+On lock, the delegate enables a session-level Quartz event tap and posts a synthetic primary button-down. The event tap converts `mouseMoved` events into `leftMouseDragged` events while locked. The app uses a dedicated event source for drag lock so local input can continue during the synthetic hold. On release, the delegate posts primary button-up and disables the event tap. Lifting the second contact releases the drag. Physical button presses and scroll events interrupt the drag and pass through the event tap.
 
 ## Device and application lifecycle
 

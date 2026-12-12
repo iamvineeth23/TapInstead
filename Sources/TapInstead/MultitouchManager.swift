@@ -19,7 +19,9 @@ class MultitouchManager {
     private var notificationPort: IONotificationPortRef?
     private var deviceNotifications: [io_iterator_t] = []
     private var tapDetector = TapDetector(tapTimeThreshold: 0.25)
-    private var twoFingerTapDetector = TwoFingerTapDetector(tapTimeThreshold: 0.35, movementThreshold: 0.12)
+    private let touchLock = NSLock()
+    private var tapDragDetector = TapDragDetector()
+    private var suppressUntilLift = false
     private var isEnabled = true
     private var isDragLockAvailable = false
     private var activeTouch: Int32 = -1
@@ -31,11 +33,12 @@ class MultitouchManager {
     private var touchIsSwipe = false
     private var lastSwipeEndTimestamp: TimeInterval?
 
-    /// Taps with a normalized x above this are right clicks. Configurable from the menu bar.
-    var rightClickThreshold: Float = Preferences.rightClickThreshold {
-        didSet {
-            rightClickThreshold = Preferences.clamp(rightClickThreshold)
-        }
+    private var rightClickThreshold = Preferences.rightClickThreshold
+
+    func setRightClickThreshold(_ threshold: Float) {
+        touchLock.lock()
+        defer { touchLock.unlock() }
+        rightClickThreshold = Preferences.clamp(threshold)
     }
 
     fileprivate static var sharedInstance: MultitouchManager?
@@ -44,7 +47,7 @@ class MultitouchManager {
     var onDragLockChanged: ((CGPoint, Bool) -> Void)?
     var onDeviceChange: (() -> Void)?
     var isObservingDeviceChanges: Bool { notificationPort != nil }
-    private(set) var isDragLocked = false
+    private var isDragLocked = false
 
     init() {
         MultitouchManager.sharedInstance = self
@@ -157,11 +160,15 @@ class MultitouchManager {
         devices.removeAll()
         retainedDeviceList = nil
 
+        touchLock.lock()
+        defer { touchLock.unlock() }
         releaseDragLock()
         resetTouchTracking()
     }
 
     func setEnabled(_ enabled: Bool) {
+        touchLock.lock()
+        defer { touchLock.unlock() }
         if !enabled {
             releaseDragLock()
             resetTouchTracking()
@@ -170,57 +177,53 @@ class MultitouchManager {
     }
 
     func setDragLockAvailable(_ available: Bool) {
+        touchLock.lock()
+        defer { touchLock.unlock() }
         if !available {
+            tapDragDetector.reset()
+            if isDragLocked { suppressUntilLift = true }
             releaseDragLock()
         }
         isDragLockAvailable = available
     }
 
+    func interruptDrag() {
+        touchLock.lock()
+        defer { touchLock.unlock() }
+        guard isDragLocked else { return }
+        suppressUntilLift = true
+        releaseDragLock()
+        cancelSingleTouchTracking()
+    }
+
     func processTouches(_ touches: UnsafePointer<MTTouch>?, numTouches: Int, timestamp: Double) {
+        touchLock.lock()
+        defer { touchLock.unlock() }
         guard isEnabled else { return }
 
         // A lift can arrive as an empty frame with no touch buffer.
         guard numTouches >= 0, numTouches == 0 || touches != nil else { return }
         let frame = UnsafeBufferPointer(start: touches, count: numTouches)
 
-        let surfaceTouches = frame.map { touch in
-            return SurfaceTouch(
-                identifier: touch.identifier,
-                position: CGPoint(
-                    x: CGFloat(touch.normalized.position.x),
-                    y: CGFloat(touch.normalized.position.y)
-                )
-            )
+        if numTouches > 1 || (numTouches == 1 && activeTouch != -1 && activeTouch != frame[0].identifier) {
+            suppressUntilLift = true
+            tapDragDetector.reset()
+            releaseDragLock()
+            cancelSingleTouchTracking()
         }
-        let twoFingerResult = twoFingerTapDetector.process(
-            touches: surfaceTouches,
-            timestamp: timestamp
-        )
-
-        switch twoFingerResult {
-        case .recognized:
-            cancelSingleTouchTracking()
-            if isDragLockAvailable {
-                toggleDragLock()
-            }
-            return
-        case .rejectedMultiTouchGesture:
-            cancelSingleTouchTracking()
-            return
-        case .none:
-            break
-        }
-
-        // Once a second finger has participated, wait for every finger to lift. Otherwise the
-        // last remaining finger could be mistaken for a fresh one-finger click.
-        if twoFingerTapDetector.suppressesSingleFingerTap {
-            cancelSingleTouchTracking()
+        if suppressUntilLift {
+            if numTouches == 0 { suppressUntilLift = false }
             return
         }
 
         if numTouches == 0 {
             guard activeTouch != -1 else { return }
             defer { cancelSingleTouchTracking() }
+            tapDragDetector.reset()
+            if isDragLocked {
+                releaseDragLock()
+                return
+            }
             if touchIsSwipe {
                 lastSwipeEndTimestamp = timestamp
                 return
@@ -228,17 +231,17 @@ class MultitouchManager {
 
             let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
             guard let tapLocation = tapDetector.touchEnded(at: cgLocation) else { return }
-            if isDragLocked {
-                releaseDragLock()
-                return
-            }
 
             // A quick retouch can be part of the same scroll even when it barely moves.
             if let lastSwipeEndTimestamp = lastSwipeEndTimestamp,
                (0..<scrollQuietInterval).contains(touchStartTimestamp - lastSwipeEndTimestamp) {
                 return
             }
-            onTapCandidate?(tapLocation, touchStartX > rightClickThreshold)
+            let isRightClick = touchStartX > rightClickThreshold
+            if isDragLockAvailable && !isRightClick && !hasRecentScroll {
+                tapDragDetector.arm(at: timestamp)
+            }
+            onTapCandidate?(tapLocation, isRightClick)
             return
         }
 
@@ -257,26 +260,34 @@ class MultitouchManager {
                 touchStartX = touch.normalized.position.x
                 touchStartY = touch.normalized.position.y
                 tapDetector.touchBegan(at: cgLocation)
-            } else if activeTouch == touch.identifier && !touchIsSwipe {
+                tapDragDetector.touchBegan(
+                    at: cgLocation, timestamp: timestamp,
+                    isPrimary: isDragLockAvailable && touchStartX <= rightClickThreshold
+                )
+            } else if !isDragLocked && !touchIsSwipe {
                 let deltaX = touch.normalized.position.x - touchStartX
                 let deltaY = touch.normalized.position.y - touchStartY
                 if hypot(deltaX, deltaY) > surfaceMovementThreshold {
                     // Keep the rejected contact active until lift-off.
                     touchIsSwipe = true
                     tapDetector.reset()
+                    tapDragDetector.reset()
                 } else {
+                    if let origin = tapDragDetector.touchMoved(
+                        to: cgLocation, threshold: tapDetector.tapMovementThreshold
+                    ), !hasRecentScroll, !CGEventSource.buttonState(.hidSystemState, button: .left) {
+                        isDragLocked = true
+                        onDragLockChanged?(origin, true)
+                    }
                     _ = tapDetector.touchMoved(to: cgLocation)
                 }
             }
-        } else if numTouches > 1 {
-            cancelSingleTouchTracking()
         }
     }
 
-    private func toggleDragLock() {
-        isDragLocked.toggle()
-        let location = CGEvent(source: nil)?.location ?? CGPoint.zero
-        onDragLockChanged?(location, isDragLocked)
+    private var hasRecentScroll: Bool {
+        CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .scrollWheel) < scrollQuietInterval
+            || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .scrollWheel) < scrollQuietInterval
     }
 
     private func releaseDragLock() {
@@ -287,7 +298,8 @@ class MultitouchManager {
     }
 
     private func resetTouchTracking() {
-        twoFingerTapDetector.reset()
+        tapDragDetector.reset()
+        suppressUntilLift = false
         cancelSingleTouchTracking()
         lastSwipeEndTimestamp = nil
     }

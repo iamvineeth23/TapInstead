@@ -11,12 +11,12 @@ The codebase is structured to isolate core gesture logic for maximum testability
 ```
 Sources/
 ├── TapInstead/                     # App lifecycle, multitouch bridge, and settings
-└── TapInsteadLib/              # Single- and two-finger gesture detectors
+└── TapInsteadLib/              # Tap and tap-drag gesture detectors
 Tests/
 └── TapInsteadTests/            # 30 gesture unit tests
 ```
 
-The pure-logic components (`TapDetector` and `TwoFingerTapDetector`) run independently of system event taps and private frameworks, allowing instant, deterministic unit testing via Swift Package Manager.
+The pure-logic components (`TapDetector` and `TapDragDetector`) run independently of system event taps and private frameworks, allowing instant, deterministic unit testing via Swift Package Manager.
 
 ## Running Tests
 
@@ -37,7 +37,7 @@ bash Tests/DeviceLifecycle/run.sh
 
 # Run specific gesture test suites
 swift test --filter TapDetectorTests
-swift test --filter TwoFingerTapDetectorTests
+swift test --filter TapDragDetectorTests
 ```
 
 The device lifecycle check compiles the production multitouch manager against a mock framework. It verifies that the device stays owned through callback removal and stop, is released after stop, and can restart. It runs without a Magic Mouse or Accessibility access. The manual checklist covers macOS sleep and Bluetooth handling with the real framework.
@@ -86,29 +86,9 @@ Comprehensive unit tests for single-finger tap detection.
 
 ---
 
-### TwoFingerTapDetectorTests (8 tests)
+### TapDragDetectorTests
 
-Unit tests for multi-touch gesture processing, staggered landings, and drag-lock toggles.
-
-- ✅ `testTwoFingerTap_WithStaggeredLandingAndLift_IsRecognized` - Accurately recognizes taps even when fingers do not land or lift in the exact same frame
-- ✅ `testSingleFingerTap_IsNotClaimed` - Ensures single-finger touches are ignored by multi-touch detector
-- ✅ `testTwoFingerTap_AtTimeThreshold_IsRejected` - Rejects touches exceeding duration threshold
-- ✅ `testTwoFingerTap_WithTooMuchMovement_IsRejected` - Rejects scrolling or moving gestures
-- ✅ `testThreeFingerGesture_IsRejected` - Prevents 3+ finger gestures from triggering drag lock
-- ✅ `testTwoIdentifiersWithoutOverlap_AreRejected` - Rejects sequential distinct touches without simultaneous overlap
-- ✅ `testResetClearsPartialGesture` - Verifies clean state reset
-- ✅ `testInvalidGesture_DoesNotPoisonNextTap` - Ensures rejected gestures do not contaminate subsequent valid taps
-
-## Test Results
-
-```
-Test Suite 'All tests' passed
-  Executed 30 tests, with 0 failures (0 unexpected)
-  Total duration: ~1.6 seconds
-
-TapDetectorTests: 22/22 passed ✅
-TwoFingerTapDetectorTests: 8/8 passed ✅
-```
+Covers the 300 ms retouch window, the cursor movement threshold, the primary-side requirement, one-shot activation at the second contact's cursor position, and cancellation.
 
 ## Manual Testing Checklist
 
@@ -120,16 +100,18 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Toggle updates menu item title and state
 - [ ] Quit command terminates app
 - [ ] Accessibility permission dialog appears when untrusted
+- [ ] Open **Accessibility Instructions**, choose **Close window**, and verify the app stays in the menu bar and the instructions can be reopened.
 - [ ] Tap left side of mouse triggers left-click
 - [ ] Tap right side of mouse triggers right-click
 - [ ] Right-click zone threshold adjusts in menu bar and persists
 
 ### Drag Lock
-- [ ] Quick two-finger tap engages drag lock (status shows `Locked`)
-- [ ] Moving mouse while drag lock is engaged drags windows/selection without keeping fingers on surface
-- [ ] Moving mouse with fingers resting on surface does not accidentally release drag lock
-- [ ] Second two-finger tap cleanly disengages drag lock (status shows `Unlocked`)
-- [ ] Stationary one-finger tap cleanly releases an active drag lock without producing another click
+- [ ] Tap on the primary side, touch it again within 300 ms, and move the mouse while keeping one finger down. Verify text selection and window dragging.
+- [ ] Lift the second touch and verify the drag ends without an extra click.
+- [ ] Make two stationary taps, a late retouch, a secondary-side tap, and a two-finger tap. Verify none engages drag lock.
+- [ ] Scroll immediately after a tap and verify scrolling does not start a drag.
+- [ ] Physically click or scroll during a drag. Verify the input reaches the app and the drag releases.
+- [ ] Add a second finger during a drag and verify the drag releases without clicking on the remaining finger's lift.
 - [ ] Disabling tap-to-click or quitting the app automatically releases an active drag lock
 
 ### Idle, Sleep and Reconnect

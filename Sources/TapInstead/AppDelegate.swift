@@ -31,12 +31,14 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }()
     private var hasStartedMultitouch = false
     private var hasRequestedAccessibilityPrompt = false
-    private var hasShownAccessibilityInstructions = false
+    private var isShowingAccessibilityInstructions = false
     private weak var dragLockStatusItem: NSMenuItem?
     private var deviceRefreshTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
     private var tapClickGeneration = 0
+    private var isDragButtonDown = false
+    private static let dragEventTag: Int64 = 0x54415044
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupMenuBar()
@@ -54,21 +56,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func showAccessibilityInstructions() {
-        guard !hasShownAccessibilityInstructions else { return }
-        hasShownAccessibilityInstructions = true
+        guard !isShowingAccessibilityInstructions else { return }
+        isShowingAccessibilityInstructions = true
+        defer { isShowingAccessibilityInstructions = false }
         let alert = NSAlert()
         alert.messageText = "Accessibility Permission Required"
         alert.informativeText = "TapInstead needs accessibility permissions to simulate clicks.\n\nPlease grant permission in:\nSystem Settings > Privacy & Security > Accessibility\n\nAfter enabling, return to TapInstead. The app will begin working as soon as permission is granted."
         alert.alertStyle = .warning
         alert.addButton(withTitle: "Open System Settings")
-        alert.addButton(withTitle: "Quit")
+        alert.addButton(withTitle: "Close window")
 
         NSApp.activate(ignoringOtherApps: true)
         let response = alert.runModal()
         if response == .alertFirstButtonReturn {
             NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
-        } else if response == .alertSecondButtonReturn {
-            NSApplication.shared.terminate(nil)
         }
     }
 
@@ -80,6 +81,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         multitouchManager?.stopObservingDeviceChanges()
         multitouchManager?.onDeviceChange = nil
         multitouchManager?.stop()
+        finishDrag(at: CGEvent(source: nil)?.location ?? .zero)
         tearDownDragEventTap()
     }
 
@@ -133,7 +135,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         enabledItem.state = isEnabled ? .on : .off
         menu.addItem(enabledItem)
 
-        let dragLockItem = NSMenuItem(title: "Drag Lock: Unlocked (Two-Finger Tap)", action: nil, keyEquivalent: "")
+        let dragLockItem = NSMenuItem(title: "Drag Lock: Unlocked (Tap, Then Tap and Drag)", action: nil, keyEquivalent: "")
         dragLockItem.isEnabled = false
         menu.addItem(dragLockItem)
         dragLockStatusItem = dragLockItem
@@ -142,7 +144,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(buildRightClickZoneItem())
 
         menu.addItem(NSMenuItem.separator())
-        let accessibilityItem = NSMenuItem(title: "Accessibility Instructions…", action: #selector(showAccessibilityInstructions), keyEquivalent: "")
+        let accessibilityItem = NSMenuItem(title: "Accessibility Instructions", action: #selector(showAccessibilityInstructions), keyEquivalent: "")
         accessibilityItem.target = self
         menu.addItem(accessibilityItem)
 
@@ -163,6 +165,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             item.title = isEnabled ? "Tap to Click: Enabled" : "Tap to Click: Disabled"
         }
         multitouchManager?.setEnabled(isEnabled)
+        if !isEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
     }
 
     /// Submenu letting the user pick where the left/right click boundary sits on the mouse surface.
@@ -199,7 +202,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard let threshold = sender.representedObject as? Float else { return }
 
         Preferences.rightClickThreshold = threshold
-        multitouchManager?.rightClickThreshold = Preferences.rightClickThreshold
+        multitouchManager?.setRightClickThreshold(Preferences.rightClickThreshold)
 
         guard let submenu = sender.menu else { return }
         for item in submenu.items {
@@ -216,7 +219,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         • Tap left side for left click
         • Tap right side for right click
-        • Two-finger tap to toggle drag lock
+        • Tap, then touch again and move the mouse to drag. Lift to release.
 
         Version \(version)
 
@@ -262,16 +265,22 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 guard let self = self else { return }
                 self.tapClickGeneration += 1
 
-                // Enable the transformer before mouse-down, and disable it only after mouse-up.
-                // It is therefore absent from the normal one-finger click path.
                 if isLocked {
+                    guard self.isEnabled, !self.isSleeping, self.dragEventTap != nil,
+                          !CGEventSource.buttonState(.hidSystemState, button: .left) else { return }
                     self.setDragEventTapEnabled(true)
-                    self.synthesizeDragLock(at: location, isLocked: true)
+                    self.isDragButtonDown = self.postDragEvent(.leftMouseDown, at: location)
+                    if self.isDragButtonDown {
+                        // Include the movement that took the gesture past its threshold.
+                        let cursor = CGEvent(source: nil)?.location ?? location
+                        _ = self.postDragEvent(.leftMouseDragged, at: cursor)
+                    } else {
+                        self.setDragEventTapEnabled(false)
+                    }
+                    self.updateDragLockStatus(isLocked: self.isDragButtonDown)
                 } else {
-                    self.synthesizeDragLock(at: location, isLocked: false)
-                    self.setDragEventTapEnabled(false)
+                    self.finishDrag(at: location)
                 }
-                self.updateDragLockStatus(isLocked: isLocked)
             }
         }
         manager.onDeviceChange = { [weak self, weak manager] in
@@ -294,7 +303,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private func setUpDragEventTap() -> Bool {
         guard dragEventTap == nil else { return true }
 
-        let eventMask = CGEventMask(1) << CGEventType.mouseMoved.rawValue
+        let eventMask = [CGEventType.mouseMoved, .leftMouseDown, .rightMouseDown, .scrollWheel]
+            .reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << $1.rawValue) }
         guard let eventTap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
@@ -330,15 +340,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         dragEventTap = nil
     }
 
-    fileprivate func handleDragEvent(type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+    fileprivate func handleDragEvent(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            if multitouchManager?.isDragLocked == true {
-                setDragEventTapEnabled(true)
-            }
+            finishDrag(at: event.location)
+            multitouchManager?.interruptDrag()
             return Unmanaged.passUnretained(event)
         }
 
+        guard isDragButtonDown, event.getIntegerValueField(.eventSourceUserData) != Self.dragEventTag else {
+            return Unmanaged.passUnretained(event)
+        }
         guard type == .mouseMoved else {
+            finishDrag(at: event.location, proxy: proxy)
+            multitouchManager?.interruptDrag()
             return Unmanaged.passUnretained(event)
         }
 
@@ -428,39 +442,47 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Holds or releases the primary mouse button. Pointer movement produced by the physical
-    /// mouse while the button is held is interpreted by macOS as dragging.
-    func synthesizeDragLock(at location: CGPoint, isLocked: Bool) {
-        // When locking, verify location is on an active display.
-        // When unlocking, always post leftMouseUp unconditionally so the primary mouse button
-        // is never permanently stuck down.
-        if isLocked {
-            guard isOnActiveDisplay(location) else { return }
+    private func postDragEvent(_ type: CGEventType, at location: CGPoint, proxy: CGEventTapProxy? = nil) -> Bool {
+        guard type != .leftMouseDown || isOnActiveDisplay(location),
+              let event = CGEvent(
+                  mouseEventSource: dragEventSource,
+                  mouseType: type,
+                  mouseCursorPosition: location,
+                  mouseButton: .left
+              ) else { return false }
+        event.setIntegerValueField(.mouseEventClickState, value: 1)
+        if type == .leftMouseDragged {
+            event.setDoubleValueField(.mouseEventPressure, value: 1)
         }
+        event.setIntegerValueField(.eventSourceUserData, value: Self.dragEventTag)
+        if let proxy = proxy {
+            event.tapPostEvent(proxy)
+        } else {
+            event.post(tap: .cgSessionEventTap)
+        }
+        return true
+    }
 
-        let eventType: CGEventType = isLocked ? .leftMouseDown : .leftMouseUp
-        if let event = CGEvent(
-            mouseEventSource: dragEventSource,
-            mouseType: eventType,
-            mouseCursorPosition: location,
-            mouseButton: .left
-        ) {
-            event.post(tap: .cghidEventTap)
-        }
+    private func finishDrag(at location: CGPoint, proxy: CGEventTapProxy? = nil) {
+        guard isDragButtonDown else { return }
+        _ = postDragEvent(.leftMouseUp, at: location, proxy: proxy)
+        isDragButtonDown = false
+        setDragEventTapEnabled(false)
+        updateDragLockStatus(isLocked: false)
     }
 
     private func updateDragLockStatus(isLocked: Bool) {
         dragLockStatusItem?.title = isLocked
-            ? "Drag Lock: Locked (Two-Finger Tap to Release)"
-            : "Drag Lock: Unlocked (Two-Finger Tap)"
+            ? "Drag Lock: Locked (Lift to Release)"
+            : "Drag Lock: Unlocked (Tap, Then Tap and Drag)"
     }
 }
 
-private let dragEventCallback: CGEventTapCallBack = { _, type, event, userInfo in
+private let dragEventCallback: CGEventTapCallBack = { proxy, type, event, userInfo in
     guard let userInfo = userInfo else {
         return Unmanaged.passUnretained(event)
     }
 
     let appDelegate = Unmanaged<AppDelegate>.fromOpaque(userInfo).takeUnretainedValue()
-    return appDelegate.handleDragEvent(type: type, event: event)
+    return appDelegate.handleDragEvent(proxy: proxy, type: type, event: event)
 }
