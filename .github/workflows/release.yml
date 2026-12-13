@@ -51,6 +51,19 @@ jobs:
           umask 022
           ./build.sh --dmg
 
+      - name: Verify the macOS 12 deployment target
+        run: |
+          set -euo pipefail
+          app=build/TapInstead.app/Contents
+          test "$(plutil -extract LSMinimumSystemVersion raw "$app/Info.plist")" = 12.0
+          for arch in arm64 x86_64; do
+            minimum=$(xcrun vtool -arch "$arch" -show-build "$app/MacOS/TapInstead" | awk '$1 == "minos" {print $2}')
+            if [ "$minimum" != 12.0 ]; then
+              echo "Expected macOS 12.0 for $arch, found '${minimum}'" >&2
+              exit 1
+            fi
+          done
+
       - name: Package source code
         run: git archive --format=zip --prefix=TapInstead/ --output=build/TapInstead-macOS.zip HEAD
 
