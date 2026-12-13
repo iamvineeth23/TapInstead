@@ -54,6 +54,6 @@ Disabling gesture handling clears touch tracking and releases drag lock. Sleep, 
 
 ## Build and verification
 
-`./build.sh` compiles the app and gesture sources together with the bridge header, links `MultitouchSupport`, and combines the Apple Silicon and Intel binaries into a universal app for macOS 11 or later. It signs with `SIGNING_IDENTITY` when supplied and uses ad hoc signing by default. `./build.sh --dmg` also packages the app for distribution.
+`./build.sh` compiles the app and gesture sources together with the bridge header, links `MultitouchSupport`, and combines the Apple Silicon and Intel binaries into a universal app for macOS 12 or later. It signs with `SIGNING_IDENTITY` when supplied and uses ad hoc signing by default. `./build.sh --dmg` also packages the app for distribution.
 
 `./run_tests.sh` runs the Swift package tests against the gesture detectors. The package excludes the menu bar, private framework bridge, and Quartz event posting. Use the full app build and the [manual testing checklist](TESTING.md) to verify device reconnects, Accessibility permission, scrolling, and drag behavior with a Magic Mouse. The private framework is a compatibility boundary because Apple can change its contact format or behavior across macOS versions.

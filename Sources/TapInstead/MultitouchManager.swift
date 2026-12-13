@@ -6,12 +6,6 @@ import IOKit
 // Swift wrapper for Multitouch framework
 class MultitouchManager {
     private static let serviceClass = "AppleMultitouchDevice"
-    private static var defaultIOKitPort: mach_port_t {
-        if #available(macOS 12, *) {
-            return kIOMainPortDefault
-        }
-        return 0  // A null Mach port selects the IOKit default on macOS 11.
-    }
 
     private var devices: [MTDeviceRef] = []
     private var retainedDeviceList: CFArray?
@@ -71,7 +65,7 @@ class MultitouchManager {
     }
 
     func observeDeviceChanges() {
-        guard notificationPort == nil, let port = IONotificationPortCreate(Self.defaultIOKitPort) else { return }
+        guard notificationPort == nil, let port = IONotificationPortCreate(kIOMainPortDefault) else { return }
         notificationPort = port
         let context = Unmanaged.passUnretained(self).toOpaque()
 
@@ -126,7 +120,7 @@ class MultitouchManager {
         // The multitouch service is published independently of its mouse input interfaces.
         var iterator: io_iterator_t = 0
         let result = IOServiceGetMatchingServices(
-            Self.defaultIOKitPort, IOServiceMatching(Self.serviceClass), &iterator
+            kIOMainPortDefault, IOServiceMatching(Self.serviceClass), &iterator
         )
         guard result == KERN_SUCCESS else { return nil }
         defer { IOObjectRelease(iterator) }

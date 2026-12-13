@@ -1,16 +1,16 @@
 # Graph Report - TapInstead  (2026-12-13)
 
 ## Corpus Check
-- 26 files · ~99,724 words
+- 26 files · ~99,776 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 333 nodes · 614 edges · 17 communities (12 shown, 3 thin omitted)
+- 332 nodes · 613 edges · 17 communities (13 shown, 2 thin omitted)
 - Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 111 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f06e74a0`
+- Built from commit: `8b0902c0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,7 +33,7 @@
 
 ## God Nodes (most connected - your core abstractions)
 1. `AppDelegate` - 51 edges
-2. `MultitouchManager` - 42 edges
+2. `MultitouchManager` - 40 edges
 3. `TapDetectorTests` - 27 edges
 4. `TapDetector` - 18 edges
 5. `SettingsView` - 16 edges
@@ -58,7 +58,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (17 total, 3 thin omitted)
+## Communities (17 total, 2 thin omitted)
 
 ### Community 0 - "AppDelegate"
 Cohesion: 0.06
@@ -73,8 +73,8 @@ Cohesion: 0.16
 Nodes (16): MTTouch, Double, Int, Int32, touchCallback(), Bool, CGFloat, CGPoint (+8 more)
 
 ### Community 3 - "MultitouchManager"
-Cohesion: 0.11
-Nodes (15): CFArray, io_iterator_t, IONotificationPortRef, mach_port_t, MTDeviceRef, Set, MultitouchManager, .defaultIOKitPort (+7 more)
+Cohesion: 0.12
+Nodes (13): CFArray, io_iterator_t, IONotificationPortRef, MTDeviceRef, Set, MultitouchManager, .hasRecentScroll, .isObservingDeviceChanges (+5 more)
 
 ### Community 4 - "CoreGraphics"
 Cohesion: 0.23
@@ -87,6 +87,10 @@ Nodes (28): Build and verification, Device and application lifecycle, Drag lock,
 ### Community 6 - "SettingsView"
 Cohesion: 0.11
 Nodes (24): ApplicationServices, Binding, Carbon.HIToolbox, Cocoa, Content, Path, MouseHeader, .body (+16 more)
+
+### Community 9 - "run_tests.sh script"
+Cohesion: 0.40
+Nodes (3): run_tests.sh script, MACOSX_DEPLOYMENT_TARGET, run.sh script
 
 ### Community 12 - "TapDetectorTests (22 tests)"
 Cohesion: 0.09
@@ -110,16 +114,16 @@ Nodes (10): Float, Preferences, .rightClickThreshold, .twoFingerAction, Float, T
 
 ## Knowledge Gaps
 - **67 isolated node(s):** `PackageDescription`, `Carbon.HIToolbox`, `ApplicationServices`, `AppKit`, `IOKit` (+62 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 117 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 115 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `MultitouchManager` connect `MultitouchManager` to `AppDelegate`, `TapDetectorTests`, `.processTouches`, `CoreGraphics`, `.process`, `TwoFingerAction`?**
-  _High betweenness centrality (0.340) - this node is a cross-community bridge._
+  _High betweenness centrality (0.333) - this node is a cross-community bridge._
 - **Why does `AppDelegate` connect `AppDelegate` to `MultitouchManager`, `SettingsView`, `GitHubRelease`?**
-  _High betweenness centrality (0.298) - this node is a cross-community bridge._
+  _High betweenness centrality (0.297) - this node is a cross-community bridge._
 - **Why does `SettingsView` connect `SettingsView` to `AppDelegate`?**
   _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `MultitouchManager` (e.g. with `TapDetector` and `TapDragDetector`) actually correct?**

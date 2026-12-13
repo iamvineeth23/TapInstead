@@ -6,7 +6,7 @@ TapInstead is a macOS menu bar utility that adds tap-to-click and drag lock to t
 
 ## Requirements
 
-- macOS 11 (Big Sur) or later
+- macOS 12 (Monterey) or later
 - A first- or second-generation Apple Magic Mouse connected via Bluetooth
 - Accessibility permission for TapInstead to send mouse events
 

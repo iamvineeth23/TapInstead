@@ -1,6 +1,6 @@
 # TapInstead
 
-TapInstead is a Swift macOS menu bar utility for Magic Mouse tap-to-click and drag lock. Preserve macOS 11+, Apple Silicon and Intel support, app identity, and MIT attribution.
+TapInstead is a Swift macOS menu bar utility for Magic Mouse tap-to-click and drag lock. Preserve macOS 12+, Apple Silicon and Intel support, app identity, and MIT attribution.
 
 ## Development
 

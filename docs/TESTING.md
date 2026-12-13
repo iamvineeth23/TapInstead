@@ -104,8 +104,8 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Verify two-finger taps leave Finder rename and search fields unchanged and do nothing in other apps or when tap-to-click is disabled.
 
 ### Tap-to-Click
-- [ ] App icon appears in menu bar
-- [ ] Menu items respond to clicks
+- [ ] Launch the packaged app on macOS 12 Monterey and verify that the menu bar icon appears.
+- [ ] Open Settings from the menu and verify that the menu items respond to clicks.
 - [ ] Toggle updates menu item title and state
 - [ ] Quit command terminates app
 - [ ] Accessibility permission dialog appears when untrusted
