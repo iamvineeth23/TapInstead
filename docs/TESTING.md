@@ -96,6 +96,8 @@ For features that interact with hardware, private frameworks, or the Window Serv
 
 ### Quick Look
 
+- [ ] Select Off and relaunch. Check that staggered two-finger taps produce no preview or click. Verify one-finger clicks on both sides and scrolling still work. Switch back to Quick Look.
+
 - [ ] Select a file in Finder. Tap with two fingers to open Quick Look and repeat to close it. Check slightly staggered landings and lifts. The selection should stay unchanged.
 - [ ] Preview a long text file with the pointer over the text. Two-finger tap without moving the pointer. Confirm the preview closes instead of scrolling. Repeat after selecting text, then reopen with another two-finger tap.
 - [ ] Check that scrolling, swiping, holding for 250 ms or longer, physical clicks, and interrupting a drag with a second finger do not trigger Quick Look.
@@ -111,10 +113,12 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Tap left side of mouse triggers left-click
 - [ ] Tap right side of mouse triggers right-click
 - [ ] Open Settings twice and verify a single window. Toggle Enable TapInstead from both the window and menu. Verify they stay in sync and disabled gestures leave physical input intact.
-- [ ] Change the zone boundary in Settings. Verify taps on each side. Select two-finger Right-click and confirm the boundary control dims, the whole surface gives primary taps, and two fingers right-click outside Finder too.
+- [ ] Set the slider to 35%. Verify the rightmost 35% is highlighted and taps switch to right-click past 65% from the left. Verify the radio buttons and segmented control stay in sync. Select two-finger Right-click and confirm the boundary control dims, the whole surface gives primary taps, and two fingers right-click outside Finder too.
 - [ ] Keep the one-finger zone and verify both ways to right-click. Return to Quick Look and verify the saved boundary. Relaunch and verify all settings persist.
 
 ### Drag Lock
+- [ ] Open the info button beside Double-tap to drag. Confirm the instructions explain holding the second touch and lifting to release.
+- [ ] Tap the zone slider track or knob, then touch again within 300 ms and hold while moving the mouse. Confirm the percentage and preview follow until lift. Repeat with a physical drag.
 - [ ] Turn off Double-tap to drag. Confirm double-clicks work without initiating a drag. Re-enable and repeat the drag checks. Disable during a drag via keyboard and verify immediate release.
 - [ ] Tap on the primary side, touch it again within 300 ms, and move the mouse while keeping one finger down. Verify text selection and window dragging.
 - [ ] Lift the second touch and verify the drag ends without an extra click.

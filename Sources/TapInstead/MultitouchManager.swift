@@ -35,14 +35,18 @@ class MultitouchManager {
     private var lastSwipeEndTimestamp: TimeInterval?
 
     private var rightClickThreshold: Float? = Preferences.rightClickThreshold
-    private var twoFingerRightClick = false
+    private var twoFingerAction = TwoFingerAction.quickLook
 
-    func setClickSettings(twoFingerRightClick: Bool, keepZone: Bool, threshold: Float) {
+    func setClickSettings(twoFingerAction: TwoFingerAction, keepZone: Bool, threshold: Float) {
         touchLock.lock()
         defer { touchLock.unlock() }
-        self.twoFingerRightClick = twoFingerRightClick
-        rightClickThreshold = twoFingerRightClick && !keepZone ? nil : Preferences.clamp(threshold)
-        tapDragDetector.reset()
+        let zoneEnabled = twoFingerAction != .rightClick || keepZone
+        // The first tap on the slider can change its value while a drag is armed.
+        if self.twoFingerAction != twoFingerAction || (rightClickThreshold != nil) != zoneEnabled {
+            tapDragDetector.reset()
+        }
+        self.twoFingerAction = twoFingerAction
+        rightClickThreshold = zoneEnabled ? Preferences.clamp(threshold) : nil
     }
 
     private var startedInRightZone: Bool {
@@ -59,7 +63,10 @@ class MultitouchManager {
     var isObservingDeviceChanges: Bool { notificationPort != nil }
     private var isDragLocked = false
 
-    init() {
+    private let cursorPosition: () -> CGPoint
+
+    init(cursorPosition: @escaping () -> CGPoint = { CGEvent(source: nil)?.location ?? .zero }) {
+        self.cursorPosition = cursorPosition
         MultitouchManager.sharedInstance = self
     }
 
@@ -240,7 +247,7 @@ class MultitouchManager {
         }
 
         if multi {
-            let cursor = CGEvent(source: nil)?.location ?? .zero
+            let cursor = cursorPosition()
             if !twoFingerTap.suppressesSingleFingerTap {
                 // Include the first finger's original position and time on staggered landings.
                 if activeTouch != -1 {
@@ -269,10 +276,10 @@ class MultitouchManager {
                 guard result == .recognized, tapDetector.touchEnded(at: cursor) != nil,
                       !hasRecentScroll, !hasPhysicalClick(since: timestamp - touchStartTimestamp)
                 else { return }
-                if twoFingerRightClick {
-                    onTapCandidate?(cursor, true)
-                } else {
-                    onQuickLook?()
+                switch twoFingerAction {
+                case .off: break
+                case .rightClick: onTapCandidate?(cursor, true)
+                case .quickLook: onQuickLook?()
                 }
             }
             return
@@ -291,7 +298,7 @@ class MultitouchManager {
                 return
             }
 
-            let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
+            let cgLocation = cursorPosition()
             guard let tapLocation = tapDetector.touchEnded(at: cgLocation) else { return }
 
             // A quick retouch can be part of the same scroll even when it barely moves.
@@ -309,7 +316,7 @@ class MultitouchManager {
 
         if let touch = first {
             // Get cursor position directly from CGEvent (already in correct coordinate space)
-            let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
+            let cgLocation = cursorPosition()
 
             if activeTouch == -1 {
                 guard touch.state != 5 else { return }
@@ -358,7 +365,7 @@ class MultitouchManager {
     private func releaseDragLock() {
         guard isDragLocked else { return }
         isDragLocked = false
-        let location = CGEvent(source: nil)?.location ?? CGPoint.zero
+        let location = cursorPosition()
         onDragLockChanged?(location, false)
     }
 

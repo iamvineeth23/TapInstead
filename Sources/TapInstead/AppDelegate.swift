@@ -16,9 +16,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
             if !isEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
         }
     }
-    @Published var twoFingerRightClick = UserDefaults.standard.bool(forKey: "twoFingerRightClick") {
+    @Published var twoFingerAction = Preferences.twoFingerAction {
         didSet {
-            UserDefaults.standard.set(twoFingerRightClick, forKey: "twoFingerRightClick")
+            Preferences.twoFingerAction = twoFingerAction
             applyClickSettings()
         }
     }
@@ -44,7 +44,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 
     private func applyClickSettings() {
         tapClickGeneration += 1
-        multitouchManager?.setClickSettings(twoFingerRightClick: twoFingerRightClick,
+        multitouchManager?.setClickSettings(twoFingerAction: twoFingerAction,
             keepZone: keepRightClickZone, threshold: threshold)
     }
 
@@ -202,7 +202,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         if settingsWindow == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(app: self)))
             window.title = "TapInstead Settings"
-            window.styleMask = [.titled, .closable]
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.titleVisibility = .hidden
+            window.titlebarAppearsTransparent = true
+            window.backgroundColor = NSColor(srgbRed: 0.065, green: 0.07, blue: 0.095, alpha: 1)
+            window.appearance = NSAppearance(named: .darkAqua)
             window.isReleasedWhenClosed = false
             window.center()
             settingsWindow = window

@@ -63,6 +63,8 @@ Use the menu bar icon to enable or disable TapInstead. Open **Settings…** to c
 
 With **Quick Look in Finder** (the default), select a file in Finder and tap the Magic Mouse with two fingers to preview it. Tap again with two fingers to close the preview, just like pressing Space.
 
+Choose **Off** to ignore two-finger taps while keeping one-finger taps and scrolling.
+
 Choose **Right-click** to use two fingers for a secondary click anywhere. One finger then clicks normally across the whole surface unless you enable **Keep the one-finger right-click zone**.
 
 ### Drag lock
@@ -71,13 +73,7 @@ With **Double-tap to drag** enabled, point at the text or window title bar and t
 
 ### Right-click zone
 
-The right-click zone starts 60% of the way across the mouse by default. Choose a starting point from 40% to 90% in **Settings…**.
-
-For a value between the menu presets, set the preference directly and restart TapInstead. Values are clamped to 0.1–0.95.
-
-```bash
-defaults write de.bharadwaj.tapinstead rightClickThreshold 0.75
-```
+Use the **Right-click surface area** slider to adjust the highlighted area from 5% to 90% of the mouse width. The default is the rightmost 40%.
 
 ### Launch at login
 

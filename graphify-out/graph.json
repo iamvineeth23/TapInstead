@@ -147,6 +147,32 @@
       "source_location": "L4"
     },
     {
+      "id": "sources_tapinstead_preferences_preferences",
+      "label": "Preferences",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "preferences",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L8"
+    },
+    {
+      "id": "sources_tapinstead_preferences_twofingeraction",
+      "label": "TwoFingerAction",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "twofingeraction",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L3"
+    },
+    {
       "id": "sources_tapinsteadlib_tapdragdetector_tapdragdetector",
       "label": "TapDragDetector",
       "_callable": true,
@@ -186,17 +212,30 @@
       "source_location": "L7"
     },
     {
-      "id": "sources_tapinstead_preferences_preferences",
-      "label": "Preferences",
+      "id": "sources_tapinstead_settingsview_mouseheader",
+      "label": "MouseHeader",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 4,
-      "community_name": "CoreGraphics",
+      "community": 6,
+      "community_name": "SettingsView",
       "file_type": "code",
-      "norm_label": "preferences",
-      "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L4"
+      "norm_label": "mouseheader",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L194"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_mousesurface",
+      "label": "MouseSurface",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "mousesurface",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L164"
     },
     {
       "id": "sources_tapinstead_settingsview_settingsview",
@@ -273,7 +312,7 @@
       "file_type": "code",
       "norm_label": ".checkforupdates()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L216"
+      "source_location": "L220"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_didwake",
@@ -297,7 +336,7 @@
       "file_type": "code",
       "norm_label": ".ensureaccessibilityandstart()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L298"
+      "source_location": "L302"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_finishdrag",
@@ -309,7 +348,7 @@
       "file_type": "code",
       "norm_label": ".finishdrag()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L574"
+      "source_location": "L578"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_handledragevent",
@@ -325,31 +364,31 @@
             "callee": "passUnretained",
             "receiver_type": "Unmanaged",
             "lang": "swift",
-            "line": "L408"
+            "line": "L412"
           },
           {
             "callee": "getIntegerValueField",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L411"
+            "line": "L415"
           },
           {
             "callee": "setIntegerValueField",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L421"
+            "line": "L425"
           },
           {
             "callee": "setDoubleValueField",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L426"
+            "line": "L430"
           }
         ]
       },
       "norm_label": ".handledragevent()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L404"
+      "source_location": "L408"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_iseditingtext",
@@ -361,7 +400,7 @@
       "file_type": "code",
       "norm_label": ".iseditingtext()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L500"
+      "source_location": "L504"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_isonactivedisplay",
@@ -373,7 +412,7 @@
       "file_type": "code",
       "norm_label": ".isonactivedisplay()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L454"
+      "source_location": "L458"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_isquicklookfocused",
@@ -385,7 +424,7 @@
       "file_type": "code",
       "norm_label": ".isquicklookfocused()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L490"
+      "source_location": "L494"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_postdragevent",
@@ -401,31 +440,31 @@
             "callee": "setIntegerValueField",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L561"
+            "line": "L565"
           },
           {
             "callee": "setDoubleValueField",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L563"
+            "line": "L567"
           },
           {
             "callee": "tapPostEvent",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L567"
+            "line": "L571"
           },
           {
             "callee": "post",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L569"
+            "line": "L573"
           }
         ]
       },
       "norm_label": ".postdragevent()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L553"
+      "source_location": "L557"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_queuetap",
@@ -441,25 +480,25 @@
             "callee": "counterForEventType",
             "receiver_type": "CGEventSource",
             "lang": "swift",
-            "line": "L513"
+            "line": "L517"
           },
           {
             "callee": "secondsSinceLastEventType",
             "receiver_type": "CGEventSource",
             "lang": "swift",
-            "line": "L515"
+            "line": "L519"
           },
           {
             "callee": "now",
             "receiver_type": "DispatchTime",
             "lang": "swift",
-            "line": "L520"
+            "line": "L524"
           }
         ]
       },
       "norm_label": ".queuetap()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L512"
+      "source_location": "L516"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_quicklook",
@@ -471,7 +510,7 @@
       "file_type": "code",
       "norm_label": ".quicklook()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L465"
+      "source_location": "L469"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_requestaccessibilitypermissionifneeded",
@@ -483,7 +522,7 @@
       "file_type": "code",
       "norm_label": ".requestaccessibilitypermissionifneeded()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L430"
+      "source_location": "L434"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_setdrageventtapenabled",
@@ -499,13 +538,13 @@
             "callee": "tapEnable",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L390"
+            "line": "L394"
           }
         ]
       },
       "norm_label": ".setdrageventtapenabled()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L388"
+      "source_location": "L392"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_setupdrageventtap",
@@ -521,25 +560,25 @@
             "callee": "tapCreate",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L369"
+            "line": "L373"
           },
           {
             "callee": "passUnretained",
             "receiver_type": "Unmanaged",
             "lang": "swift",
-            "line": "L375"
+            "line": "L379"
           },
           {
             "callee": "tapEnable",
             "receiver_type": "CGEvent",
             "lang": "swift",
-            "line": "L380"
+            "line": "L384"
           }
         ]
       },
       "norm_label": ".setupdrageventtap()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L364"
+      "source_location": "L368"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_setupmenubar",
@@ -589,19 +628,19 @@
             "callee": "addButton",
             "receiver_type": "NSAlert",
             "lang": "swift",
-            "line": "L289"
+            "line": "L293"
           },
           {
             "callee": "runModal",
             "receiver_type": "NSAlert",
             "lang": "swift",
-            "line": "L290"
+            "line": "L294"
           }
         ]
       },
       "norm_label": ".showabout()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L272"
+      "source_location": "L276"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_showaccessibilityinstructions",
@@ -651,19 +690,19 @@
             "callee": "center",
             "receiver_type": "NSWindow",
             "lang": "swift",
-            "line": "L207"
+            "line": "L211"
           },
           {
             "callee": "activate",
             "receiver_type": "NSApp",
             "lang": "swift",
-            "line": "L210"
+            "line": "L214"
           },
           {
             "callee": "makeKeyAndOrderFront",
             "receiver_type": "NSWindow",
             "lang": "swift",
-            "line": "L211"
+            "line": "L215"
           }
         ]
       },
@@ -693,7 +732,7 @@
       "file_type": "code",
       "norm_label": ".startmultitouchmanager()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L308"
+      "source_location": "L312"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_stopdevicerefresh",
@@ -727,7 +766,7 @@
       "file_type": "code",
       "norm_label": ".synthesizeclick()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L533"
+      "source_location": "L537"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_teardowndrageventtap",
@@ -739,7 +778,7 @@
       "file_type": "code",
       "norm_label": ".teardowndrageventtap()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L393"
+      "source_location": "L397"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_toggleenabled",
@@ -763,7 +802,7 @@
       "file_type": "code",
       "norm_label": ".waitforaccessibilitypermission()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L439"
+      "source_location": "L443"
     },
     {
       "id": "sources_tapinstead_appdelegate_appdelegate_willsleep",
@@ -778,30 +817,6 @@
       "source_location": "L130"
     },
     {
-      "id": "sources_tapinstead_multitouchmanager_multitouchmanager_interruptdrag",
-      "label": ".interruptDrag()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "AppDelegate",
-      "file_type": "code",
-      "norm_label": ".interruptdrag()",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L200"
-    },
-    {
-      "id": "sources_tapinstead_multitouchmanager_multitouchmanager_releasedraglock",
-      "label": ".releaseDragLock()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "AppDelegate",
-      "file_type": "code",
-      "norm_label": ".releasedraglock()",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L358"
-    },
-    {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_setdraglockavailable",
       "label": ".setDragLockAvailable()",
       "_callable": true,
@@ -811,19 +826,7 @@
       "file_type": "code",
       "norm_label": ".setdraglockavailable()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L189"
-    },
-    {
-      "id": "sources_tapinstead_multitouchmanager_multitouchmanager_setenabled",
-      "label": ".setEnabled()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "AppDelegate",
-      "file_type": "code",
-      "norm_label": ".setenabled()",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L179"
+      "source_location": "L196"
     },
     {
       "id": "sources_tapinsteadlib_tapdetector_tapdetector_init",
@@ -1431,25 +1434,25 @@
             "callee": "activate",
             "receiver_type": "NSApp",
             "lang": "swift",
-            "line": "L238"
+            "line": "L242"
           },
           {
             "callee": "runModal",
             "receiver_type": "NSAlert",
             "lang": "swift",
-            "line": "L249"
+            "line": "L253"
           },
           {
             "callee": "addButton",
             "receiver_type": "NSAlert",
             "lang": "swift",
-            "line": "L255"
+            "line": "L259"
           }
         ]
       },
       "norm_label": ".showupdateresult()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L237"
+      "source_location": "L241"
     },
     {
       "id": "sources_tapinsteadlib_githubrelease_githubrelease_components",
@@ -1524,6 +1527,18 @@
       "source_location": "L5"
     },
     {
+      "id": "sources_tapinstead_preferences_preferences_clamp",
+      "label": ".clamp()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": ".clamp()",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L45"
+    },
+    {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_processtouches",
       "label": ".processTouches()",
       "_callable": true,
@@ -1533,7 +1548,7 @@
       "file_type": "code",
       "norm_label": ".processtouches()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L209"
+      "source_location": "L216"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_touchcallback",
@@ -1545,7 +1560,7 @@
       "file_type": "code",
       "norm_label": "touchcallback()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L386"
+      "source_location": "L393"
     },
     {
       "id": "sources_tapinsteadlib_tapdragdetector_tapdragdetector_arm",
@@ -1605,7 +1620,7 @@
       "file_type": "code",
       "norm_label": "frame()",
       "source_file": "Tests/DeviceLifecycle/main.swift",
-      "source_location": "L14"
+      "source_location": "L15"
     },
     {
       "id": "tests_tapinsteadtests_tapdragdetectortests_tapdragdetectortests_testlateandoutofordertouchesdonotstartdrag",
@@ -1669,13 +1684,13 @@
             "callee": "terminate",
             "receiver_type": "NSApplication",
             "lang": "swift",
-            "line": "L295"
+            "line": "L299"
           }
         ]
       },
       "norm_label": ".quit()",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L293"
+      "source_location": "L297"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_cancelsingletouchtracking",
@@ -1687,7 +1702,7 @@
       "file_type": "code",
       "norm_label": ".cancelsingletouchtracking()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L373"
+      "source_location": "L380"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_deinit",
@@ -1699,7 +1714,7 @@
       "file_type": "code",
       "norm_label": ".deinit()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L381"
+      "source_location": "L388"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_draindevicenotification",
@@ -1711,7 +1726,7 @@
       "file_type": "code",
       "norm_label": ".draindevicenotification()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L101"
+      "source_location": "L108"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_externalmultitouchdeviceids",
@@ -1727,13 +1742,13 @@
             "callee": "takeRetainedValue",
             "receiver_type": "IORegistryEntryCreateCFProperty",
             "lang": "swift",
-            "line": "L131"
+            "line": "L138"
           }
         ]
       },
       "norm_label": ".externalmultitouchdeviceids()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L118"
+      "source_location": "L125"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_hasphysicalclick",
@@ -1749,19 +1764,19 @@
             "callee": "buttonState",
             "receiver_type": "CGEventSource",
             "lang": "swift",
-            "line": "L347"
+            "line": "L354"
           },
           {
             "callee": "secondsSinceLastEventType",
             "receiver_type": "CGEventSource",
             "lang": "swift",
-            "line": "L349"
+            "line": "L356"
           }
         ]
       },
       "norm_label": ".hasphysicalclick()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L346"
+      "source_location": "L353"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_init",
@@ -1773,7 +1788,19 @@
       "file_type": "code",
       "norm_label": ".init()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L62"
+      "source_location": "L68"
+    },
+    {
+      "id": "sources_tapinstead_multitouchmanager_multitouchmanager_interruptdrag",
+      "label": ".interruptDrag()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MultitouchManager",
+      "file_type": "code",
+      "norm_label": ".interruptdrag()",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L207"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_observedevicechanges",
@@ -1789,19 +1816,19 @@
             "callee": "passUnretained",
             "receiver_type": "Unmanaged",
             "lang": "swift",
-            "line": "L69"
+            "line": "L76"
           },
           {
             "callee": "append",
             "receiver_type": "io_iterator_t",
             "lang": "swift",
-            "line": "L85"
+            "line": "L92"
           }
         ]
       },
       "norm_label": ".observedevicechanges()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L66"
+      "source_location": "L73"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_refreshconnection",
@@ -1813,7 +1840,19 @@
       "file_type": "code",
       "norm_label": ".refreshconnection()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L107"
+      "source_location": "L114"
+    },
+    {
+      "id": "sources_tapinstead_multitouchmanager_multitouchmanager_releasedraglock",
+      "label": ".releaseDragLock()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MultitouchManager",
+      "file_type": "code",
+      "norm_label": ".releasedraglock()",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L365"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_resettouchtracking",
@@ -1825,7 +1864,7 @@
       "file_type": "code",
       "norm_label": ".resettouchtracking()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L365"
+      "source_location": "L372"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_setclicksettings",
@@ -1838,6 +1877,18 @@
       "norm_label": ".setclicksettings()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
       "source_location": "L40"
+    },
+    {
+      "id": "sources_tapinstead_multitouchmanager_multitouchmanager_setenabled",
+      "label": ".setEnabled()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MultitouchManager",
+      "file_type": "code",
+      "norm_label": ".setenabled()",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L186"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_start",
@@ -1853,13 +1904,13 @@
             "callee": "append",
             "receiver_type": "MTDeviceRef",
             "lang": "swift",
-            "line": "L153"
+            "line": "L160"
           }
         ]
       },
       "norm_label": ".start()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L140"
+      "source_location": "L147"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_stop",
@@ -1875,13 +1926,13 @@
             "callee": "removeAll",
             "receiver_type": "MTDeviceRef",
             "lang": "swift",
-            "line": "L170"
+            "line": "L177"
           }
         ]
       },
       "norm_label": ".stop()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L165"
+      "source_location": "L172"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_stopobservingdevicechanges",
@@ -1897,31 +1948,43 @@
             "callee": "forEach",
             "receiver_type": "io_iterator_t",
             "lang": "swift",
-            "line": "L93"
+            "line": "L100"
           },
           {
             "callee": "removeAll",
             "receiver_type": "io_iterator_t",
             "lang": "swift",
-            "line": "L94"
+            "line": "L101"
           }
         ]
       },
       "norm_label": ".stopobservingdevicechanges()",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L92"
+      "source_location": "L99"
     },
     {
-      "id": "sources_tapinstead_preferences_preferences_clamp",
-      "label": ".clamp()",
+      "id": "sources_tapinstead_settingsview_settingsview_card",
+      "label": ".card()",
       "_callable": true,
       "_origin": "ast",
-      "community": 4,
-      "community_name": "CoreGraphics",
+      "community": 6,
+      "community_name": "SettingsView",
       "file_type": "code",
-      "norm_label": ".clamp()",
-      "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L34"
+      "norm_label": ".card()",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L147"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "label": ".switchRow()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": ".switchrow()",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L126"
     },
     {
       "id": "axuielement",
@@ -2111,17 +2174,6 @@
       "source_location": "L37"
     },
     {
-      "id": "sources_tapinstead_appdelegate_appdelegate_isenabled",
-      "label": ".isEnabled",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "AppDelegate",
-      "file_type": "code",
-      "norm_label": ".isenabled",
-      "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L10"
-    },
-    {
       "id": "sources_tapinstead_appdelegate_appdelegate_keeprightclickzone",
       "label": ".keepRightClickZone",
       "_origin": "ast",
@@ -2144,13 +2196,13 @@
       "source_location": "L31"
     },
     {
-      "id": "sources_tapinstead_appdelegate_appdelegate_twofingerrightclick",
-      "label": ".twoFingerRightClick",
+      "id": "sources_tapinstead_appdelegate_appdelegate_twofingeraction",
+      "label": ".twoFingerAction",
       "_origin": "ast",
       "community": 0,
       "community_name": "AppDelegate",
       "file_type": "code",
-      "norm_label": ".twofingerrightclick",
+      "norm_label": ".twofingeraction",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
       "source_location": "L19"
     },
@@ -2195,17 +2247,6 @@
       "community_name": "AppDelegate",
       "file_type": "code",
       "norm_label": "void",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "sources_tapinstead_multitouchmanager_swift_bool",
-      "label": "Bool",
-      "_origin": "ast",
-      "community": 0,
-      "community_name": "AppDelegate",
-      "file_type": "code",
-      "norm_label": "bool",
       "source_file": "",
       "source_location": ""
     },
@@ -2363,7 +2404,7 @@
       "node_kind": "heading",
       "norm_label": "build signing",
       "source_file": "docs/TESTING.md",
-      "source_location": "L134"
+      "source_location": "L138"
     },
     {
       "id": "docs_testing_custom_thresholds_3_tests",
@@ -2387,7 +2428,7 @@
       "node_kind": "heading",
       "norm_label": "drag lock",
       "source_file": "docs/TESTING.md",
-      "source_location": "L117"
+      "source_location": "L119"
     },
     {
       "id": "docs_testing_edge_cases_3_tests",
@@ -2411,7 +2452,7 @@
       "node_kind": "heading",
       "norm_label": "idle, sleep and reconnect",
       "source_file": "docs/TESTING.md",
-      "source_location": "L127"
+      "source_location": "L131"
     },
     {
       "id": "docs_testing_manual_testing_checklist",
@@ -2435,7 +2476,7 @@
       "node_kind": "heading",
       "norm_label": "manual update checks",
       "source_file": "docs/TESTING.md",
-      "source_location": "L152"
+      "source_location": "L156"
     },
     {
       "id": "docs_testing_multiple_taps_2_tests",
@@ -2531,7 +2572,7 @@
       "node_kind": "heading",
       "norm_label": "tap-to-click",
       "source_file": "docs/TESTING.md",
-      "source_location": "L104"
+      "source_location": "L106"
     },
     {
       "id": "docs_testing_tapdetectortests_22_tests",
@@ -2689,6 +2730,17 @@
       "source_location": ""
     },
     {
+      "id": "sources_tapinsteadlib_twofingertapdetector",
+      "label": "TwoFingerTapDetector.swift",
+      "_origin": "ast",
+      "community": 14,
+      "community_name": ".process",
+      "file_type": "code",
+      "norm_label": "twofingertapdetector.swift",
+      "source_file": "Sources/TapInsteadLib/TwoFingerTapDetector.swift",
+      "source_location": "L1"
+    },
+    {
       "id": "sources_tapinsteadlib_twofingertapdetector_swift_bool",
       "label": "Bool",
       "_origin": "ast",
@@ -2843,6 +2895,17 @@
       "source_location": ""
     },
     {
+      "id": "sources_tapinsteadlib_githubrelease_swift_string",
+      "label": "String",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "GitHubRelease",
+      "file_type": "code",
+      "norm_label": "string",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "sources_tapinsteadlib_githubrelease_updateerror_invalidversion",
       "label": "invalidVersion",
       "_origin": "ast",
@@ -2852,17 +2915,6 @@
       "norm_label": "invalidversion",
       "source_file": "Sources/TapInsteadLib/GitHubRelease.swift",
       "source_location": "L12"
-    },
-    {
-      "id": "string",
-      "label": "String",
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "GitHubRelease",
-      "file_type": "code",
-      "norm_label": "string",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "url",
@@ -2887,6 +2939,94 @@
       "source_location": ""
     },
     {
+      "id": "sources_tapinstead_preferences",
+      "label": "Preferences.swift",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "preferences.swift",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L1"
+    },
+    {
+      "id": "sources_tapinstead_preferences_preferences_rightclickthreshold",
+      "label": ".rightClickThreshold",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": ".rightclickthreshold",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L28"
+    },
+    {
+      "id": "sources_tapinstead_preferences_preferences_twofingeraction",
+      "label": ".twoFingerAction",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": ".twofingeraction",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L9"
+    },
+    {
+      "id": "sources_tapinstead_preferences_swift_float",
+      "label": "Float",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "float",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "sources_tapinstead_preferences_twofingeraction_off",
+      "label": "off",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "off",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L4"
+    },
+    {
+      "id": "sources_tapinstead_preferences_twofingeraction_quicklook",
+      "label": "quickLook",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "quicklook",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L4"
+    },
+    {
+      "id": "sources_tapinstead_preferences_twofingeraction_rightclick",
+      "label": "rightClick",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "rightclick",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L4"
+    },
+    {
+      "id": "string",
+      "label": "String",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "TwoFingerAction",
+      "file_type": "code",
+      "norm_label": "string",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "mttouch",
       "label": "MTTouch",
       "_origin": "ast",
@@ -2894,17 +3034,6 @@
       "community_name": ".processTouches",
       "file_type": "code",
       "norm_label": "mttouch",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "sources_tapinstead_multitouchmanager_swift_cgpoint",
-      "label": "CGPoint",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": ".processTouches",
-      "file_type": "code",
-      "norm_label": "cgpoint",
       "source_file": "",
       "source_location": ""
     },
@@ -3107,6 +3236,17 @@
       "source_location": ""
     },
     {
+      "id": "sources_tapinstead_appdelegate_appdelegate_isenabled",
+      "label": ".isEnabled",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MultitouchManager",
+      "file_type": "code",
+      "norm_label": ".isenabled",
+      "source_file": "Sources/TapInstead/AppDelegate.swift",
+      "source_location": "L10"
+    },
+    {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_defaultiokitport",
       "label": ".defaultIOKitPort",
       "_origin": "ast",
@@ -3130,13 +3270,13 @@
             "callee": "secondsSinceLastEventType",
             "receiver_type": "CGEventSource",
             "lang": "swift",
-            "line": "L354"
+            "line": "L361"
           }
         ]
       },
       "norm_label": ".hasrecentscroll",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L353"
+      "source_location": "L360"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_isobservingdevicechanges",
@@ -3147,7 +3287,7 @@
       "file_type": "code",
       "norm_label": ".isobservingdevicechanges",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L59"
+      "source_location": "L63"
     },
     {
       "id": "sources_tapinstead_multitouchmanager_multitouchmanager_startedinrightzone",
@@ -3158,7 +3298,29 @@
       "file_type": "code",
       "norm_label": ".startedinrightzone",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L48"
+      "source_location": "L52"
+    },
+    {
+      "id": "sources_tapinstead_multitouchmanager_swift_bool",
+      "label": "Bool",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MultitouchManager",
+      "file_type": "code",
+      "norm_label": "bool",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "sources_tapinstead_multitouchmanager_swift_cgpoint",
+      "label": "CGPoint",
+      "_origin": "ast",
+      "community": 3,
+      "community_name": "MultitouchManager",
+      "file_type": "code",
+      "norm_label": "cgpoint",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "sources_tapinstead_multitouchmanager_swift_float",
@@ -3264,39 +3426,6 @@
       "source_location": "L1"
     },
     {
-      "id": "sources_tapinstead_preferences",
-      "label": "Preferences.swift",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "CoreGraphics",
-      "file_type": "code",
-      "norm_label": "preferences.swift",
-      "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L1"
-    },
-    {
-      "id": "sources_tapinstead_preferences_preferences_rightclickthreshold",
-      "label": ".rightClickThreshold",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "CoreGraphics",
-      "file_type": "code",
-      "norm_label": ".rightclickthreshold",
-      "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L17"
-    },
-    {
-      "id": "sources_tapinstead_preferences_swift_float",
-      "label": "Float",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "CoreGraphics",
-      "file_type": "code",
-      "norm_label": "float",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
       "id": "sources_tapinsteadlib_githubrelease",
       "label": "GitHubRelease.swift",
       "_origin": "ast",
@@ -3327,17 +3456,6 @@
       "file_type": "code",
       "norm_label": "tapdragdetector.swift",
       "source_file": "Sources/TapInsteadLib/TapDragDetector.swift",
-      "source_location": "L1"
-    },
-    {
-      "id": "sources_tapinsteadlib_twofingertapdetector",
-      "label": "TwoFingerTapDetector.swift",
-      "_origin": "ast",
-      "community": 4,
-      "community_name": "CoreGraphics",
-      "file_type": "code",
-      "norm_label": "twofingertapdetector.swift",
-      "source_file": "Sources/TapInsteadLib/TwoFingerTapDetector.swift",
       "source_location": "L1"
     },
     {
@@ -3550,7 +3668,7 @@
       "node_kind": "heading",
       "norm_label": "adjusting tap sensitivity in source",
       "source_file": "README.md",
-      "source_location": "L108"
+      "source_location": "L104"
     },
     {
       "id": "readme_build_from_source",
@@ -3574,7 +3692,7 @@
       "node_kind": "heading",
       "norm_label": "credits and license",
       "source_file": "README.md",
-      "source_location": "L122"
+      "source_location": "L118"
     },
     {
       "id": "readme_download_a_release",
@@ -3598,7 +3716,7 @@
       "node_kind": "heading",
       "norm_label": "drag lock",
       "source_file": "README.md",
-      "source_location": "L68"
+      "source_location": "L70"
     },
     {
       "id": "readme_grant_permission",
@@ -3634,7 +3752,7 @@
       "node_kind": "heading",
       "norm_label": "launch at login",
       "source_file": "README.md",
-      "source_location": "L82"
+      "source_location": "L78"
     },
     {
       "id": "readme_macos_reports_that_the_app_is_damaged",
@@ -3646,7 +3764,7 @@
       "node_kind": "heading",
       "norm_label": "macos reports that the app is damaged",
       "source_file": "README.md",
-      "source_location": "L100"
+      "source_location": "L96"
     },
     {
       "id": "readme_privacy_and_compatibility",
@@ -3658,7 +3776,7 @@
       "node_kind": "heading",
       "norm_label": "privacy and compatibility",
       "source_file": "README.md",
-      "source_location": "L86"
+      "source_location": "L82"
     },
     {
       "id": "readme_requirements",
@@ -3682,7 +3800,7 @@
       "node_kind": "heading",
       "norm_label": "right-click zone",
       "source_file": "README.md",
-      "source_location": "L72"
+      "source_location": "L74"
     },
     {
       "id": "readme_support_and_contributions",
@@ -3694,7 +3812,7 @@
       "node_kind": "heading",
       "norm_label": "support and contributions",
       "source_file": "README.md",
-      "source_location": "L116"
+      "source_location": "L112"
     },
     {
       "id": "readme_tapinstead",
@@ -3718,7 +3836,7 @@
       "node_kind": "heading",
       "norm_label": "tapinstead disappears from the menu bar",
       "source_file": "README.md",
-      "source_location": "L104"
+      "source_location": "L100"
     },
     {
       "id": "readme_taps_do_not_register",
@@ -3730,7 +3848,7 @@
       "node_kind": "heading",
       "norm_label": "taps do not register",
       "source_file": "README.md",
-      "source_location": "L94"
+      "source_location": "L90"
     },
     {
       "id": "readme_troubleshooting",
@@ -3742,7 +3860,7 @@
       "node_kind": "heading",
       "norm_label": "troubleshooting",
       "source_file": "README.md",
-      "source_location": "L92"
+      "source_location": "L88"
     },
     {
       "id": "readme_two_finger_tap",
@@ -3766,7 +3884,7 @@
       "node_kind": "heading",
       "norm_label": "uninstallation",
       "source_file": "README.md",
-      "source_location": "L112"
+      "source_location": "L108"
     },
     {
       "id": "readme_usage",
@@ -3793,6 +3911,17 @@
       "type": "module"
     },
     {
+      "id": "binding",
+      "label": "Binding",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "binding",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "carbon_hitoolbox",
       "label": "Carbon.HIToolbox",
       "_origin": "ast",
@@ -3815,6 +3944,28 @@
       "source_file": "Sources/TapInstead/main.swift",
       "source_location": "L1",
       "type": "module"
+    },
+    {
+      "id": "content",
+      "label": "Content",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "content",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "path",
+      "label": "Path",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "path",
+      "source_file": "",
+      "source_location": ""
     },
     {
       "id": "sources_tapinstead_appdelegate",
@@ -3850,6 +4001,76 @@
       "source_location": "L1"
     },
     {
+      "id": "sources_tapinstead_settingsview_mouseheader_body",
+      "label": ".body",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "fill",
+            "receiver_type": "Path",
+            "lang": "swift",
+            "line": "L211"
+          },
+          {
+            "callee": "stroke",
+            "receiver_type": "Path",
+            "lang": "swift",
+            "line": "L216"
+          }
+        ]
+      },
+      "norm_label": ".body",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L209"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_mouseheader_shell",
+      "label": ".shell",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": ".shell",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L195"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_mousesurface_body",
+      "label": ".body",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "strokeBorder",
+            "receiver_type": "Path",
+            "lang": "swift",
+            "line": "L185"
+          }
+        ]
+      },
+      "norm_label": ".body",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L167"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_settingsview_actiondescription",
+      "label": ".actionDescription",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": ".actiondescription",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L10"
+    },
+    {
       "id": "sources_tapinstead_settingsview_settingsview_body",
       "label": ".body",
       "_origin": "ast",
@@ -3858,27 +4079,103 @@
       "file_type": "code",
       "norm_label": ".body",
       "source_file": "Sources/TapInstead/SettingsView.swift",
-      "source_location": "L11"
+      "source_location": "L29"
     },
     {
-      "id": "sources_tapinstead_settingsview_settingsview_thresholds",
-      "label": ".thresholds",
+      "id": "sources_tapinstead_settingsview_settingsview_twofingerrightclick",
+      "label": ".twoFingerRightClick",
       "_origin": "ast",
       "community": 6,
       "community_name": "SettingsView",
       "file_type": "code",
-      "norm_label": ".thresholds",
+      "norm_label": ".twofingerrightclick",
       "source_file": "Sources/TapInstead/SettingsView.swift",
-      "source_location": "L6"
+      "source_location": "L8"
     },
     {
-      "id": "sources_tapinstead_settingsview_swift_float",
-      "label": "Float",
+      "id": "sources_tapinstead_settingsview_settingsview_zonecontrols",
+      "label": ".zoneControls",
       "_origin": "ast",
       "community": 6,
       "community_name": "SettingsView",
       "file_type": "code",
-      "norm_label": "float",
+      "metadata": {
+        "unresolved_calls": [
+          {
+            "callee": "rounded",
+            "receiver_type": "Binding",
+            "lang": "swift",
+            "line": "L112"
+          }
+        ]
+      },
+      "norm_label": ".zonecontrols",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L104"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_settingsview_zoneenabled",
+      "label": ".zoneEnabled",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": ".zoneenabled",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L18"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_settingsview_zonewidth",
+      "label": ".zoneWidth",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": ".zonewidth",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L21"
+    },
+    {
+      "id": "sources_tapinstead_settingsview_swift_bool",
+      "label": "Bool",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "bool",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "sources_tapinstead_settingsview_swift_cgfloat",
+      "label": "CGFloat",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "cgfloat",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "sources_tapinstead_settingsview_swift_double",
+      "label": "Double",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "double",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "sources_tapinstead_settingsview_swift_string",
+      "label": "String",
+      "_origin": "ast",
+      "community": 6,
+      "community_name": "SettingsView",
+      "file_type": "code",
+      "norm_label": "string",
       "source_file": "",
       "source_location": ""
     },
@@ -4137,7 +4434,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L231",
+      "source_location": "L235",
       "weight": 1.0
     },
     {
@@ -4185,7 +4482,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L300",
+      "source_location": "L304",
       "weight": 1.0
     },
     {
@@ -4197,7 +4494,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L304",
+      "source_location": "L308",
       "weight": 1.0
     },
     {
@@ -4209,7 +4506,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L305",
+      "source_location": "L309",
       "weight": 1.0
     },
     {
@@ -4221,7 +4518,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L576",
+      "source_location": "L580",
       "weight": 1.0
     },
     {
@@ -4233,7 +4530,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L578",
+      "source_location": "L582",
       "weight": 1.0
     },
     {
@@ -4245,7 +4542,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L406",
+      "source_location": "L410",
       "weight": 1.0
     },
     {
@@ -4293,7 +4590,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L554",
+      "source_location": "L558",
       "weight": 1.0
     },
     {
@@ -4305,7 +4602,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L555",
+      "source_location": "L559",
       "weight": 1.0
     },
     {
@@ -4317,7 +4614,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L474",
+      "source_location": "L478",
       "weight": 1.0
     },
     {
@@ -4329,7 +4626,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L481",
+      "source_location": "L485",
       "weight": 1.0
     },
     {
@@ -4401,7 +4698,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L312",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
@@ -4413,7 +4710,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L313",
+      "source_location": "L317",
       "weight": 1.0
     },
     {
@@ -4425,7 +4722,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L317",
+      "source_location": "L321",
       "weight": 1.0
     },
     {
@@ -4437,7 +4734,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L320",
+      "source_location": "L324",
       "weight": 1.0
     },
     {
@@ -4449,7 +4746,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L321",
+      "source_location": "L325",
       "weight": 1.0
     },
     {
@@ -4461,7 +4758,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L325",
+      "source_location": "L329",
       "weight": 1.0
     },
     {
@@ -4473,7 +4770,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L337",
+      "source_location": "L341",
       "weight": 1.0
     },
     {
@@ -4485,7 +4782,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L338",
+      "source_location": "L342",
       "weight": 1.0
     },
     {
@@ -4497,7 +4794,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L341",
+      "source_location": "L345",
       "weight": 1.0
     },
     {
@@ -4509,7 +4806,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L347",
+      "source_location": "L351",
       "weight": 1.0
     },
     {
@@ -4521,7 +4818,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L353",
+      "source_location": "L357",
       "weight": 1.0
     },
     {
@@ -4533,7 +4830,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L534",
+      "source_location": "L538",
       "weight": 1.0
     },
     {
@@ -4545,7 +4842,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L537",
+      "source_location": "L541",
       "weight": 1.0
     },
     {
@@ -4561,7 +4858,7 @@
       "weight": 1.0
     },
     {
-      "source": "sources_tapinstead_appdelegate_appdelegate_twofingerrightclick",
+      "source": "sources_tapinstead_appdelegate_appdelegate_twofingeraction",
       "target": "sources_tapinstead_appdelegate_appdelegate_applyclicksettings",
       "relation": "calls",
       "_origin": "ast",
@@ -4581,7 +4878,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L444",
+      "source_location": "L448",
       "weight": 1.0
     },
     {
@@ -4605,7 +4902,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L382",
+      "source_location": "L389",
       "weight": 1.0
     },
     {
@@ -4617,7 +4914,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L205",
+      "source_location": "L212",
       "weight": 1.0
     },
     {
@@ -4629,7 +4926,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L206",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -4641,7 +4938,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L77",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -4653,7 +4950,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L82",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -4665,7 +4962,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L237",
+      "source_location": "L244",
       "weight": 1.0
     },
     {
@@ -4677,7 +4974,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L238",
+      "source_location": "L245",
       "weight": 1.0
     },
     {
@@ -4689,7 +4986,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L247",
+      "source_location": "L254",
       "weight": 1.0
     },
     {
@@ -4701,7 +4998,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L108",
+      "source_location": "L115",
       "weight": 1.0
     },
     {
@@ -4713,7 +5010,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L110",
+      "source_location": "L117",
       "weight": 1.0
     },
     {
@@ -4725,7 +5022,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L114",
+      "source_location": "L121",
       "weight": 1.0
     },
     {
@@ -4737,7 +5034,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L369",
+      "source_location": "L376",
       "weight": 1.0
     },
     {
@@ -4749,7 +5046,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L44",
+      "source_location": "L49",
       "weight": 1.0
     },
     {
@@ -4761,12 +5058,48 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L195",
+      "source_location": "L202",
       "weight": 1.0
     },
     {
       "source": "sources_tapinstead_multitouchmanager_multitouchmanager_setenabled",
       "target": "sources_tapinstead_multitouchmanager_multitouchmanager_releasedraglock",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L190",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_setenabled",
+      "target": "sources_tapinstead_multitouchmanager_multitouchmanager_resettouchtracking",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L191",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_stop",
+      "target": "sources_tapinstead_multitouchmanager_multitouchmanager_releasedraglock",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L182",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_stop",
+      "target": "sources_tapinstead_multitouchmanager_multitouchmanager_resettouchtracking",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -4774,42 +5107,6 @@
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
       "source_location": "L183",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_setenabled",
-      "target": "sources_tapinstead_multitouchmanager_multitouchmanager_resettouchtracking",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L184",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_stop",
-      "target": "sources_tapinstead_multitouchmanager_multitouchmanager_releasedraglock",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L175",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_stop",
-      "target": "sources_tapinstead_multitouchmanager_multitouchmanager_resettouchtracking",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L176",
       "weight": 1.0
     },
     {
@@ -4821,7 +5118,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L387",
+      "source_location": "L394",
       "weight": 1.0
     },
     {
@@ -4833,7 +5130,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L388",
+      "source_location": "L395",
       "weight": 1.0
     },
     {
@@ -4845,7 +5142,127 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L21",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_preferences_twofingeraction",
+      "target": "sources_tapinstead_preferences_twofingeraction",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mouseheader_shell",
+      "target": "path",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L196",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mousesurface_body",
+      "target": "path",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L179",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_body",
+      "target": "sources_tapinstead_settingsview_mouseheader",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L38",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_body",
+      "target": "sources_tapinstead_settingsview_settingsview_card",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L42",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_body",
+      "target": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L43",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_body",
+      "target": "binding",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L50",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_body",
+      "target": "sources_tapinstead_settingsview_mousesurface",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_body",
+      "target": "sources_tapinstead_settingsview_swift_cgfloat",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L73",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_zonewidth",
+      "target": "binding",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L22",
       "weight": 1.0
     },
     {
@@ -5301,7 +5718,7 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L353",
+      "source_location": "L360",
       "weight": 1.0
     },
     {
@@ -5318,18 +5735,6 @@
     },
     {
       "source": "sources_tapinstead_multitouchmanager_multitouchmanager",
-      "target": "sources_tapinstead_multitouchmanager_swift_cgpoint",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "field",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L57",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_multitouchmanager_multitouchmanager",
       "target": "sources_tapinstead_multitouchmanager_swift_void",
       "relation": "references",
       "_origin": "ast",
@@ -5337,7 +5742,19 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L58",
+      "source_location": "L62",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_multitouchmanager_multitouchmanager",
+      "target": "sources_tapinstead_multitouchmanager_swift_cgpoint",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L66",
       "weight": 1.0
     },
     {
@@ -5361,7 +5778,79 @@
       "confidence_score": 1.0,
       "context": "field",
       "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L17",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_preferences",
+      "target": "sources_tapinstead_preferences_twofingeraction",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mouseheader",
+      "target": "path",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L195",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mousesurface",
+      "target": "sources_tapinstead_settingsview_swift_cgfloat",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L165",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_swift_string",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_swift_bool",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "binding",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "field",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -5377,20 +5866,8 @@
       "weight": 1.0
     },
     {
-      "source": "sources_tapinstead_settingsview_settingsview",
-      "target": "sources_tapinstead_settingsview_swift_float",
-      "relation": "references",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "field",
-      "source_file": "Sources/TapInstead/SettingsView.swift",
-      "source_location": "L6",
-      "weight": 1.0
-    },
-    {
       "source": "sources_tapinsteadlib_githubrelease_asset",
-      "target": "string",
+      "target": "sources_tapinsteadlib_githubrelease_swift_string",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5402,7 +5879,7 @@
     },
     {
       "source": "sources_tapinsteadlib_githubrelease_githubrelease",
-      "target": "string",
+      "target": "sources_tapinsteadlib_githubrelease_swift_string",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5613,7 +6090,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L404",
+      "source_location": "L408",
       "weight": 1.0
     },
     {
@@ -5637,7 +6114,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L118",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -5649,7 +6126,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L209",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -5661,7 +6138,19 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L386",
+      "source_location": "L393",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_swift_double",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -6093,7 +6582,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L216",
+      "source_location": "L220",
       "weight": 1.0
     },
     {
@@ -6105,7 +6594,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L574",
+      "source_location": "L578",
       "weight": 1.0
     },
     {
@@ -6117,7 +6606,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L574",
+      "source_location": "L578",
       "weight": 1.0
     },
     {
@@ -6129,7 +6618,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L404",
+      "source_location": "L408",
       "weight": 1.0
     },
     {
@@ -6141,7 +6630,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L404",
+      "source_location": "L408",
       "weight": 1.0
     },
     {
@@ -6153,7 +6642,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L500",
+      "source_location": "L504",
       "weight": 1.0
     },
     {
@@ -6165,7 +6654,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L454",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -6177,7 +6666,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L490",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -6189,7 +6678,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L553",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -6201,7 +6690,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L553",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -6213,7 +6702,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L553",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -6225,7 +6714,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L512",
+      "source_location": "L516",
       "weight": 1.0
     },
     {
@@ -6237,7 +6726,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L388",
+      "source_location": "L392",
       "weight": 1.0
     },
     {
@@ -6249,7 +6738,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L237",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -6285,7 +6774,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L533",
+      "source_location": "L537",
       "weight": 1.0
     },
     {
@@ -6297,7 +6786,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L533",
+      "source_location": "L537",
       "weight": 1.0
     },
     {
@@ -6309,7 +6798,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L101",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -6321,7 +6810,19 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L346",
+      "source_location": "L353",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_init",
+      "target": "sources_tapinstead_multitouchmanager_swift_cgpoint",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -6333,7 +6834,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L209",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -6345,7 +6846,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L209",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -6357,7 +6858,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L209",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -6385,6 +6886,18 @@
       "weight": 1.0
     },
     {
+      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_setclicksettings",
+      "target": "sources_tapinstead_preferences_twofingeraction",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/MultitouchManager.swift",
+      "source_location": "L40",
+      "weight": 1.0
+    },
+    {
       "source": "sources_tapinstead_multitouchmanager_multitouchmanager_setdraglockavailable",
       "target": "sources_tapinstead_multitouchmanager_swift_bool",
       "relation": "references",
@@ -6393,7 +6906,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L189",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -6405,7 +6918,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L179",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -6417,7 +6930,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L386",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -6429,12 +6942,72 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L386",
+      "source_location": "L393",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_card",
+      "target": "content",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_card",
+      "target": "sources_tapinstead_settingsview_swift_string",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "target": "binding",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "target": "sources_tapinstead_settingsview_swift_bool",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "target": "sources_tapinstead_settingsview_swift_string",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "parameter_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
       "source": "sources_tapinsteadlib_githubrelease_githubrelease_components",
-      "target": "string",
+      "target": "sources_tapinsteadlib_githubrelease_swift_string",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -6446,7 +7019,7 @@
     },
     {
       "source": "sources_tapinsteadlib_githubrelease_githubrelease_updateurl",
-      "target": "string",
+      "target": "sources_tapinsteadlib_githubrelease_swift_string",
       "relation": "references",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -6633,7 +7206,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Tests/DeviceLifecycle/main.swift",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -6645,7 +7218,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Tests/DeviceLifecycle/main.swift",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -6684,7 +7257,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L500",
+      "source_location": "L504",
       "weight": 1.0
     },
     {
@@ -6699,7 +7272,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L454",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -6714,7 +7287,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L490",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -6729,7 +7302,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L553",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -6744,7 +7317,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L364",
+      "source_location": "L368",
       "weight": 1.0
     },
     {
@@ -6759,7 +7332,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L346",
+      "source_location": "L353",
       "weight": 1.0
     },
     {
@@ -6774,7 +7347,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L107",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -6789,7 +7362,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L386",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -6804,7 +7377,7 @@
         "swift_plain_return": true
       },
       "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L34",
+      "source_location": "L45",
       "weight": 1.0
     },
     {
@@ -6861,7 +7434,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L404",
+      "source_location": "L408",
       "weight": 1.0
     },
     {
@@ -6873,7 +7446,31 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L118",
+      "source_location": "L125",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_card",
+      "target": "view",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "target": "view",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "return_type",
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L126",
       "weight": 1.0
     },
     {
@@ -6934,6 +7531,39 @@
       "context": "script_invocation",
       "source_file": "run_tests.sh",
       "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_twofingeraction",
+      "target": "sources_tapinstead_preferences_twofingeraction_off",
+      "relation": "case_of",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_twofingeraction",
+      "target": "sources_tapinstead_preferences_twofingeraction_quicklook",
+      "relation": "case_of",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_twofingeraction",
+      "target": "sources_tapinstead_preferences_twofingeraction_rightclick",
+      "relation": "case_of",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L4",
       "weight": 1.0
     },
     {
@@ -7153,7 +7783,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/TESTING.md",
-      "source_location": "L104",
+      "source_location": "L106",
       "weight": 1.0
     },
     {
@@ -7164,7 +7794,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/TESTING.md",
-      "source_location": "L117",
+      "source_location": "L119",
       "weight": 1.0
     },
     {
@@ -7175,7 +7805,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/TESTING.md",
-      "source_location": "L127",
+      "source_location": "L131",
       "weight": 1.0
     },
     {
@@ -7285,7 +7915,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/TESTING.md",
-      "source_location": "L134",
+      "source_location": "L138",
       "weight": 1.0
     },
     {
@@ -7296,7 +7926,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "docs/TESTING.md",
-      "source_location": "L152",
+      "source_location": "L156",
       "weight": 1.0
     },
     {
@@ -7428,7 +8058,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L112",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -7439,7 +8069,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L116",
+      "source_location": "L112",
       "weight": 1.0
     },
     {
@@ -7450,7 +8080,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L122",
+      "source_location": "L118",
       "weight": 1.0
     },
     {
@@ -7494,7 +8124,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L86",
+      "source_location": "L82",
       "weight": 1.0
     },
     {
@@ -7505,18 +8135,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L92",
-      "weight": 1.0
-    },
-    {
-      "source": "readme_troubleshooting",
-      "target": "readme_macos_reports_that_the_app_is_damaged",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "README.md",
-      "source_location": "L100",
+      "source_location": "L88",
       "weight": 1.0
     },
     {
@@ -7527,7 +8146,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L104",
+      "source_location": "L100",
       "weight": 1.0
     },
     {
@@ -7538,7 +8157,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L108",
+      "source_location": "L104",
       "weight": 1.0
     },
     {
@@ -7549,7 +8168,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L94",
+      "source_location": "L90",
+      "weight": 1.0
+    },
+    {
+      "source": "readme_troubleshooting",
+      "target": "readme_macos_reports_that_the_app_is_damaged",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": "L96",
       "weight": 1.0
     },
     {
@@ -7571,7 +8201,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L68",
+      "source_location": "L70",
       "weight": 1.0
     },
     {
@@ -7582,7 +8212,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L72",
+      "source_location": "L74",
       "weight": 1.0
     },
     {
@@ -7593,7 +8223,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "README.md",
-      "source_location": "L82",
+      "source_location": "L78",
       "weight": 1.0
     },
     {
@@ -7626,7 +8256,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L386",
+      "source_location": "L393",
       "weight": 1.0
     },
     {
@@ -7642,13 +8272,46 @@
     },
     {
       "source": "sources_tapinstead_preferences",
+      "target": "sources_tapinstead_preferences_twofingeraction",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences",
       "target": "sources_tapinstead_preferences_preferences",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L4",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview",
+      "target": "sources_tapinstead_settingsview_mousesurface",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L164",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview",
+      "target": "sources_tapinstead_settingsview_mouseheader",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L194",
       "weight": 1.0
     },
     {
@@ -7758,7 +8421,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Tests/DeviceLifecycle/main.swift",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0
     },
     {
@@ -7836,6 +8499,39 @@
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
       "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_twofingeraction",
+      "target": "string",
+      "relation": "implements",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mouseheader",
+      "target": "view",
+      "relation": "implements",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L194",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mousesurface",
+      "target": "view",
+      "relation": "implements",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -8049,7 +8745,7 @@
     },
     {
       "source": "sources_tapinstead_appdelegate_appdelegate",
-      "target": "sources_tapinstead_appdelegate_appdelegate_twofingerrightclick",
+      "target": "sources_tapinstead_appdelegate_appdelegate_twofingeraction",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -8088,7 +8784,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L216",
+      "source_location": "L220",
       "weight": 1.0
     },
     {
@@ -8099,7 +8795,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L237",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -8121,7 +8817,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L272",
+      "source_location": "L276",
       "weight": 1.0
     },
     {
@@ -8132,7 +8828,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L293",
+      "source_location": "L297",
       "weight": 1.0
     },
     {
@@ -8143,18 +8839,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L298",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_appdelegate_appdelegate",
-      "target": "sources_tapinstead_appdelegate_appdelegate_startmultitouchmanager",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L308",
+      "source_location": "L302",
       "weight": 1.0
     },
     {
@@ -8170,13 +8855,24 @@
     },
     {
       "source": "sources_tapinstead_appdelegate_appdelegate",
+      "target": "sources_tapinstead_appdelegate_appdelegate_startmultitouchmanager",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/AppDelegate.swift",
+      "source_location": "L312",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_appdelegate_appdelegate",
       "target": "sources_tapinstead_appdelegate_appdelegate_setupdrageventtap",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L364",
+      "source_location": "L368",
       "weight": 1.0
     },
     {
@@ -8198,7 +8894,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L388",
+      "source_location": "L392",
       "weight": 1.0
     },
     {
@@ -8209,7 +8905,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L393",
+      "source_location": "L397",
       "weight": 1.0
     },
     {
@@ -8220,7 +8916,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L404",
+      "source_location": "L408",
       "weight": 1.0
     },
     {
@@ -8231,7 +8927,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L430",
+      "source_location": "L434",
       "weight": 1.0
     },
     {
@@ -8242,7 +8938,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L439",
+      "source_location": "L443",
       "weight": 1.0
     },
     {
@@ -8264,7 +8960,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L454",
+      "source_location": "L458",
       "weight": 1.0
     },
     {
@@ -8275,7 +8971,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L465",
+      "source_location": "L469",
       "weight": 1.0
     },
     {
@@ -8286,7 +8982,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L490",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -8297,7 +8993,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L500",
+      "source_location": "L504",
       "weight": 1.0
     },
     {
@@ -8308,7 +9004,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L512",
+      "source_location": "L516",
       "weight": 1.0
     },
     {
@@ -8319,7 +9015,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L533",
+      "source_location": "L537",
       "weight": 1.0
     },
     {
@@ -8330,7 +9026,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L553",
+      "source_location": "L557",
       "weight": 1.0
     },
     {
@@ -8341,7 +9037,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L574",
+      "source_location": "L578",
       "weight": 1.0
     },
     {
@@ -8363,7 +9059,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L101",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -8374,7 +9070,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L107",
+      "source_location": "L114",
       "weight": 1.0
     },
     {
@@ -8385,7 +9081,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L118",
+      "source_location": "L125",
       "weight": 1.0
     },
     {
@@ -8396,7 +9092,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L140",
+      "source_location": "L147",
       "weight": 1.0
     },
     {
@@ -8407,7 +9103,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L165",
+      "source_location": "L172",
       "weight": 1.0
     },
     {
@@ -8418,7 +9114,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L179",
+      "source_location": "L186",
       "weight": 1.0
     },
     {
@@ -8429,7 +9125,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L189",
+      "source_location": "L196",
       "weight": 1.0
     },
     {
@@ -8440,7 +9136,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L200",
+      "source_location": "L207",
       "weight": 1.0
     },
     {
@@ -8451,7 +9147,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L209",
+      "source_location": "L216",
       "weight": 1.0
     },
     {
@@ -8462,7 +9158,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L346",
+      "source_location": "L353",
       "weight": 1.0
     },
     {
@@ -8473,7 +9169,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L353",
+      "source_location": "L360",
       "weight": 1.0
     },
     {
@@ -8484,7 +9180,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L358",
+      "source_location": "L365",
       "weight": 1.0
     },
     {
@@ -8495,7 +9191,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L365",
+      "source_location": "L372",
       "weight": 1.0
     },
     {
@@ -8506,7 +9202,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L373",
+      "source_location": "L380",
       "weight": 1.0
     },
     {
@@ -8517,7 +9213,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L381",
+      "source_location": "L388",
       "weight": 1.0
     },
     {
@@ -8539,7 +9235,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L48",
+      "source_location": "L52",
       "weight": 1.0
     },
     {
@@ -8550,7 +9246,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L59",
+      "source_location": "L63",
       "weight": 1.0
     },
     {
@@ -8561,7 +9257,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L62",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -8572,7 +9268,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L66",
+      "source_location": "L73",
       "weight": 1.0
     },
     {
@@ -8594,7 +9290,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L92",
+      "source_location": "L99",
       "weight": 1.0
     },
     {
@@ -8605,7 +9301,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L17",
+      "source_location": "L28",
       "weight": 1.0
     },
     {
@@ -8616,7 +9312,117 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/Preferences.swift",
-      "source_location": "L34",
+      "source_location": "L45",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_preferences_preferences",
+      "target": "sources_tapinstead_preferences_preferences_twofingeraction",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/Preferences.swift",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mouseheader",
+      "target": "sources_tapinstead_settingsview_mouseheader_shell",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L195",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mouseheader",
+      "target": "sources_tapinstead_settingsview_mouseheader_body",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L209",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_mousesurface",
+      "target": "sources_tapinstead_settingsview_mousesurface_body",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L167",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_settingsview_actiondescription",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_settingsview_zonecontrols",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L104",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_settingsview_switchrow",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L126",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_settingsview_card",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L147",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_settingsview_zoneenabled",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "sources_tapinstead_settingsview_settingsview",
+      "target": "sources_tapinstead_settingsview_settingsview_zonewidth",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Sources/TapInstead/SettingsView.swift",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -8627,18 +9433,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/SettingsView.swift",
-      "source_location": "L11",
+      "source_location": "L29",
       "weight": 1.0
     },
     {
       "source": "sources_tapinstead_settingsview_settingsview",
-      "target": "sources_tapinstead_settingsview_settingsview_thresholds",
+      "target": "sources_tapinstead_settingsview_settingsview_twofingerrightclick",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Sources/TapInstead/SettingsView.swift",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -9403,7 +10209,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L407",
+      "source_location": "L411",
       "weight": 1.0
     },
     {
@@ -9427,7 +10233,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L294",
+      "source_location": "L298",
       "weight": 1.0
     },
     {
@@ -9439,7 +10245,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L246",
+      "source_location": "L250",
       "weight": 1.0
     },
     {
@@ -9463,7 +10269,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L314",
+      "source_location": "L318",
       "weight": 1.0
     },
     {
@@ -9475,7 +10281,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L315",
+      "source_location": "L319",
       "weight": 1.0
     },
     {
@@ -9487,7 +10293,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/AppDelegate.swift",
-      "source_location": "L355",
+      "source_location": "L359",
       "weight": 1.0
     },
     {
@@ -9511,7 +10317,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L374",
+      "source_location": "L381",
       "weight": 1.0
     },
     {
@@ -9523,7 +10329,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L235",
+      "source_location": "L242",
       "weight": 1.0
     },
     {
@@ -9535,7 +10341,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L236",
+      "source_location": "L243",
       "weight": 1.0
     },
     {
@@ -9547,7 +10353,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L248",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -9559,7 +10365,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L252",
+      "source_location": "L259",
       "weight": 1.0
     },
     {
@@ -9571,7 +10377,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L257",
+      "source_location": "L264",
       "weight": 1.0
     },
     {
@@ -9583,7 +10389,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L269",
+      "source_location": "L276",
       "weight": 1.0
     },
     {
@@ -9595,7 +10401,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L304",
+      "source_location": "L311",
       "weight": 1.0
     },
     {
@@ -9607,7 +10413,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L321",
+      "source_location": "L328",
       "weight": 1.0
     },
     {
@@ -9619,7 +10425,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L331",
+      "source_location": "L338",
       "weight": 1.0
     },
     {
@@ -9631,7 +10437,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L334",
+      "source_location": "L341",
       "weight": 1.0
     },
     {
@@ -9643,7 +10449,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L366",
+      "source_location": "L373",
       "weight": 1.0
     },
     {
@@ -9655,7 +10461,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L367",
+      "source_location": "L374",
       "weight": 1.0
     },
     {
@@ -9667,7 +10473,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -9679,7 +10485,7 @@
       "confidence_score": 0.8,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L193",
+      "source_location": "L200",
       "weight": 1.0
     },
     {
@@ -10560,18 +11366,6 @@
     },
     {
       "source": "sources_tapinstead_multitouchmanager_multitouchmanager_processtouches",
-      "target": "cgevent",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L243",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_processtouches",
       "target": "sources_tapinsteadlib_twofingertapdetector_surfacetouch",
       "relation": "calls",
       "_origin": "ast",
@@ -10579,19 +11373,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L248",
-      "weight": 1.0
-    },
-    {
-      "source": "sources_tapinstead_multitouchmanager_multitouchmanager_releasedraglock",
-      "target": "cgevent",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "context": "call",
-      "source_file": "Sources/TapInstead/MultitouchManager.swift",
-      "source_location": "L361",
+      "source_location": "L255",
       "weight": 1.0
     },
     {
@@ -10603,7 +11385,7 @@
       "confidence_score": 0.85,
       "context": "call",
       "source_file": "Tests/DeviceLifecycle/main.swift",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0
     },
     {
@@ -10692,5 +11474,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "c38d2ee4d8ec62a9aee9f2be7ee68592dfbf7a68"
+  "built_at_commit": "010f89b4748317d3393b9ed53be280599e46a340"
 }

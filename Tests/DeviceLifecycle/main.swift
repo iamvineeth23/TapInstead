@@ -1,4 +1,5 @@
-let manager = MultitouchManager()
+var cursor = CGPoint.zero
+let manager = MultitouchManager(cursorPosition: { cursor })
 
 for _ in 0..<100 {
     precondition(manager.refreshConnection(), "The mock external device should start")
@@ -56,19 +57,19 @@ print("Quick Look gesture routing passed")
 
 var clicks: [Bool] = []
 manager.onTapCandidate = { _, right in clicks.append(right) }
-manager.setClickSettings(twoFingerRightClick: true, keepZone: false, threshold: 0.6)
+manager.setClickSettings(twoFingerAction: .rightClick, keepZone: false, threshold: 0.6)
 frame([1, 2], 6)
 frame([], 6.1)
 frame([3], 7)
 frame([], 7.1)
 precondition(clicks == [true, false] && previews == 3)
-manager.setClickSettings(twoFingerRightClick: true, keepZone: true, threshold: 0.5)
+manager.setClickSettings(twoFingerAction: .rightClick, keepZone: true, threshold: 0.5)
 frame([2], 8)
 frame([], 8.1)
 frame([1, 2], 9)
 frame([], 9.1)
 precondition(clicks == [true, false, true, true] && previews == 3)
-manager.setClickSettings(twoFingerRightClick: false, keepZone: false, threshold: 0.6)
+manager.setClickSettings(twoFingerAction: .quickLook, keepZone: false, threshold: 0.6)
 frame([2], 10)
 frame([], 10.1)
 frame([3], 11)
@@ -77,3 +78,29 @@ frame([1, 2], 12)
 frame([], 12.1)
 precondition(clicks == [true, false, true, true, false, true] && previews == 4)
 print("Right-click settings routing passed")
+
+manager.setClickSettings(twoFingerAction: .off, keepZone: false, threshold: 0.6)
+frame([1], 13)
+frame([1, 2], 13.02)
+frame([2], 13.07)
+frame([], 13.1)
+precondition(previews == 4 && clicks.count == 6, "Off must consume both fingers without clicking")
+frame([3], 14)
+frame([], 14.1)
+precondition(clicks.count == 7 && clicks.last == true)
+
+var dragStates = [Bool]()
+manager.onDragLockChanged = { _, locked in dragStates.append(locked) }
+manager.setDragLockAvailable(true)
+frame([1], 15)
+frame([], 15.05)
+// The first click on the slider track changes the zone before the second touch.
+manager.setClickSettings(twoFingerAction: .off, keepZone: false, threshold: 0.55)
+frame([1], 15.2)
+cursor.x += 10
+frame([1], 15.25)
+manager.setClickSettings(twoFingerAction: .off, keepZone: false, threshold: 0.5)
+frame([], 15.4)
+precondition(dragStates == [true, false], "Slider changes must preserve tap-and-drag")
+precondition(clicks.count == 8, "Drag release must not click")
+print("Disabled two-finger taps and slider drag passed")
