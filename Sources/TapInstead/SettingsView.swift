@@ -92,6 +92,10 @@ struct SettingsView: View {
                 }
                 .padding(.horizontal, 40)
             }
+
+            Button("Reset to default", action: app.resetSettings)
+                .help("Restore all TapInstead settings, including tap to click and double-tap to drag.")
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .padding([.horizontal, .bottom], 20)
         .padding(.top, 4)

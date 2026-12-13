@@ -112,6 +112,7 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Open **Accessibility Instructions**, choose **Close window**, and verify the app stays in the menu bar and the instructions can be reopened.
 - [ ] Tap left side of mouse triggers left-click
 - [ ] Tap right side of mouse triggers right-click
+- [ ] Change the zone size, select two-finger Right Click, keep the one-finger zone, and disable drag and TapInstead. Click Reset to default. Verify the app and drag are enabled, Quick Look is selected, and the zone is 40%. Relaunch and verify persistence. Switch to two-finger Right Click and verify the keep-zone checkbox is cleared.
 - [ ] Open Settings twice and verify a single window. Toggle Enable TapInstead from both the window and menu. Verify they stay in sync and disabled gestures leave physical input intact.
 - [ ] Set the slider to 35%. Verify the rightmost 35% is highlighted and taps switch to right-click past 65% from the left. Verify the radio buttons and segmented control stay in sync. Select two-finger Right-click and confirm the boundary control dims, the whole surface gives primary taps, and two fingers right-click outside Finder too.
 - [ ] Keep the one-finger zone and verify both ways to right-click. Return to Quick Look and verify the saved boundary. Relaunch and verify all settings persist.

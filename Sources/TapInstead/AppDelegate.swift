@@ -42,6 +42,14 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         }
     }
 
+    func resetSettings() {
+        twoFingerAction = .quickLook
+        keepRightClickZone = false
+        threshold = Preferences.defaultRightClickThreshold
+        dragEnabled = true
+        isEnabled = true
+    }
+
     private func applyClickSettings() {
         tapClickGeneration += 1
         multitouchManager?.setClickSettings(twoFingerAction: twoFingerAction,

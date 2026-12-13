@@ -1,16 +1,16 @@
 # Graph Report - TapInstead  (2026-12-13)
 
 ## Corpus Check
-- 26 files · ~99,628 words
+- 26 files · ~99,724 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 332 nodes · 613 edges · 17 communities (12 shown, 3 thin omitted)
+- 333 nodes · 614 edges · 17 communities (12 shown, 3 thin omitted)
 - Extraction: 82% EXTRACTED · 18% INFERRED · 0% AMBIGUOUS · INFERRED: 111 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `010f89b4`
+- Built from commit: `f06e74a0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,7 @@
 - TwoFingerAction
 
 ## God Nodes (most connected - your core abstractions)
-1. `AppDelegate` - 50 edges
+1. `AppDelegate` - 51 edges
 2. `MultitouchManager` - 42 edges
 3. `TapDetectorTests` - 27 edges
 4. `TapDetector` - 18 edges
@@ -61,8 +61,8 @@
 ## Communities (17 total, 3 thin omitted)
 
 ### Community 0 - "AppDelegate"
-Cohesion: 0.07
-Nodes (27): AXUIElement, CFMachPort, CFRunLoopSource, CGEvent, CGEventSource, CGEventTapProxy, CGEventType, Int64 (+19 more)
+Cohesion: 0.06
+Nodes (29): AXUIElement, CFMachPort, CFRunLoopSource, CGEvent, CGEventSource, CGEventTapProxy, CGEventType, Int64 (+21 more)
 
 ### Community 1 - "TapDetectorTests"
 Cohesion: 0.13
@@ -73,8 +73,8 @@ Cohesion: 0.16
 Nodes (16): MTTouch, Double, Int, Int32, touchCallback(), Bool, CGFloat, CGPoint (+8 more)
 
 ### Community 3 - "MultitouchManager"
-Cohesion: 0.10
-Nodes (18): CFArray, io_iterator_t, IONotificationPortRef, mach_port_t, MTDeviceRef, Set, .isEnabled, MultitouchManager (+10 more)
+Cohesion: 0.11
+Nodes (15): CFArray, io_iterator_t, IONotificationPortRef, mach_port_t, MTDeviceRef, Set, MultitouchManager, .defaultIOKitPort (+7 more)
 
 ### Community 4 - "CoreGraphics"
 Cohesion: 0.23
@@ -105,21 +105,21 @@ Cohesion: 0.19
 Nodes (11): Decodable, Error, Asset, GitHubRelease, Int, String, UpdateError, invalidVersion (+3 more)
 
 ### Community 16 - "TwoFingerAction"
-Cohesion: 0.25
-Nodes (9): Preferences, .rightClickThreshold, .twoFingerAction, Float, TwoFingerAction, off, quickLook, rightClick (+1 more)
+Cohesion: 0.22
+Nodes (10): Float, Preferences, .rightClickThreshold, .twoFingerAction, Float, TwoFingerAction, off, quickLook (+2 more)
 
 ## Knowledge Gaps
 - **67 isolated node(s):** `PackageDescription`, `Carbon.HIToolbox`, `ApplicationServices`, `AppKit`, `IOKit` (+62 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 116 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 117 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `MultitouchManager` connect `MultitouchManager` to `AppDelegate`, `TapDetectorTests`, `.processTouches`, `CoreGraphics`, `.process`?**
+- **Why does `MultitouchManager` connect `MultitouchManager` to `AppDelegate`, `TapDetectorTests`, `.processTouches`, `CoreGraphics`, `.process`, `TwoFingerAction`?**
   _High betweenness centrality (0.340) - this node is a cross-community bridge._
 - **Why does `AppDelegate` connect `AppDelegate` to `MultitouchManager`, `SettingsView`, `GitHubRelease`?**
-  _High betweenness centrality (0.295) - this node is a cross-community bridge._
+  _High betweenness centrality (0.298) - this node is a cross-community bridge._
 - **Why does `SettingsView` connect `SettingsView` to `AppDelegate`?**
   _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `MultitouchManager` (e.g. with `TapDetector` and `TapDragDetector`) actually correct?**
@@ -127,6 +127,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `PackageDescription`, `Carbon.HIToolbox`, `ApplicationServices` to the rest of the system?**
   _67 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AppDelegate` be split into smaller, more focused modules?**
-  _Cohesion score 0.07142857142857142 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
 - **Should `TapDetectorTests` be split into smaller, more focused modules?**
   _Cohesion score 0.13363363363363365 - nodes in this community are weakly interconnected._
