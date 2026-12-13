@@ -1,3 +1,6 @@
+import AppKit
+import Foundation
+
 var cursor = CGPoint.zero
 let manager = MultitouchManager(
     cursorPosition: { cursor },
@@ -108,3 +111,100 @@ frame([], 15.4)
 precondition(dragStates == [true, false], "Slider changes must preserve tap-and-drag")
 precondition(clicks.count == 8, "Drag release must not click")
 print("Disabled two-finger taps and slider drag passed")
+
+let suiteName = "TapInsteadDelegateTests.\(UUID().uuidString)"
+let defaults = UserDefaults(suiteName: suiteName)!
+defer { defaults.removePersistentDomain(forName: suiteName) }
+
+final class SettingsRecordingManager: MultitouchManager {
+    var clickSettings: (TwoFingerAction, Bool, Float)?
+    var dragAvailable: Bool?
+    var enabled: Bool?
+    var dragInterruptions = 0
+
+    override func setClickSettings(twoFingerAction: TwoFingerAction, keepZone: Bool, threshold: Float) {
+        clickSettings = (twoFingerAction, keepZone, threshold)
+    }
+
+    override func setDragLockAvailable(_ available: Bool) { dragAvailable = available }
+    override func setEnabled(_ enabled: Bool) { self.enabled = enabled }
+    override func interruptDrag() { dragInterruptions += 1 }
+}
+
+let preferences = Preferences(defaults: defaults)
+var postedEvents: [CGEventType] = []
+let delegate = AppDelegate(preferences: preferences, isOnActiveDisplay: { _ in true },
+                           postEvent: { event, _ in postedEvents.append(event.type) })
+let recordingManager = SettingsRecordingManager()
+delegate.multitouchManager = recordingManager
+delegate.enabledMenuItem = NSMenuItem()
+delegate.isDragButtonDown = true
+delegate.isEnabled = false
+precondition(postedEvents == [.leftMouseUp] && !delegate.isDragButtonDown)
+precondition(!preferences.isEnabled && recordingManager.enabled == false && delegate.enabledMenuItem?.state == .off)
+delegate.isDragButtonDown = true
+delegate.dragEnabled = false
+precondition(postedEvents == [.leftMouseUp, .leftMouseUp] && !delegate.isDragButtonDown)
+precondition(!preferences.dragEnabled && recordingManager.dragAvailable == false)
+delegate.twoFingerAction = .rightClick
+precondition(preferences.twoFingerAction == .rightClick && recordingManager.clickSettings?.0 == .rightClick)
+delegate.keepRightClickZone = true
+precondition(preferences.keepRightClickZone && recordingManager.clickSettings?.1 == true)
+delegate.threshold = 0.75
+precondition(preferences.rightClickThreshold == 0.75 && recordingManager.clickSettings?.2 == 0.75)
+let generationBeforeReset = delegate.tapClickGeneration
+recordingManager.dragAvailable = nil
+recordingManager.enabled = nil
+recordingManager.clickSettings = nil
+delegate.enabledMenuItem?.state = .mixed
+delegate.resetSettings()
+precondition(delegate.isEnabled && recordingManager.enabled == true && delegate.enabledMenuItem?.state == .on)
+precondition(delegate.dragEnabled && recordingManager.dragAvailable == false)
+precondition(recordingManager.clickSettings?.0 == .quickLook && recordingManager.clickSettings?.1 == false
+             && recordingManager.clickSettings?.2 == 0.6)
+precondition(delegate.tapClickGeneration > generationBeforeReset)
+print("Delegate settings setters and reset passed")
+
+delegate.isDragButtonDown = true
+let movement = CGEvent(mouseEventSource: nil, mouseType: .mouseMoved, mouseCursorPosition: .zero, mouseButton: .left)!
+_ = delegate.handleDragEvent(proxy: nil, type: .mouseMoved, event: movement)
+precondition(movement.type == .leftMouseDragged && delegate.isDragButtonDown)
+_ = delegate.handleDragEvent(proxy: nil, type: .tapDisabledByTimeout, event: movement)
+precondition(!delegate.isDragButtonDown && recordingManager.dragInterruptions == 1
+             && postedEvents == [.leftMouseUp, .leftMouseUp, .leftMouseUp])
+print("Delegate drag event transformation and interruption passed")
+
+func verifyTapDelivery(expected: Bool, beforeDelivery: @escaping () -> Void = {},
+                       initialAge: Double = 1, lateScroll: Bool = false) {
+    var readCount = 0
+    var delivered = false
+    var complete = false
+    let start = DispatchTime.now()
+    delegate.queueTap(scroll: {
+        readCount += 1
+        return TapSuppression.Scroll(sessionCount: lateScroll && readCount > 1 ? 2 : 1,
+                                     hardwareCount: 1, sessionAge: initialAge, hardwareAge: 1)
+    }) { app in
+        precondition(app === delegate && Thread.isMainThread)
+        precondition(DispatchTime.now().uptimeNanoseconds - start.uptimeNanoseconds >= 70_000_000)
+        precondition(!delivered)
+        delivered = true
+        app.synthesizeClick(at: .zero, isRightClick: false)
+    }
+    DispatchQueue.main.async(execute: beforeDelivery)
+    DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(150)) { complete = true }
+    let deadline = Date().addingTimeInterval(3)
+    while !complete && Date() < deadline {
+        RunLoop.main.run(until: Date().addingTimeInterval(0.01))
+    }
+    precondition(complete && delivered == expected)
+}
+
+postedEvents.removeAll()
+verifyTapDelivery(expected: true)
+precondition(postedEvents == [.leftMouseDown, .leftMouseUp])
+verifyTapDelivery(expected: false, beforeDelivery: { delegate.resetSettings() })
+verifyTapDelivery(expected: false, initialAge: 0.01)
+verifyTapDelivery(expected: false, lateScroll: true)
+precondition(postedEvents == [.leftMouseDown, .leftMouseUp])
+print("Delegate asynchronous tap delivery and cancellation passed")

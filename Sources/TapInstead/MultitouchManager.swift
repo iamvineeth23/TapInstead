@@ -28,7 +28,7 @@ class MultitouchManager {
     private var touchIsSwipe = false
     private var lastSwipeEndTimestamp: TimeInterval?
 
-    private var rightClickThreshold: Float? = Preferences.rightClickThreshold
+    private var rightClickThreshold: Float? = Preferences.shared.rightClickThreshold
     private var twoFingerAction = TwoFingerAction.quickLook
 
     func setClickSettings(twoFingerAction: TwoFingerAction, keepZone: Bool, threshold: Float) {

@@ -38,3 +38,41 @@ struct GitHubRelease: Decodable {
         return result
     }
 }
+
+enum UpdateResult: Equatable {
+    case current
+    case available(URL)
+    case failed
+
+    init(release: GitHubRelease?, installed: String?) {
+        guard let release = release, let installed = installed else {
+            self = .failed
+            return
+        }
+        do {
+            if let url = try release.updateURL(installed: installed) {
+                self = .available(url)
+            } else {
+                self = .current
+            }
+        } catch {
+            self = .failed
+        }
+    }
+
+    var action: (title: String, url: URL)? {
+        switch self {
+        case .current:
+            return nil
+        case .available(let url):
+            return (url.pathExtension == "dmg" ? "Download Update" : "View Release", url)
+        case .failed:
+            return ("View Releases", URL(string: "https://github.com/iamvineeth23/TapInstead/releases")!)
+        }
+    }
+
+    func openConfirmedAction(confirmed: Bool, open: (URL) -> Bool) -> URL? {
+        guard confirmed, let url = action?.url else { return nil }
+        return open(url) ? nil : url
+    }
+}

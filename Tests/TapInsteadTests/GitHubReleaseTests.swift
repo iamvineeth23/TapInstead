@@ -27,3 +27,24 @@ final class GitHubReleaseTests: XCTestCase {
         }
     }
 }
+
+extension GitHubReleaseTests {
+    func testUpdateDialogActionRequiresConfirmationAndReportsOpenFailure() {
+        let release = GitHubRelease(tag_name: "v1.2.0", assets: [.init(name: "TapInstead.dmg")])
+        let update = UpdateResult(release: release, installed: "1.1")
+        XCTAssertEqual(update.action?.title, "Download Update")
+        XCTAssertNil(update.openConfirmedAction(confirmed: false) { _ in
+            XCTFail("Cancel must not open the browser")
+            return true
+        })
+        XCTAssertNil(update.openConfirmedAction(confirmed: true) { url in
+            XCTAssertEqual(url.lastPathComponent, "TapInstead.dmg")
+            return true
+        })
+        XCTAssertEqual(update.openConfirmedAction(confirmed: true) { _ in false }, update.action?.url)
+        XCTAssertNil(UpdateResult(release: release, installed: "1.2").action)
+        XCTAssertEqual(UpdateResult(release: nil, installed: "1.2").action?.title, "View Releases")
+        let page = GitHubRelease(tag_name: "v1.2.0", assets: [])
+        XCTAssertEqual(UpdateResult(release: page, installed: "1.1").action?.title, "View Release")
+    }
+}

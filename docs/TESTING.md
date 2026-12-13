@@ -13,7 +13,7 @@ Sources/
 ├── TapInstead/                     # App lifecycle, multitouch bridge, and settings
 └── TapInsteadLib/              # Tap and tap-drag gesture detectors
 Tests/
-└── TapInsteadTests/            # 30 gesture unit tests
+└── TapInsteadTests/            # SwiftPM unit tests
 ```
 
 The pure-logic components (`TapDetector` and `TapDragDetector`) run independently of system event taps and private frameworks, allowing instant, deterministic unit testing via Swift Package Manager.
@@ -45,6 +45,8 @@ The device lifecycle check compiles the production multitouch manager against a 
 GitHub Actions runs `./run_tests.sh` on branch pushes and pull requests. Tagged releases run the same workflow and require it to pass before signing, packaging, or publishing.
 
 ## Test Suites
+
+SwiftPM tests preference persistence, reset and migration, the delayed-tap predicates, Quick Look focus decisions, drag event fields, and update actions. The native mock test compiles the delegate and settings view with the app sources. It exercises setter and reset wiring and runs the actual main-queue delay with controlled scroll readings and captured synthetic events. Verify live Accessibility queries, Window Server event delivery, the settings UI, and update dialogs with the manual checklist.
 
 ### TapDetectorTests (22 tests)
 

@@ -7,47 +7,90 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     var statusItem: NSStatusItem?
     var multitouchManager: MultitouchManager?
     private var settingsWindow: NSWindow?
-    @Published var isEnabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true {
-        didSet {
-            UserDefaults.standard.set(isEnabled, forKey: "enabled")
-            statusItem?.menu?.items.first?.state = isEnabled ? .on : .off
-            tapClickGeneration += 1
-            multitouchManager?.setEnabled(isEnabled)
-            if !isEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
+    private let preferences: Preferences
+    private let isOnActiveDisplay: (CGPoint) -> Bool
+    private let postEvent: (CGEvent, CGEventTapLocation) -> Void
+    @Published private var settings: Preferences.Settings
+    var enabledMenuItem: NSMenuItem?
+
+    override convenience init() {
+        self.init(preferences: .shared)
+    }
+
+    init(
+        preferences: Preferences,
+        isOnActiveDisplay: @escaping (CGPoint) -> Bool = AppDelegate.isOnActiveDisplay,
+        postEvent: @escaping (CGEvent, CGEventTapLocation) -> Void = { $0.post(tap: $1) }
+    ) {
+        self.preferences = preferences
+        self.isOnActiveDisplay = isOnActiveDisplay
+        self.postEvent = postEvent
+        settings = preferences.settings
+        super.init()
+    }
+
+    var isEnabled: Bool {
+        get { settings.isEnabled }
+        set {
+            preferences.isEnabled = newValue
+            settings.isEnabled = newValue
+            applyEnabledSetting()
         }
     }
-    @Published var twoFingerAction = Preferences.twoFingerAction {
-        didSet {
-            Preferences.twoFingerAction = twoFingerAction
+
+    var twoFingerAction: TwoFingerAction {
+        get { settings.twoFingerAction }
+        set {
+            preferences.twoFingerAction = newValue
+            settings.twoFingerAction = newValue
             applyClickSettings()
         }
     }
-    @Published var keepRightClickZone = UserDefaults.standard.bool(forKey: "keepRightClickZone") {
-        didSet {
-            UserDefaults.standard.set(keepRightClickZone, forKey: "keepRightClickZone")
+
+    var keepRightClickZone: Bool {
+        get { settings.keepRightClickZone }
+        set {
+            preferences.keepRightClickZone = newValue
+            settings.keepRightClickZone = newValue
             applyClickSettings()
         }
     }
-    @Published var threshold = Preferences.rightClickThreshold {
-        didSet {
-            Preferences.rightClickThreshold = threshold
+
+    var threshold: Float {
+        get { settings.threshold }
+        set {
+            preferences.rightClickThreshold = newValue
+            settings.threshold = newValue
             applyClickSettings()
         }
     }
-    @Published var dragEnabled = UserDefaults.standard.object(forKey: "dragEnabled") as? Bool ?? true {
-        didSet {
-            UserDefaults.standard.set(dragEnabled, forKey: "dragEnabled")
-            multitouchManager?.setDragLockAvailable(dragEnabled && dragEventTap != nil)
-            if !dragEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
+
+    var dragEnabled: Bool {
+        get { settings.dragEnabled }
+        set {
+            preferences.dragEnabled = newValue
+            settings.dragEnabled = newValue
+            applyDragSetting()
         }
     }
 
     func resetSettings() {
-        twoFingerAction = .quickLook
-        keepRightClickZone = false
-        threshold = Preferences.defaultRightClickThreshold
-        dragEnabled = true
-        isEnabled = true
+        settings = preferences.reset()
+        applyClickSettings()
+        applyDragSetting()
+        applyEnabledSetting()
+    }
+
+    private func applyEnabledSetting() {
+        enabledMenuItem?.state = isEnabled ? .on : .off
+        tapClickGeneration += 1
+        multitouchManager?.setEnabled(isEnabled)
+        if !isEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
+    }
+
+    private func applyDragSetting() {
+        multitouchManager?.setDragLockAvailable(dragEnabled && dragEventTap != nil)
+        if !dragEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
     }
 
     private func applyClickSettings() {
@@ -86,8 +129,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     private var deviceRefreshTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
-    private var tapClickGeneration = 0
-    private var isDragButtonDown = false
+    private(set) var tapClickGeneration = 0
+    var isDragButtonDown = false
     private static let dragEventTag: Int64 = 0x54415044
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -184,6 +227,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         let enabledItem = NSMenuItem(title: "Enable TapInstead", action: #selector(toggleEnabled), keyEquivalent: "")
         enabledItem.state = isEnabled ? .on : .off
         menu.addItem(enabledItem)
+        enabledMenuItem = enabledItem
 
         menu.addItem(NSMenuItem.separator())
         menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
@@ -249,31 +293,26 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     private func showUpdateResult(_ release: GitHubRelease?) {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        let url: URL
-        do {
-            guard let release = release,
-                  let installed = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
-            else { throw GitHubRelease.UpdateError.invalidVersion }
-
-            guard let update = try release.updateURL(installed: installed) else {
-                alert.messageText = "TapInstead is up to date"
-                alert.informativeText = "You have version \(installed)."
-                alert.runModal()
-                return
-            }
-            url = update
-            alert.messageText = "TapInstead \(release.tag_name) is available"
-            alert.informativeText = "You have version \(installed). After downloading, quit TapInstead and replace it in Applications."
-            alert.addButton(withTitle: url.pathExtension == "dmg" ? "Download Update" : "View Release")
-        } catch {
-            url = URL(string: "https://github.com/iamvineeth23/TapInstead/releases")!
+        let installed = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        let result = UpdateResult(release: release, installed: installed)
+        switch result {
+        case .current:
+            alert.messageText = "TapInstead is up to date"
+            alert.informativeText = "You have version \(installed ?? "")."
+        case .available:
+            alert.messageText = "TapInstead \(release?.tag_name ?? "") is available"
+            alert.informativeText = "You have version \(installed ?? ""). After downloading, quit TapInstead and replace it in Applications."
+        case .failed:
             alert.alertStyle = .warning
             alert.messageText = "Couldn’t check for updates"
             alert.informativeText = "Try again later or check GitHub for the latest release."
-            alert.addButton(withTitle: "View Releases")
         }
-        alert.addButton(withTitle: "Cancel")
-        if alert.runModal() == .alertFirstButtonReturn, !NSWorkspace.shared.open(url) {
+        if let action = result.action {
+            alert.addButton(withTitle: action.title)
+            alert.addButton(withTitle: "Cancel")
+        }
+        let confirmed = alert.runModal() == .alertFirstButtonReturn
+        if let url = result.openConfirmedAction(confirmed: confirmed, open: { NSWorkspace.shared.open($0) }) {
             let failure = NSAlert()
             failure.messageText = "Couldn’t open your browser"
             failure.informativeText = url.absoluteString
@@ -413,29 +452,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         dragEventTap = nil
     }
 
-    fileprivate func handleDragEvent(proxy: CGEventTapProxy, type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
-        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
-            finishDrag(at: event.location)
+    func handleDragEvent(proxy: CGEventTapProxy?, type: CGEventType, event: CGEvent) -> Unmanaged<CGEvent>? {
+        let decision = DragEventDecision(type: type, buttonDown: isDragButtonDown,
+                                         synthetic: event.getIntegerValueField(.eventSourceUserData) == Self.dragEventTag)
+        switch decision {
+        case .passThrough:
+            break
+        case .release:
+            let tapUnavailable = type == .tapDisabledByTimeout || type == .tapDisabledByUserInput
+            finishDrag(at: event.location, proxy: tapUnavailable ? nil : proxy)
             multitouchManager?.interruptDrag()
-            return Unmanaged.passUnretained(event)
+        case .transform:
+            DragEventDecision.transformMovement(event)
         }
-
-        guard isDragButtonDown, event.getIntegerValueField(.eventSourceUserData) != Self.dragEventTag else {
-            return Unmanaged.passUnretained(event)
-        }
-        guard type == .mouseMoved else {
-            finishDrag(at: event.location, proxy: proxy)
-            multitouchManager?.interruptDrag()
-            return Unmanaged.passUnretained(event)
-        }
-
-        event.type = .leftMouseDragged
-        event.setIntegerValueField(
-            .mouseEventButtonNumber,
-            value: Int64(CGMouseButton.left.rawValue)
-        )
-        event.setIntegerValueField(.mouseEventClickState, value: 1)
-        event.setDoubleValueField(.mouseEventPressure, value: 1.0)
         return Unmanaged.passUnretained(event)
     }
 
@@ -463,7 +492,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     /// True if the point falls on an active display. Coordinates here are in Quartz global
     /// space (origin top-left), which is what `CGEvent.location` reports — so this must not be
     /// compared against `NSScreen.frame`, which uses Cocoa's bottom-left origin.
-    private func isOnActiveDisplay(_ location: CGPoint) -> Bool {
+    private static func isOnActiveDisplay(_ location: CGPoint) -> Bool {
         guard location.x.isFinite, location.y.isFinite else { return false }
 
         var matchingDisplayCount: UInt32 = 0
@@ -480,17 +509,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         let app = AXUIElementCreateApplication(finder.processIdentifier)
         AXUIElementSetMessagingTimeout(app, 0.1)
 
-        // Quick Look can focus a read-only text area. Close the panel before
-        // applying the editor guard, without scrolling the preview with Space.
-        let key: CGKeyCode
-        if isQuickLookFocused(app) {
-            key = CGKeyCode(kVK_Escape)
-        } else {
-            guard !isEditingText(app) else { return }
-            key = CGKeyCode(kVK_Space)
-        }
-
-        guard let down = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: true),
+        // A Quick Look panel can focus a read-only text area.
+        guard let key = QuickLookDecision.key(frontmostBundleID: finder.bundleIdentifier,
+                                              panelFocused: { isQuickLookFocused(app) },
+                                              editingText: { isEditingText(app) }),
+              let down = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: true),
               let up = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: false)
         else { return }
         down.flags = []
@@ -512,31 +535,36 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     private func isEditingText(_ app: AXUIElement) -> Bool {
         var focused: CFTypeRef?
         let status = AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused)
-        if status == .noValue { return false }
         guard status == .success, let element = focused,
-              CFGetTypeID(element) == AXUIElementGetTypeID() else { return true }
+              CFGetTypeID(element) == AXUIElementGetTypeID()
+        else { return QuickLookDecision.blocksPreview(focusStatus: status, role: nil) }
         var role: CFTypeRef?
-        guard AXUIElementCopyAttributeValue(element as! AXUIElement, kAXRoleAttribute as CFString, &role) == .success,
-              let name = role as? String else { return true }
-        return [kAXTextFieldRole, kAXTextAreaRole, kAXComboBoxRole].contains(name)
+        let roleStatus = AXUIElementCopyAttributeValue(element as! AXUIElement, kAXRoleAttribute as CFString, &role)
+        return QuickLookDecision.blocksPreview(focusStatus: status, role: roleStatus == .success ? role as? String : nil)
     }
 
-    private func queueTap(_ action: @escaping (AppDelegate) -> Void) {
-        let sessionScrollCount = CGEventSource.counterForEventType(.combinedSessionState, eventType: .scrollWheel)
-        let hardwareScrollCount = CGEventSource.counterForEventType(.hidSystemState, eventType: .scrollWheel)
-        let timeSinceSessionScroll = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .scrollWheel)
-        let timeSinceHardwareScroll = CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .scrollWheel)
-        guard min(timeSinceSessionScroll, timeSinceHardwareScroll) >= 0.12 else { return }
+    func queueTap(
+        scroll: @escaping () -> TapSuppression.Scroll = TapSuppression.Scroll.read,
+        _ action: @escaping (AppDelegate) -> Void
+    ) {
+        let initialScroll = scroll()
+        guard TapSuppression.isScrollQuiet(session: initialScroll.sessionAge, hardware: initialScroll.hardwareAge)
+        else { return }
 
         // Quartz can post the scroll event after MultitouchSupport reports finger lift.
         let deadline = DispatchTime.now() + .milliseconds(80)
         DispatchQueue.main.async { [weak self] in
-            guard let self = self, self.isEnabled, !self.isSleeping else { return }
-            let generation = self.tapClickGeneration
+            guard let self = self, TapSuppression.canSchedule(enabled: self.isEnabled, sleeping: self.isSleeping)
+            else { return }
+            let pending = TapSuppression(generation: self.tapClickGeneration,
+                                         sessionScrollCount: initialScroll.sessionCount,
+                                         hardwareScrollCount: initialScroll.hardwareCount)
             DispatchQueue.main.asyncAfter(deadline: deadline) { [weak self] in
-                guard let self = self, generation == self.tapClickGeneration,
-                      CGEventSource.counterForEventType(.combinedSessionState, eventType: .scrollWheel) == sessionScrollCount,
-                      CGEventSource.counterForEventType(.hidSystemState, eventType: .scrollWheel) == hardwareScrollCount else { return }
+                guard let self = self else { return }
+                let currentScroll = scroll()
+                guard pending.canDeliver(generation: self.tapClickGeneration,
+                                         sessionScrollCount: currentScroll.sessionCount,
+                                         hardwareScrollCount: currentScroll.hardwareCount) else { return }
                 action(self)
             }
         }
@@ -547,17 +575,17 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
 
         if isRightClick {
             if let mouseDown = CGEvent(mouseEventSource: nil, mouseType: .rightMouseDown, mouseCursorPosition: location, mouseButton: .right) {
-                mouseDown.post(tap: .cghidEventTap)
+                postEvent(mouseDown, .cghidEventTap)
             }
             if let mouseUp = CGEvent(mouseEventSource: nil, mouseType: .rightMouseUp, mouseCursorPosition: location, mouseButton: .right) {
-                mouseUp.post(tap: .cghidEventTap)
+                postEvent(mouseUp, .cghidEventTap)
             }
         } else {
             if let mouseDown = CGEvent(mouseEventSource: nil, mouseType: .leftMouseDown, mouseCursorPosition: location, mouseButton: .left) {
-                mouseDown.post(tap: .cghidEventTap)
+                postEvent(mouseDown, .cghidEventTap)
             }
             if let mouseUp = CGEvent(mouseEventSource: nil, mouseType: .leftMouseUp, mouseCursorPosition: location, mouseButton: .left) {
-                mouseUp.post(tap: .cghidEventTap)
+                postEvent(mouseUp, .cghidEventTap)
             }
         }
     }
@@ -578,7 +606,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         if let proxy = proxy {
             event.tapPostEvent(proxy)
         } else {
-            event.post(tap: .cgSessionEventTap)
+            postEvent(event, .cgSessionEventTap)
         }
         return true
     }

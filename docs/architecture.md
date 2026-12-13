@@ -7,8 +7,9 @@ TapInstead is a Swift menu bar app that turns touches on an Apple Magic Mouse in
 | Location | Responsibility |
 | --- | --- |
 | [Sources/TapInstead/](../Sources/TapInstead/) | App launch, menu bar, Accessibility permission, device lifecycle, settings, and event synthesis. |
-| [Sources/TapInsteadLib/](../Sources/TapInsteadLib/) | Tap and tap-drag gesture detectors. They track touch sequences independently of device registration and event posting. |
-| [Tests/TapInsteadTests/](../Tests/TapInsteadTests/) | Swift Package Manager tests for the gesture detectors. |
+| [Sources/TapInsteadLib/](../Sources/TapInsteadLib/) | Gesture detectors, preference persistence, and testable tap suppression, Quick Look, drag event, and update decisions. |
+| [Tests/TapInsteadTests/](../Tests/TapInsteadTests/) | Swift Package Manager unit tests for the library. |
+| [Tests/DeviceLifecycle/](../Tests/DeviceLifecycle/) | Native tests for the mock device and delegate wiring. |
 | [Resources/](../Resources/) | App bundle metadata, icons, and DMG layout assets. |
 | [Package.swift](../Package.swift), [run_tests.sh](../run_tests.sh) | Define and run the library and test targets. |
 | [build.sh](../build.sh), [release.yml](../.github/workflows/release.yml) | Build and package the macOS app and publish release artifacts. |
@@ -37,7 +38,7 @@ A second finger cancels one-finger clicks and releases any active drag. A drag i
 
 1. The manager records the contact identifier, starting surface position, and starting cursor position. During the touch, surface displacement greater than **0.045** marks the contact as a swipe and cancels tap detection.
 2. On lift, [TapDetector](../Sources/TapInsteadLib/TapDetector.swift) accepts a tap if it took less than **250 ms** and the cursor ends less than **5 screen points** from where it started. A sampled cursor displacement greater than 5 points during the touch also cancels the tap.
-3. A quick retouch that began within **120 ms** of a surface swipe ending is discarded. For a remaining candidate, the starting surface X coordinate determines the button. A value strictly above the configured boundary produces a secondary click. [Preferences](../Sources/TapInstead/Preferences.swift) stores that boundary in `UserDefaults`, with a default of **0.6**.
+3. A quick retouch that began within **120 ms** of a surface swipe ending is discarded. For a remaining candidate, the starting surface X coordinate determines the button. A value strictly above the configured boundary produces a secondary click. [Preferences](../Sources/TapInsteadLib/Preferences.swift) stores that boundary in `UserDefaults`, with a default of **0.6**.
 4. The delegate checks Quartz scroll activity in both session and hardware state. It discards the candidate if a scroll occurred less than **120 ms** ago, or if either scroll counter changes during the **80 ms** wait after the candidate. The wait catches scroll events Quartz reports just after finger lift. If the candidate still qualifies and its location is on an active display, the app posts the corresponding button-down and button-up at the cursor position recorded on lift.
 
 ### Drag lock
