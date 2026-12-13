@@ -12,6 +12,11 @@ if [ "${1:-}" = "--dmg" ] && ! command -v dmgbuild >/dev/null; then
     exit 1
 fi
 
+if [[ -n "${SIGNING_IDENTITY:-}" && ! "$SIGNING_IDENTITY" =~ ^[[:xdigit:]]{40}$ ]]; then
+    echo "SIGNING_IDENTITY must be a 40-character SHA-1 fingerprint." >&2
+    exit 1
+fi
+
 APP_NAME="TapInstead"
 APP_SOURCES="Sources/TapInstead"
 GESTURE_SOURCES="Sources/TapInsteadLib"
@@ -91,16 +96,13 @@ if ! sips -z 512 512 -s format icns "$RESOURCE_DIR/AppIcon.png" \
     exit 1
 fi
 
-# Ad-hoc sign the app bundle so macOS Accessibility permissions persist
-echo "[34m[1m[0m"
-echo "[34m[1m[0m"
-echo "[34m[1mCodesigning app bundle...[0m"
-codesign --force --deep --sign - "$APP_PATH"
-
-if [ $? -ne 0 ]; then
-    echo "❌ Codesigning failed!"
-    exit 1
+echo "Signing app bundle..."
+sign_args=(--force --sign "${SIGNING_IDENTITY:--}")
+if [[ -n "${SIGNING_KEYCHAIN:-}" ]]; then
+    sign_args+=(--keychain "$SIGNING_KEYCHAIN")
 fi
+codesign "${sign_args[@]}" "$APP_PATH" || exit 1
+codesign --verify --strict --all-architectures "$APP_PATH" || exit 1
 
 echo ""
 echo "=========================================="

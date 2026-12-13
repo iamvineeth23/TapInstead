@@ -18,13 +18,19 @@ Download `TapInstead.dmg` from [TapInstead Releases](https://github.com/iamvinee
 
 ### Build from source
 
-The build requires the macOS command-line developer tools. It produces an ad-hoc-signed universal app for Apple Silicon and Intel Macs.
+The build requires the macOS command-line developer tools. It produces a universal app for Apple Silicon and Intel Macs with ad hoc signing by default.
 
 ```bash
 git clone https://github.com/iamvineeth23/TapInstead.git
 cd TapInstead
 ./build.sh
 cp -r build/TapInstead.app /Applications/
+```
+
+To sign with a certificate and private key in your keychain, use the SHA-1 fingerprint from `security find-identity -v -p codesigning`.
+
+```bash
+SIGNING_IDENTITY="YOUR_CERTIFICATE_SHA1" ./build.sh
 ```
 
 To preview the GitHub release disk image locally, install the DMG builder in a virtual environment and build the image.
@@ -64,7 +70,7 @@ The right-click zone starts 60% of the way across the mouse by default. Choose a
 For a value between the menu presets, set the preference directly and restart TapInstead. Values are clamped to 0.1–0.95.
 
 ```bash
-defaults write io.github.iamvineeth23.tapinstead rightClickThreshold 0.75
+defaults write de.bharadwaj.tapinstead rightClickThreshold 0.75
 ```
 
 ### Launch at login

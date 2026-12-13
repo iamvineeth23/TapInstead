@@ -120,3 +120,21 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Turn the Magic Mouse off and on while the Mac stays awake. Verify TapInstead stays running and resumes tap-to-click after reconnecting.
 - [ ] Repeat sleep and disconnect with drag lock active. Verify the synthetic button releases and drag lock shows as unlocked after recovery.
 - [ ] If TapInstead disappears, check Console → Crash Reports for a new TapInstead report.
+
+## Build signing
+
+Run `./build.sh` and check for `Signature=adhoc` with `codesign -dv build/TapInstead.app`.
+Repeat with `SIGNING_IDENTITY="YOUR_CERTIFICATE_SHA1" ./build.sh` and check the signing certificate instead.
+Both builds verify all architectures before packaging. A malformed fingerprint or an unavailable identity must fail the build.
+
+For a `v*` tag release, the Actions repository variable `APPLE_SIGNING_IDENTITY` must match the SHA-1 fingerprint of the certificate in the base64-encoded PKCS#12 export. Store that export (including the private key) in `APPLE_CERTIFICATE_BASE64` and its password in `APPLE_CERTIFICATE_PASSWORD` as Actions secrets.
+
+To check the packaged app, open the DMG and run the following. Compare the printed SHA-1 fingerprint with the configured identity.
+
+```bash
+app=/Volumes/TapInstead/TapInstead.app
+codesign --verify --strict --all-architectures "$app"
+cert_dir=$(mktemp -d)
+codesign -d --extract-certificates="$cert_dir/cert" "$app"
+openssl x509 -in "$cert_dir/cert0" -inform DER -noout -fingerprint -sha1
+```
