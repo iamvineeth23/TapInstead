@@ -79,7 +79,7 @@ In **System Settings → General → Login Items**, add `TapInstead.app` from **
 
 ## Privacy and compatibility
 
-TapInstead processes touch and pointer events locally and makes no network requests. During a drag, TapInstead converts mouse movement into drag events. A physical click or scroll releases the synthetic button before continuing.
+TapInstead processes touch and pointer events locally. It contacts GitHub only when you choose **Check for Updates…**. No input data is sent. During a drag, TapInstead converts mouse movement into drag events. A physical click or scroll releases the synthetic button before continuing.
 
 TapInstead uses Apple's private `MultitouchSupport` framework to read touch events. Changes to that framework in future macOS releases may affect compatibility.
 

@@ -149,6 +149,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(accessibilityItem)
 
         menu.addItem(NSMenuItem.separator())
+        menu.addItem(NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates(_:)), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "About TapInstead", action: #selector(showAbout), keyEquivalent: ""))
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Quit TapInstead", action: #selector(quit), keyEquivalent: "q"))
@@ -207,6 +208,64 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         guard let submenu = sender.menu else { return }
         for item in submenu.items {
             item.state = (item.representedObject as? Float) == Preferences.rightClickThreshold ? .on : .off
+        }
+    }
+
+    private var checkingForUpdates = false
+
+    @objc private func checkForUpdates(_ sender: NSMenuItem) {
+        guard !checkingForUpdates else { return }
+        checkingForUpdates = true
+        let title = sender.title
+        sender.title = "Checking for Updates…"
+        let url = URL(string: "https://api.github.com/repos/iamvineeth23/TapInstead/releases/latest")!
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            var release: GitHubRelease?
+            if error == nil, (response as? HTTPURLResponse)?.statusCode == 200, let data = data {
+                release = try? JSONDecoder().decode(GitHubRelease.self, from: data)
+            }
+            // runModal must leave the main dispatch queue free for queueTapClick.
+            RunLoop.main.perform(inModes: [.default]) { [release] in
+                sender.title = title
+                self.showUpdateResult(release)
+                self.checkingForUpdates = false
+            }
+        }.resume()
+    }
+
+    private func showUpdateResult(_ release: GitHubRelease?) {
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        let url: URL
+        do {
+            guard let release = release,
+                  let installed = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+            else { throw GitHubRelease.UpdateError.invalidVersion }
+
+            guard let update = try release.updateURL(installed: installed) else {
+                alert.messageText = "TapInstead is up to date"
+                alert.informativeText = "You have version \(installed)."
+                alert.runModal()
+                return
+            }
+            url = update
+            alert.messageText = "TapInstead \(release.tag_name) is available"
+            alert.informativeText = "You have version \(installed). After downloading, quit TapInstead and replace it in Applications."
+            alert.addButton(withTitle: url.pathExtension == "dmg" ? "Download Update" : "View Release")
+        } catch {
+            url = URL(string: "https://github.com/iamvineeth23/TapInstead/releases")!
+            alert.alertStyle = .warning
+            alert.messageText = "Couldn’t check for updates"
+            alert.informativeText = "Try again later or check GitHub for the latest release."
+            alert.addButton(withTitle: "View Releases")
+        }
+        alert.addButton(withTitle: "Cancel")
+        if alert.runModal() == .alertFirstButtonReturn, !NSWorkspace.shared.open(url) {
+            let failure = NSAlert()
+            failure.messageText = "Couldn’t open your browser"
+            failure.informativeText = url.absoluteString
+            failure.runModal()
         }
     }
 

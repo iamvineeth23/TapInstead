@@ -138,3 +138,10 @@ cert_dir=$(mktemp -d)
 codesign -d --extract-certificates="$cert_dir/cert" "$app"
 openssl x509 -in "$cert_dir/cert0" -inform DER -noout -fingerprint -sha1
 ```
+
+## Manual update checks
+
+- [ ] Choose **Check for Updates…** with the installed version equal to or newer than the latest GitHub release. Confirm the app reports it is up to date. Dismiss **OK** with a Magic Mouse tap, without physically clicking. Verify no delayed click reaches the window behind the alert.
+- [ ] With an older test build, cancel the update and confirm no browser opens. Repeat and choose **Download Update**. Confirm the browser downloads the tagged release’s `TapInstead.dmg`.
+- [ ] Check while offline. Confirm the app reports a failure, keeps handling taps, and allows another check after reconnecting.
+- [ ] After manually replacing the app, verify Accessibility access and tap-to-click on relaunch.
