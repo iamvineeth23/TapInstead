@@ -50,7 +50,7 @@ Use a packaged app and a Magic Mouse for live input, Accessibility, and Window S
 ### Tap-to-Click
 
 - [ ] Launch the packaged app on macOS 12 Monterey and verify that the menu bar icon appears.
-- [ ] Open **Settings…** from the menu and verify **Enable TapInstead** updates its checkmark when toggled.
+- [ ] Open **Settings** from the menu and verify **Enable TapInstead** updates its checkmark when toggled.
 - [ ] Choose **Quit TapInstead** and verify the app exits.
 - [ ] Launch without Accessibility permission and verify the app prompts for access. Grant permission and verify tap-to-click starts.
 - [ ] Open **Accessibility Instructions**, choose **Close window**, and verify the app stays in the menu bar and the instructions can be reopened.

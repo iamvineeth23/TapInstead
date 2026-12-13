@@ -7,6 +7,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     var statusItem: NSStatusItem?
     var multitouchManager: MultitouchManager?
     private var settingsWindow: NSWindow?
+    private var aboutWindow: NSWindow?
     private let preferences: Preferences
     private let isOnActiveDisplay: (CGPoint) -> Bool
     private let postEvent: (CGEvent, CGEventTapLocation) -> Void
@@ -230,7 +231,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         enabledMenuItem = enabledItem
 
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: "Settings", action: #selector(showSettings), keyEquivalent: ",").target = self
 
         menu.addItem(NSMenuItem.separator())
         let accessibilityItem = NSMenuItem(title: "Accessibility Instructions", action: #selector(showAccessibilityInstructions), keyEquivalent: "")
@@ -321,24 +322,80 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     }
 
     @objc func showAbout() {
+        if aboutWindow == nil {
+            aboutWindow = makeAboutWindow()
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        aboutWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    private func makeAboutWindow() -> NSWindow {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown"
-        let alert = NSAlert()
-        alert.messageText = "TapInstead"
-        alert.informativeText = """
-        Tap-to-click for Magic Mouse
+        let icon = NSImageView(image: NSApp.applicationIconImage)
+        icon.imageScaling = .scaleProportionallyUpOrDown
+        icon.widthAnchor.constraint(equalToConstant: 56).isActive = true
+        icon.heightAnchor.constraint(equalToConstant: 56).isActive = true
+        let title = NSTextField(labelWithString: "TapInstead")
+        title.font = .systemFont(ofSize: 20, weight: .semibold)
+        let versionLabel = NSTextField(labelWithString: "Version \(version)")
+        versionLabel.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        versionLabel.textColor = .secondaryLabelColor
 
-        • Tap with two fingers in Finder for Quick Look.
-        • Tap left side for left click
-        • Tap right side for right click
-        • Tap, then touch again and move the mouse to drag. Lift to release.
+        let descriptionLabel = NSTextField(labelWithString: "Tap-to-click for Magic Mouse")
+        let frameworkLabel = NSTextField(labelWithString: "Uses private MultitouchSupport framework")
+        let authorLabel = NSTextField(labelWithString: "Developed by Vineeth B. Prasanna.")
+        let licenseLabel = NSTextField(labelWithString: "MIT License.")
 
-        Version \(version)
+        let github = NSButton(title: "GitHub", target: self, action: #selector(openProjectRepository))
+        github.isBordered = false
+        github.attributedTitle = NSAttributedString(
+            string: "GitHub: https://github.com/iamvineeth23/TapInstead",
+            attributes: [.font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                         .foregroundColor: NSColor.linkColor,
+                         .underlineStyle: NSUnderlineStyle.single.rawValue]
+        )
+        github.setAccessibilityRole(.link)
 
-        Uses private MultitouchSupport framework
-        """
-        alert.alertStyle = .informational
-        alert.addButton(withTitle: "OK")
-        alert.runModal()
+        let details = NSStackView(views: [
+            icon, title, versionLabel, descriptionLabel, frameworkLabel, authorLabel, licenseLabel, github
+        ])
+        details.orientation = .vertical
+        details.alignment = .centerX
+        details.edgeInsets = NSEdgeInsets(top: 40, left: 28, bottom: 22, right: 28)
+        details.spacing = 5
+        details.setCustomSpacing(12, after: versionLabel)
+        details.setCustomSpacing(12, after: frameworkLabel)
+        let contentWidth = details.arrangedSubviews.map(\.fittingSize.width).max() ?? 0
+        let contentSize = NSSize(width: ceil(contentWidth) + details.edgeInsets.left + details.edgeInsets.right,
+                                 height: details.fittingSize.height)
+        let contentRect = NSRect(origin: .zero, size: contentSize)
+        let background = NSVisualEffectView(frame: contentRect)
+        background.material = .popover
+        background.blendingMode = .behindWindow
+        background.state = .active
+        details.translatesAutoresizingMaskIntoConstraints = false
+        background.addSubview(details)
+        NSLayoutConstraint.activate([
+            details.leadingAnchor.constraint(equalTo: background.leadingAnchor),
+            details.trailingAnchor.constraint(equalTo: background.trailingAnchor),
+            details.topAnchor.constraint(equalTo: background.topAnchor),
+            details.bottomAnchor.constraint(equalTo: background.bottomAnchor)
+        ])
+
+        let window = NSWindow(contentRect: contentRect, styleMask: [.titled, .closable, .fullSizeContentView],
+                              backing: .buffered, defer: false)
+        window.title = "About TapInstead"
+        window.titlebarAppearsTransparent = true
+        window.isOpaque = false
+        window.backgroundColor = .clear
+        window.isReleasedWhenClosed = false
+        window.contentView = background
+        window.center()
+        return window
+    }
+
+    @objc private func openProjectRepository() {
+        NSWorkspace.shared.open(URL(string: "https://github.com/iamvineeth23/TapInstead")!)
     }
 
     @objc func quit() {

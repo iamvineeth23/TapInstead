@@ -38,7 +38,7 @@ mkdir -p "$APP_PATH/Contents/Resources"
 
 # Compile for Apple Silicon (arm64)
 echo "📦 Compiling for Apple Silicon (arm64)..."
-swiftc -o "$BUILD_DIR/${APP_NAME}_arm64" \
+swiftc -O -o "$BUILD_DIR/${APP_NAME}_arm64" \
     -target arm64-apple-macos12.0 \
     -import-objc-header "$APP_SOURCES/MultitouchBridge.h" \
     -framework Cocoa \
@@ -55,7 +55,7 @@ fi
 
 # Compile for Intel (x86_64)
 echo "📦 Compiling for Intel (x86_64)..."
-swiftc -o "$BUILD_DIR/${APP_NAME}_x86_64" \
+swiftc -O -o "$BUILD_DIR/${APP_NAME}_x86_64" \
     -target x86_64-apple-macos12.0 \
     -import-objc-header "$APP_SOURCES/MultitouchBridge.h" \
     -framework Cocoa \
