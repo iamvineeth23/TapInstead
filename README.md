@@ -4,6 +4,13 @@
 
 TapInstead adds tap-to-click, dragging, and Finder Quick Look gestures to the Apple Magic Mouse on macOS 12 or later.
 
+## Features
+
+- **Tap to click** — Left-click or right-click without pressing the mouse button.
+- **Double-tap to drag** — Select text, move windows, and drag files.
+- **Customizable two-finger taps** — Preview files in Finder, right-click, or turn the gesture off.
+- **Adjustable right-click area** — Set the size of the right-click zone with a visual preview.
+
 ## Installation
 
 1. Download and open `TapInstead.dmg` from [Releases](https://github.com/iamvineeth23/TapInstead/releases).
