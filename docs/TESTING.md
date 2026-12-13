@@ -146,7 +146,9 @@ Run `./build.sh` and check for `Signature=adhoc` with `codesign -dv build/TapIns
 Repeat with `SIGNING_IDENTITY="YOUR_CERTIFICATE_SHA1" ./build.sh` and check the signing certificate instead.
 Both builds verify all architectures before packaging. A malformed fingerprint or an unavailable identity must fail the build.
 
-For a `v*` tag release, the Actions repository variable `APPLE_SIGNING_IDENTITY` must match the SHA-1 fingerprint of the certificate in the base64-encoded PKCS#12 export. Store that export (including the private key) in `APPLE_CERTIFICATE_BASE64` and its password in `APPLE_CERTIFICATE_PASSWORD` as Actions secrets.
+Use a tag in the form `vMAJOR.MINOR.PATCH` that exactly matches `CFBundleShortVersionString` in `Resources/Info.plist`. For example, version `1.2.0` requires `v1.2.0`. The release workflow checks the source plist before signing and the packaged plist before publishing.
+
+The Actions repository variable `APPLE_SIGNING_IDENTITY` must match the SHA-1 fingerprint of the certificate in the base64-encoded PKCS#12 export. Store that export (including the private key) in `APPLE_CERTIFICATE_BASE64` and its password in `APPLE_CERTIFICATE_PASSWORD` as Actions secrets.
 
 To check the packaged app, open the DMG and run the following. Compare the printed SHA-1 fingerprint with the configured identity.
 
