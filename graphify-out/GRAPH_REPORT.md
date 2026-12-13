@@ -1,16 +1,16 @@
 # Graph Report - TapInstead  (2026-12-13)
 
 ## Corpus Check
-- 23 files · ~96,781 words
+- 25 files · ~98,344 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 249 nodes · 455 edges · 16 communities (9 shown, 4 thin omitted)
-- Extraction: 79% EXTRACTED · 21% INFERRED · 0% AMBIGUOUS · INFERRED: 94 edges (avg confidence: 0.81)
+- 295 nodes · 554 edges · 16 communities (11 shown, 3 thin omitted)
+- Extraction: 80% EXTRACTED · 20% INFERRED · 0% AMBIGUOUS · INFERRED: 111 edges (avg confidence: 0.81)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f83cac51`
+- Built from commit: `a065cbf8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,7 @@
 - TapDetectorTests
 - .processTouches
 - MultitouchManager
-- Foundation
+- CoreGraphics
 - TapInstead
 - AppDelegate.swift
 - build.sh
@@ -27,54 +27,55 @@
 - run_tests.sh script
 - TapDetectorTests (22 tests)
 - TapInstead
+- .process
 - GitHubRelease
 
 ## God Nodes (most connected - your core abstractions)
-1. `AppDelegate` - 41 edges
-2. `MultitouchManager` - 39 edges
+1. `AppDelegate` - 44 edges
+2. `MultitouchManager` - 41 edges
 3. `TapDetectorTests` - 27 edges
 4. `TapDetector` - 18 edges
-5. `TapDragDetector` - 12 edges
-6. `GitHubRelease` - 11 edges
-7. `TapInstead` - 9 edges
-8. `TapInstead - Testing Documentation` - 8 edges
-9. `TapDetectorTests (22 tests)` - 8 edges
-10. `touchCallback()` - 7 edges
+5. `TwoFingerTapDetectorTests` - 16 edges
+6. `TwoFingerTapDetector` - 14 edges
+7. `TapDragDetector` - 12 edges
+8. `GitHubRelease` - 11 edges
+9. `TapInstead` - 9 edges
+10. `TapInstead - Testing Documentation` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `MultitouchManager` --calls--> `TapDetector`  [INFERRED]
   Sources/TapInstead/MultitouchManager.swift → Sources/TapInsteadLib/TapDetector.swift
 - `MultitouchManager` --calls--> `TapDragDetector`  [INFERRED]
   Sources/TapInstead/MultitouchManager.swift → Sources/TapInsteadLib/TapDragDetector.swift
+- `MultitouchManager` --calls--> `TwoFingerTapDetector`  [INFERRED]
+  Sources/TapInstead/MultitouchManager.swift → Sources/TapInsteadLib/TwoFingerTapDetector.swift
 - `TapDetectorTests` --references--> `TapDetector`  [EXTRACTED]
   Tests/TapInsteadTests/TapDetectorTests.swift → Sources/TapInsteadLib/TapDetector.swift
-- `run_tests.sh script` --calls--> `run.sh script`  [EXTRACTED]
-  run_tests.sh → Tests/DeviceLifecycle/run.sh
-- `AppDelegate` --references--> `MultitouchManager`  [EXTRACTED]
-  Sources/TapInstead/AppDelegate.swift → Sources/TapInstead/MultitouchManager.swift
+- `TwoFingerTapDetectorTests` --references--> `TwoFingerTapDetector`  [EXTRACTED]
+  Tests/TapInsteadTests/TwoFingerTapDetectorTests.swift → Sources/TapInsteadLib/TwoFingerTapDetector.swift
 
 ## Import Cycles
 - None detected.
 
-## Communities (16 total, 4 thin omitted)
+## Communities (16 total, 3 thin omitted)
 
 ### Community 0 - "AppDelegate"
-Cohesion: 0.10
-Nodes (19): CFMachPort, CFRunLoopSource, CGEvent, CGEventSource, CGEventTapProxy, CGEventType, Int64, Notification (+11 more)
+Cohesion: 0.08
+Nodes (21): AXUIElement, CFMachPort, CFRunLoopSource, CGEvent, CGEventSource, CGEventTapProxy, CGEventType, Int64 (+13 more)
 
 ### Community 1 - "TapDetectorTests"
 Cohesion: 0.13
 Nodes (8): Date, Bool, CGFloat, CGPoint, TimeInterval, TapDetector, .isTracking, TapDetectorTests
 
 ### Community 2 - ".processTouches"
-Cohesion: 0.20
-Nodes (13): Double, Int32, MTTouch, Int, touchCallback(), Bool, CGFloat, CGPoint (+5 more)
+Cohesion: 0.15
+Nodes (17): MTTouch, CGPoint, Double, Int, Int32, touchCallback(), Bool, CGFloat (+9 more)
 
 ### Community 3 - "MultitouchManager"
-Cohesion: 0.10
-Nodes (16): CFArray, io_iterator_t, IONotificationPortRef, mach_port_t, MTDeviceRef, Set, MultitouchManager, .defaultIOKitPort (+8 more)
+Cohesion: 0.11
+Nodes (15): CFArray, io_iterator_t, IONotificationPortRef, mach_port_t, MTDeviceRef, Set, MultitouchManager, .defaultIOKitPort (+7 more)
 
-### Community 4 - "Foundation"
+### Community 4 - "CoreGraphics"
 Cohesion: 0.16
 Nodes (9): AppKit, CoreGraphics, Foundation, IOKit, Preferences, .rightClickThreshold, Float, TapInsteadLib (+1 more)
 
@@ -82,37 +83,45 @@ Nodes (9): AppKit, CoreGraphics, Foundation, IOKit, Preferences, .rightClickThre
 Cohesion: 0.06
 Nodes (28): Build and verification, Device and application lifecycle, Drag lock, From touch to mouse event, Gesture arbitration, One-finger tap, Repository structure, TapInstead architecture (+20 more)
 
+### Community 6 - "AppDelegate.swift"
+Cohesion: 0.40
+Nodes (3): ApplicationServices, Carbon.HIToolbox, Cocoa
+
 ### Community 12 - "TapDetectorTests (22 tests)"
-Cohesion: 0.10
-Nodes (21): Basic Tap Detection (6 tests), Build signing, Custom Thresholds (3 tests), Drag Lock, Edge Cases (3 tests), Idle, Sleep and Reconnect, Manual Testing Checklist, Manual update checks (+13 more)
+Cohesion: 0.09
+Nodes (22): Basic Tap Detection (6 tests), Build signing, Custom Thresholds (3 tests), Drag Lock, Edge Cases (3 tests), Idle, Sleep and Reconnect, Manual Testing Checklist, Manual update checks (+14 more)
 
 ### Community 13 - "TapInstead"
 Cohesion: 0.33
 Nodes (5): Communication, Development, Graphify, TapInstead, Verification
+
+### Community 14 - ".process"
+Cohesion: 0.12
+Nodes (16): Equatable, SurfaceTouch, Bool, CGFloat, CGPoint, Int32, TimeInterval, TwoFingerTapDetector (+8 more)
 
 ### Community 15 - "GitHubRelease"
 Cohesion: 0.19
 Nodes (11): Decodable, Error, Asset, GitHubRelease, Int, UpdateError, invalidVersion, String (+3 more)
 
 ## Knowledge Gaps
-- **52 isolated node(s):** `PackageDescription`, `ApplicationServices`, `AppKit`, `IOKit`, `.defaultIOKitPort` (+47 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 92 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **58 isolated node(s):** `PackageDescription`, `Carbon.HIToolbox`, `ApplicationServices`, `AppKit`, `IOKit` (+53 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 103 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `MultitouchManager` connect `MultitouchManager` to `AppDelegate`, `TapDetectorTests`, `.processTouches`, `Foundation`?**
-  _High betweenness centrality (0.266) - this node is a cross-community bridge._
+- **Why does `MultitouchManager` connect `MultitouchManager` to `AppDelegate`, `TapDetectorTests`, `.processTouches`, `CoreGraphics`, `.process`?**
+  _High betweenness centrality (0.287) - this node is a cross-community bridge._
 - **Why does `AppDelegate` connect `AppDelegate` to `MultitouchManager`, `AppDelegate.swift`, `GitHubRelease`?**
-  _High betweenness centrality (0.202) - this node is a cross-community bridge._
-- **Why does `TapDetector` connect `TapDetectorTests` to `MultitouchManager`, `Foundation`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
-- **Are the 2 inferred relationships involving `MultitouchManager` (e.g. with `TapDetector` and `TapDragDetector`) actually correct?**
-  _`MultitouchManager` has 2 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 5 inferred relationships involving `TapDragDetector` (e.g. with `MultitouchManager` and `.testLateAndOutOfOrderTouchesDoNotStartDrag()`) actually correct?**
-  _`TapDragDetector` has 5 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `PackageDescription`, `ApplicationServices`, `AppKit` to the rest of the system?**
-  _52 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.198) - this node is a cross-community bridge._
+- **Why does `TapDetector` connect `TapDetectorTests` to `MultitouchManager`, `CoreGraphics`?**
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Are the 3 inferred relationships involving `MultitouchManager` (e.g. with `TapDetector` and `TapDragDetector`) actually correct?**
+  _`MultitouchManager` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `PackageDescription`, `Carbon.HIToolbox`, `ApplicationServices` to the rest of the system?**
+  _58 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AppDelegate` be split into smaller, more focused modules?**
-  _Cohesion score 0.09758454106280193 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.083710407239819 - nodes in this community are weakly interconnected._
+- **Should `TapDetectorTests` be split into smaller, more focused modules?**
+  _Cohesion score 0.13363363363363365 - nodes in this community are weakly interconnected._

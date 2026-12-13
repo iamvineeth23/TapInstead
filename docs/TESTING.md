@@ -94,6 +94,13 @@ Covers the 300 ms retouch window, the cursor movement threshold, the primary-sid
 
 For features that interact with hardware, private frameworks, or the Window Server:
 
+### Quick Look
+
+- [ ] Select a file in Finder. Tap with two fingers to open Quick Look and repeat to close it. Check slightly staggered landings and lifts. The selection should stay unchanged.
+- [ ] Preview a long text file with the pointer over the text. Two-finger tap without moving the pointer. Confirm the preview closes instead of scrolling. Repeat after selecting text, then reopen with another two-finger tap.
+- [ ] Check that scrolling, swiping, holding for 250 ms or longer, physical clicks, and interrupting a drag with a second finger do not trigger Quick Look.
+- [ ] Verify two-finger taps leave Finder rename and search fields unchanged and do nothing in other apps or when tap-to-click is disabled.
+
 ### Tap-to-Click
 - [ ] App icon appears in menu bar
 - [ ] Menu items respond to clicks

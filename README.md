@@ -59,6 +59,10 @@ The app appears as a mouse icon in the menu bar and starts handling taps when pe
 
 Use the menu bar icon to toggle **Tap to Click**, view the drag-lock status, adjust the **Right Click Zone**, or quit the app.
 
+### Quick Look
+
+Select a file in Finder and tap the Magic Mouse with two fingers to preview it. Tap again with two fingers to close the preview, just like pressing Space.
+
 ### Drag lock
 
 Point at the text or window title bar and tap once on the primary-click side. Touch the primary-click side again within 300 ms, keep your finger on the surface, and move the mouse. Dragging starts after the cursor moves more than five screen points. Lift your finger to release. Turning off tap-to-click or quitting TapInstead also releases the button.

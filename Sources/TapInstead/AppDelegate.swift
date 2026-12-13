@@ -1,4 +1,5 @@
 import Cocoa
+import Carbon.HIToolbox
 import ApplicationServices
 
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -225,7 +226,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             if error == nil, (response as? HTTPURLResponse)?.statusCode == 200, let data = data {
                 release = try? JSONDecoder().decode(GitHubRelease.self, from: data)
             }
-            // runModal must leave the main dispatch queue free for queueTapClick.
+            // runModal must leave the main dispatch queue free for queueTap.
             RunLoop.main.perform(inModes: [.default]) { [release] in
                 sender.title = title
                 self.showUpdateResult(release)
@@ -276,6 +277,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         alert.informativeText = """
         Tap-to-click for Magic Mouse
 
+        • Tap with two fingers in Finder for Quick Look.
         • Tap left side for left click
         • Tap right side for right click
         • Tap, then touch again and move the mouse to drag. Lift to release.
@@ -315,7 +317,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         multitouchManager = manager
 
         manager.onTapCandidate = { [weak self] location, isRightClick in
-            self?.queueTapClick(at: location, isRightClick: isRightClick)
+            self?.queueTap { app in
+                app.synthesizeClick(at: location, isRightClick: isRightClick)
+            }
+        }
+        manager.onQuickLook = { [weak self] in
+            self?.queueTap { app in app.quickLook() }
         }
         manager.onDragLockChanged = { [weak self] location, isLocked in
             guard let self = self else { return }
@@ -460,7 +467,54 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return matchingDisplayCount > 0
     }
 
-    private func queueTapClick(at location: CGPoint, isRightClick: Bool) {
+    private func quickLook() {
+        guard let finder = NSWorkspace.shared.frontmostApplication,
+              finder.bundleIdentifier == "com.apple.finder" else { return }
+        let app = AXUIElementCreateApplication(finder.processIdentifier)
+        AXUIElementSetMessagingTimeout(app, 0.1)
+
+        // Quick Look can focus a read-only text area. Close the panel before
+        // applying the editor guard, without scrolling the preview with Space.
+        let key: CGKeyCode
+        if isQuickLookFocused(app) {
+            key = CGKeyCode(kVK_Escape)
+        } else {
+            guard !isEditingText(app) else { return }
+            key = CGKeyCode(kVK_Space)
+        }
+
+        guard let down = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: true),
+              let up = CGEvent(keyboardEventSource: nil, virtualKey: key, keyDown: false)
+        else { return }
+        down.flags = []
+        up.flags = []
+        down.postToPid(finder.processIdentifier)
+        up.postToPid(finder.processIdentifier)
+    }
+
+    private func isQuickLookFocused(_ app: AXUIElement) -> Bool {
+        var window: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(app, kAXFocusedWindowAttribute as CFString, &window) == .success,
+              let window = window, CFGetTypeID(window) == AXUIElementGetTypeID() else { return false }
+        var subrole: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(window as! AXUIElement, kAXSubroleAttribute as CFString, &subrole) == .success
+        else { return false }
+        return subrole as? String == "Quick Look"
+    }
+
+    private func isEditingText(_ app: AXUIElement) -> Bool {
+        var focused: CFTypeRef?
+        let status = AXUIElementCopyAttributeValue(app, kAXFocusedUIElementAttribute as CFString, &focused)
+        if status == .noValue { return false }
+        guard status == .success, let element = focused,
+              CFGetTypeID(element) == AXUIElementGetTypeID() else { return true }
+        var role: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element as! AXUIElement, kAXRoleAttribute as CFString, &role) == .success,
+              let name = role as? String else { return true }
+        return [kAXTextFieldRole, kAXTextAreaRole, kAXComboBoxRole].contains(name)
+    }
+
+    private func queueTap(_ action: @escaping (AppDelegate) -> Void) {
         let sessionScrollCount = CGEventSource.counterForEventType(.combinedSessionState, eventType: .scrollWheel)
         let hardwareScrollCount = CGEventSource.counterForEventType(.hidSystemState, eventType: .scrollWheel)
         let timeSinceSessionScroll = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .scrollWheel)
@@ -476,7 +530,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 guard let self = self, generation == self.tapClickGeneration,
                       CGEventSource.counterForEventType(.combinedSessionState, eventType: .scrollWheel) == sessionScrollCount,
                       CGEventSource.counterForEventType(.hidSystemState, eventType: .scrollWheel) == hardwareScrollCount else { return }
-                self.synthesizeClick(at: location, isRightClick: isRightClick)
+                action(self)
             }
         }
     }

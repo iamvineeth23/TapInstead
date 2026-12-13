@@ -31,7 +31,7 @@ A contact frame contains finger identifiers and normalized surface positions. Th
 
 ## Gesture arbitration
 
-Once a second finger participates, the manager cancels tracking and releases any active drag. It ignores remaining contacts until every finger lifts.
+A second finger cancels one-finger clicks and releases any active drag. A drag interruption cannot trigger Quick Look. Otherwise, [TwoFingerTapDetector](../Sources/TapInsteadLib/TwoFingerTapDetector.swift) requires two overlapping contacts, less than 250 ms from first contact to final lift, and less than 0.045 normalized movement per finger. The manager also applies the cursor and scroll checks used for clicks. With Finder frontmost, the delegate sends Escape to a focused Quick Look panel, including read-only text previews. Otherwise it sends Space unless editing text.
 
 ### One-finger tap
 

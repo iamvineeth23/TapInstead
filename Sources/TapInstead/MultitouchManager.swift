@@ -20,6 +20,7 @@ class MultitouchManager {
     private var deviceNotifications: [io_iterator_t] = []
     private var tapDetector = TapDetector(tapTimeThreshold: 0.25)
     private let touchLock = NSLock()
+    private let twoFingerTap = TwoFingerTapDetector()
     private var tapDragDetector = TapDragDetector()
     private var suppressUntilLift = false
     private var isEnabled = true
@@ -43,6 +44,7 @@ class MultitouchManager {
 
     fileprivate static var sharedInstance: MultitouchManager?
 
+    var onQuickLook: (() -> Void)?
     var onTapCandidate: ((CGPoint, Bool) -> Void)?
     var onDragLockChanged: ((CGPoint, Bool) -> Void)?
     var onDeviceChange: (() -> Void)?
@@ -205,14 +207,62 @@ class MultitouchManager {
         guard numTouches >= 0, numTouches == 0 || touches != nil else { return }
         let frame = UnsafeBufferPointer(start: touches, count: numTouches)
 
-        if numTouches > 1 || (numTouches == 1 && activeTouch != -1 && activeTouch != frame[0].identifier) {
+        if suppressUntilLift {
+            if numTouches == 0 { suppressUntilLift = false }
+            return
+        }
+
+        // The device also reports approaching and departing fingers. Only actual
+        // contacts (including break-touch movement) participate in a gesture.
+        // Wait for the empty callback to finish, even if only proximity remains.
+        let touching = frame.lazy.filter { (3...5).contains($0.state) }
+        let first = touching.first
+        if !frame.isEmpty && first == nil { return }
+        let count = touching.count
+        let multi = count > 1 || twoFingerTap.suppressesSingleFingerTap
+        if count > 2 || (count == 2 && first?.identifier == touching.last?.identifier)
+            || (multi && (isDragLocked || touchIsSwipe))
+            || (count == 1 && activeTouch != -1 && activeTouch != first?.identifier) {
             suppressUntilLift = true
+            twoFingerTap.reset()
             tapDragDetector.reset()
             releaseDragLock()
             cancelSingleTouchTracking()
+            return
         }
-        if suppressUntilLift {
-            if numTouches == 0 { suppressUntilLift = false }
+
+        if multi {
+            let cursor = CGEvent(source: nil)?.location ?? .zero
+            if !twoFingerTap.suppressesSingleFingerTap {
+                // Include the first finger's original position and time on staggered landings.
+                if activeTouch != -1 {
+                    let start = CGPoint(x: CGFloat(touchStartX), y: CGFloat(touchStartY))
+                    _ = twoFingerTap.process(touches: [SurfaceTouch(identifier: activeTouch, position: start)],
+                                             timestamp: touchStartTimestamp)
+                } else {
+                    touchStartTimestamp = timestamp
+                    tapDetector.touchBegan(at: cursor)
+                }
+                activeTouch = -1
+                tapDragDetector.reset()
+            }
+            _ = tapDetector.touchMoved(to: cursor)
+            let contacts: [SurfaceTouch] = touching.map { touch in
+                let point = touch.normalized.position
+                return SurfaceTouch(identifier: touch.identifier,
+                                    position: CGPoint(x: CGFloat(point.x), y: CGFloat(point.y)),
+                                    lifting: touch.state == 5)
+            }
+            let result = twoFingerTap.process(touches: contacts, timestamp: timestamp)
+            if numTouches == 0 {
+                defer { cancelSingleTouchTracking() }
+                if let swipe = lastSwipeEndTimestamp,
+                   (0..<scrollQuietInterval).contains(touchStartTimestamp - swipe) { return }
+                guard result == .recognized, tapDetector.touchEnded(at: cursor) != nil,
+                      !hasRecentScroll, !hasPhysicalClick(since: timestamp - touchStartTimestamp)
+                else { return }
+                onQuickLook?()
+            }
             return
         }
 
@@ -245,11 +295,7 @@ class MultitouchManager {
             return
         }
 
-        if numTouches == 1 {
-            let touch = frame[0]
-            // Make-touch and touching frames can start a tap. Break-touch frames
-            // can still report movement, but out-of-range frames cannot start one.
-            guard (3...5).contains(touch.state) else { return }
+        if let touch = first {
             // Get cursor position directly from CGEvent (already in correct coordinate space)
             let cgLocation = CGEvent(source: nil)?.location ?? CGPoint.zero
 
@@ -285,6 +331,13 @@ class MultitouchManager {
         }
     }
 
+    private func hasPhysicalClick(since duration: TimeInterval) -> Bool {
+        CGEventSource.buttonState(.hidSystemState, button: .left)
+            || CGEventSource.buttonState(.hidSystemState, button: .right)
+            || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .leftMouseDown) <= duration
+            || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .rightMouseDown) <= duration
+    }
+
     private var hasRecentScroll: Bool {
         CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .scrollWheel) < scrollQuietInterval
             || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .scrollWheel) < scrollQuietInterval
@@ -298,6 +351,7 @@ class MultitouchManager {
     }
 
     private func resetTouchTracking() {
+        twoFingerTap.reset()
         tapDragDetector.reset()
         suppressUntilLift = false
         cancelSingleTouchTracking()
