@@ -58,9 +58,18 @@ class MultitouchManager {
     private var isDragLocked = false
 
     private let cursorPosition: () -> CGPoint
+    private let buttonState: (CGEventSourceStateID, CGMouseButton) -> Bool
+    private let secondsSinceLastEvent: (CGEventSourceStateID, CGEventType) -> CFTimeInterval
 
-    init(cursorPosition: @escaping () -> CGPoint = { CGEvent(source: nil)?.location ?? .zero }) {
+    init(
+        cursorPosition: @escaping () -> CGPoint = { CGEvent(source: nil)?.location ?? .zero },
+        buttonState: @escaping (CGEventSourceStateID, CGMouseButton) -> Bool = CGEventSource.buttonState,
+        secondsSinceLastEvent: @escaping (CGEventSourceStateID, CGEventType) -> CFTimeInterval =
+            CGEventSource.secondsSinceLastEventType
+    ) {
         self.cursorPosition = cursorPosition
+        self.buttonState = buttonState
+        self.secondsSinceLastEvent = secondsSinceLastEvent
         MultitouchManager.sharedInstance = self
     }
 
@@ -334,7 +343,7 @@ class MultitouchManager {
                 } else {
                     if let origin = tapDragDetector.touchMoved(
                         to: cgLocation, threshold: tapDetector.tapMovementThreshold
-                    ), !hasRecentScroll, !CGEventSource.buttonState(.hidSystemState, button: .left) {
+                    ), !hasRecentScroll, !buttonState(.hidSystemState, .left) {
                         isDragLocked = true
                         onDragLockChanged?(origin, true)
                     }
@@ -345,15 +354,15 @@ class MultitouchManager {
     }
 
     private func hasPhysicalClick(since duration: TimeInterval) -> Bool {
-        CGEventSource.buttonState(.hidSystemState, button: .left)
-            || CGEventSource.buttonState(.hidSystemState, button: .right)
-            || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .leftMouseDown) <= duration
-            || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .rightMouseDown) <= duration
+        buttonState(.hidSystemState, .left)
+            || buttonState(.hidSystemState, .right)
+            || secondsSinceLastEvent(.hidSystemState, .leftMouseDown) <= duration
+            || secondsSinceLastEvent(.hidSystemState, .rightMouseDown) <= duration
     }
 
     private var hasRecentScroll: Bool {
-        CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .scrollWheel) < scrollQuietInterval
-            || CGEventSource.secondsSinceLastEventType(.hidSystemState, eventType: .scrollWheel) < scrollQuietInterval
+        secondsSinceLastEvent(.combinedSessionState, .scrollWheel) < scrollQuietInterval
+            || secondsSinceLastEvent(.hidSystemState, .scrollWheel) < scrollQuietInterval
     }
 
     private func releaseDragLock() {

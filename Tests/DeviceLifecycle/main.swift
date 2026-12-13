@@ -1,5 +1,9 @@
 var cursor = CGPoint.zero
-let manager = MultitouchManager(cursorPosition: { cursor })
+let manager = MultitouchManager(
+    cursorPosition: { cursor },
+    buttonState: { _, _ in false },
+    secondsSinceLastEvent: { _, _ in .infinity }
+)
 
 for _ in 0..<100 {
     precondition(manager.refreshConnection(), "The mock external device should start")

@@ -42,6 +42,8 @@ swift test --filter TapDragDetectorTests
 
 The device lifecycle check compiles the production multitouch manager against a mock framework. It verifies that the device stays owned through callback removal and stop, is released after stop, and can restart. It runs without a Magic Mouse or Accessibility access. The manual checklist covers macOS sleep and Bluetooth handling with the real framework.
 
+GitHub Actions runs `./run_tests.sh` on branch pushes and pull requests. Tagged releases run the same workflow and require it to pass before signing, packaging, or publishing.
+
 ## Test Suites
 
 ### TapDetectorTests (22 tests)

@@ -5,11 +5,16 @@ on:
     tags:
       - 'v*'
 
-permissions:
-  contents: write
-
 jobs:
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/test.yml
+
   release:
+    needs: test
+    permissions:
+      contents: write
     runs-on: macos-15
 
     steps:
