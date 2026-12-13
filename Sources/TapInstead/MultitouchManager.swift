@@ -34,12 +34,20 @@ class MultitouchManager {
     private var touchIsSwipe = false
     private var lastSwipeEndTimestamp: TimeInterval?
 
-    private var rightClickThreshold = Preferences.rightClickThreshold
+    private var rightClickThreshold: Float? = Preferences.rightClickThreshold
+    private var twoFingerRightClick = false
 
-    func setRightClickThreshold(_ threshold: Float) {
+    func setClickSettings(twoFingerRightClick: Bool, keepZone: Bool, threshold: Float) {
         touchLock.lock()
         defer { touchLock.unlock() }
-        rightClickThreshold = Preferences.clamp(threshold)
+        self.twoFingerRightClick = twoFingerRightClick
+        rightClickThreshold = twoFingerRightClick && !keepZone ? nil : Preferences.clamp(threshold)
+        tapDragDetector.reset()
+    }
+
+    private var startedInRightZone: Bool {
+        guard let threshold = rightClickThreshold else { return false }
+        return touchStartX > threshold
     }
 
     fileprivate static var sharedInstance: MultitouchManager?
@@ -261,7 +269,11 @@ class MultitouchManager {
                 guard result == .recognized, tapDetector.touchEnded(at: cursor) != nil,
                       !hasRecentScroll, !hasPhysicalClick(since: timestamp - touchStartTimestamp)
                 else { return }
-                onQuickLook?()
+                if twoFingerRightClick {
+                    onTapCandidate?(cursor, true)
+                } else {
+                    onQuickLook?()
+                }
             }
             return
         }
@@ -287,7 +299,7 @@ class MultitouchManager {
                (0..<scrollQuietInterval).contains(touchStartTimestamp - lastSwipeEndTimestamp) {
                 return
             }
-            let isRightClick = touchStartX > rightClickThreshold
+            let isRightClick = startedInRightZone
             if isDragLockAvailable && !isRightClick && !hasRecentScroll {
                 tapDragDetector.arm(at: timestamp)
             }
@@ -308,7 +320,7 @@ class MultitouchManager {
                 tapDetector.touchBegan(at: cgLocation)
                 tapDragDetector.touchBegan(
                     at: cgLocation, timestamp: timestamp,
-                    isPrimary: isDragLockAvailable && touchStartX <= rightClickThreshold
+                    isPrimary: isDragLockAvailable && !startedInRightZone
                 )
             } else if !isDragLocked && !touchIsSwipe {
                 let deltaX = touch.normalized.position.x - touchStartX

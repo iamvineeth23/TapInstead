@@ -57,19 +57,21 @@ The app appears as a mouse icon in the menu bar and starts handling taps when pe
 
 ## Usage
 
-Use the menu bar icon to toggle **Tap to Click**, view the drag-lock status, adjust the **Right Click Zone**, or quit the app.
+Use the menu bar icon to enable or disable TapInstead. Open **Settings…** to customize gestures. Changes apply immediately and persist between launches.
 
-### Quick Look
+### Two-finger tap
 
-Select a file in Finder and tap the Magic Mouse with two fingers to preview it. Tap again with two fingers to close the preview, just like pressing Space.
+With **Quick Look in Finder** (the default), select a file in Finder and tap the Magic Mouse with two fingers to preview it. Tap again with two fingers to close the preview, just like pressing Space.
+
+Choose **Right-click** to use two fingers for a secondary click anywhere. One finger then clicks normally across the whole surface unless you enable **Keep the one-finger right-click zone**.
 
 ### Drag lock
 
-Point at the text or window title bar and tap once on the primary-click side. Touch the primary-click side again within 300 ms, keep your finger on the surface, and move the mouse. Dragging starts after the cursor moves more than five screen points. Lift your finger to release. Turning off tap-to-click or quitting TapInstead also releases the button.
+With **Double-tap to drag** enabled, point at the text or window title bar and tap once on the primary-click side. Touch the primary-click side again within 300 ms, keep your finger on the surface, and move the mouse. Dragging starts after the cursor moves more than five screen points. Lift your finger to release. Turning off tap-to-click or quitting TapInstead also releases the button.
 
 ### Right-click zone
 
-The right-click zone starts 60% of the way across the mouse by default. Choose a starting point from 40% to 90% in the **Right Click Zone** menu. TapInstead remembers the setting between launches.
+The right-click zone starts 60% of the way across the mouse by default. Choose a starting point from 40% to 90% in **Settings…**.
 
 For a value between the menu presets, set the preference directly and restart TapInstead. Values are clamped to 0.1–0.95.
 

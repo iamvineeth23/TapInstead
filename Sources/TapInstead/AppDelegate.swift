@@ -1,11 +1,53 @@
+import SwiftUI
 import Cocoa
 import Carbon.HIToolbox
 import ApplicationServices
 
-class AppDelegate: NSObject, NSApplicationDelegate {
+class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     var statusItem: NSStatusItem?
     var multitouchManager: MultitouchManager?
-    var isEnabled = true
+    private var settingsWindow: NSWindow?
+    @Published var isEnabled = UserDefaults.standard.object(forKey: "enabled") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(isEnabled, forKey: "enabled")
+            statusItem?.menu?.items.first?.state = isEnabled ? .on : .off
+            tapClickGeneration += 1
+            multitouchManager?.setEnabled(isEnabled)
+            if !isEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
+        }
+    }
+    @Published var twoFingerRightClick = UserDefaults.standard.bool(forKey: "twoFingerRightClick") {
+        didSet {
+            UserDefaults.standard.set(twoFingerRightClick, forKey: "twoFingerRightClick")
+            applyClickSettings()
+        }
+    }
+    @Published var keepRightClickZone = UserDefaults.standard.bool(forKey: "keepRightClickZone") {
+        didSet {
+            UserDefaults.standard.set(keepRightClickZone, forKey: "keepRightClickZone")
+            applyClickSettings()
+        }
+    }
+    @Published var threshold = Preferences.rightClickThreshold {
+        didSet {
+            Preferences.rightClickThreshold = threshold
+            applyClickSettings()
+        }
+    }
+    @Published var dragEnabled = UserDefaults.standard.object(forKey: "dragEnabled") as? Bool ?? true {
+        didSet {
+            UserDefaults.standard.set(dragEnabled, forKey: "dragEnabled")
+            multitouchManager?.setDragLockAvailable(dragEnabled && dragEventTap != nil)
+            if !dragEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
+        }
+    }
+
+    private func applyClickSettings() {
+        tapClickGeneration += 1
+        multitouchManager?.setClickSettings(twoFingerRightClick: twoFingerRightClick,
+            keepZone: keepRightClickZone, threshold: threshold)
+    }
+
     private var dragEventTap: CFMachPort?
     private var dragEventTapRunLoopSource: CFRunLoopSource?
     private let dragEventSource: CGEventSource? = {
@@ -33,7 +75,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var hasStartedMultitouch = false
     private var hasRequestedAccessibilityPrompt = false
     private var isShowingAccessibilityInstructions = false
-    private weak var dragLockStatusItem: NSMenuItem?
     private var deviceRefreshTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
@@ -132,17 +173,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         let menu = NSMenu()
 
-        let enabledItem = NSMenuItem(title: "Tap to Click: Enabled", action: #selector(toggleEnabled), keyEquivalent: "")
+        let enabledItem = NSMenuItem(title: "Enable TapInstead", action: #selector(toggleEnabled), keyEquivalent: "")
         enabledItem.state = isEnabled ? .on : .off
         menu.addItem(enabledItem)
 
-        let dragLockItem = NSMenuItem(title: "Drag Lock: Unlocked (Tap, Then Tap and Drag)", action: nil, keyEquivalent: "")
-        dragLockItem.isEnabled = false
-        menu.addItem(dragLockItem)
-        dragLockStatusItem = dragLockItem
-
         menu.addItem(NSMenuItem.separator())
-        menu.addItem(buildRightClickZoneItem())
+        menu.addItem(withTitle: "Settings…", action: #selector(showSettings), keyEquivalent: ",").target = self
 
         menu.addItem(NSMenuItem.separator())
         let accessibilityItem = NSMenuItem(title: "Accessibility Instructions", action: #selector(showAccessibilityInstructions), keyEquivalent: "")
@@ -160,56 +196,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func toggleEnabled() {
         isEnabled.toggle()
-        tapClickGeneration += 1
-        if let menu = statusItem?.menu,
-           let item = menu.items.first {
-            item.state = isEnabled ? .on : .off
-            item.title = isEnabled ? "Tap to Click: Enabled" : "Tap to Click: Disabled"
-        }
-        multitouchManager?.setEnabled(isEnabled)
-        if !isEnabled { finishDrag(at: CGEvent(source: nil)?.location ?? .zero) }
     }
 
-    /// Submenu letting the user pick where the left/right click boundary sits on the mouse surface.
-    private func buildRightClickZoneItem() -> NSMenuItem {
-        let parentItem = NSMenuItem(title: "Right Click Zone", action: nil, keyEquivalent: "")
-        let submenu = NSMenu()
-
-        var choices = Preferences.rightClickThresholdChoices
-        let current = Preferences.rightClickThreshold
-        // Surface a value set outside the app (e.g. via `defaults write`) so it's still selectable.
-        if !choices.contains(current) {
-            choices.append(current)
-            choices.sort()
+    @objc private func showSettings() {
+        if settingsWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(app: self)))
+            window.title = "TapInstead Settings"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            settingsWindow = window
         }
-
-        for choice in choices {
-            let percent = Int((choice * 100).rounded())
-            let item = NSMenuItem(
-                title: "Right side starts at \(percent)%",
-                action: #selector(selectRightClickThreshold(_:)),
-                keyEquivalent: ""
-            )
-            item.target = self
-            item.representedObject = choice
-            item.state = choice == current ? .on : .off
-            submenu.addItem(item)
-        }
-
-        parentItem.submenu = submenu
-        return parentItem
-    }
-
-    @objc func selectRightClickThreshold(_ sender: NSMenuItem) {
-        guard let threshold = sender.representedObject as? Float else { return }
-
-        Preferences.rightClickThreshold = threshold
-        multitouchManager?.setRightClickThreshold(Preferences.rightClickThreshold)
-
-        guard let submenu = sender.menu else { return }
-        for item in submenu.items {
-            item.state = (item.representedObject as? Float) == Preferences.rightClickThreshold ? .on : .off
-        }
+        NSApp.activate(ignoringOtherApps: true)
+        settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
     private var checkingForUpdates = false
@@ -313,8 +312,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let canTransformDragEvents = setUpDragEventTap()
         let manager = MultitouchManager()
         manager.setEnabled(isEnabled)
-        manager.setDragLockAvailable(canTransformDragEvents)
+        manager.setDragLockAvailable(canTransformDragEvents && dragEnabled)
         multitouchManager = manager
+        applyClickSettings()
 
         manager.onTapCandidate = { [weak self] location, isRightClick in
             self?.queueTap { app in
@@ -332,7 +332,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 self.tapClickGeneration += 1
 
                 if isLocked {
-                    guard self.isEnabled, !self.isSleeping, self.dragEventTap != nil,
+                    guard self.isEnabled, self.dragEnabled, !self.isSleeping, self.dragEventTap != nil,
                           !CGEventSource.buttonState(.hidSystemState, button: .left) else { return }
                     self.setDragEventTapEnabled(true)
                     self.isDragButtonDown = self.postDragEvent(.leftMouseDown, at: location)
@@ -343,7 +343,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     } else {
                         self.setDragEventTapEnabled(false)
                     }
-                    self.updateDragLockStatus(isLocked: self.isDragButtonDown)
                 } else {
                     self.finishDrag(at: location)
                 }
@@ -356,10 +355,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         manager.observeDeviceChanges()
         if !isSleeping {
             startDeviceRefresh(for: manager)
-        }
-
-        if !canTransformDragEvents {
-            dragLockStatusItem?.title = "Drag Lock: Unavailable"
         }
     }
 
@@ -581,13 +576,6 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         _ = postDragEvent(.leftMouseUp, at: location, proxy: proxy)
         isDragButtonDown = false
         setDragEventTapEnabled(false)
-        updateDragLockStatus(isLocked: false)
-    }
-
-    private func updateDragLockStatus(isLocked: Bool) {
-        dragLockStatusItem?.title = isLocked
-            ? "Drag Lock: Locked (Lift to Release)"
-            : "Drag Lock: Unlocked (Tap, Then Tap and Drag)"
     }
 }
 

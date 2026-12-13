@@ -110,9 +110,12 @@ For features that interact with hardware, private frameworks, or the Window Serv
 - [ ] Open **Accessibility Instructions**, choose **Close window**, and verify the app stays in the menu bar and the instructions can be reopened.
 - [ ] Tap left side of mouse triggers left-click
 - [ ] Tap right side of mouse triggers right-click
-- [ ] Right-click zone threshold adjusts in menu bar and persists
+- [ ] Open Settings twice and verify a single window. Toggle Enable TapInstead from both the window and menu. Verify they stay in sync and disabled gestures leave physical input intact.
+- [ ] Change the zone boundary in Settings. Verify taps on each side. Select two-finger Right-click and confirm the boundary control dims, the whole surface gives primary taps, and two fingers right-click outside Finder too.
+- [ ] Keep the one-finger zone and verify both ways to right-click. Return to Quick Look and verify the saved boundary. Relaunch and verify all settings persist.
 
 ### Drag Lock
+- [ ] Turn off Double-tap to drag. Confirm double-clicks work without initiating a drag. Re-enable and repeat the drag checks. Disable during a drag via keyboard and verify immediate release.
 - [ ] Tap on the primary side, touch it again within 300 ms, and move the mouse while keeping one finger down. Verify text selection and window dragging.
 - [ ] Lift the second touch and verify the drag ends without an extra click.
 - [ ] Make two stationary taps, a late retouch, a secondary-side tap, and a two-finger tap. Verify none engages drag lock.
@@ -125,7 +128,7 @@ For features that interact with hardware, private frameworks, or the Window Serv
 
 - [ ] With the Magic Mouse connected and idle, let the Mac sleep and wake. Repeat several times and verify TapInstead stays in the menu bar and taps work after each wake.
 - [ ] Turn the Magic Mouse off and on while the Mac stays awake. Verify TapInstead stays running and resumes tap-to-click after reconnecting.
-- [ ] Repeat sleep and disconnect with drag lock active. Verify the synthetic button releases and drag lock shows as unlocked after recovery.
+- [ ] Repeat sleep and disconnect with drag lock active. Verify the synthetic button releases and normal pointer movement resumes after recovery.
 - [ ] If TapInstead disappears, check Console → Crash Reports for a new TapInstead report.
 
 ## Build signing

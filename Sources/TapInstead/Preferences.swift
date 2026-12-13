@@ -8,7 +8,7 @@ enum Preferences {
     /// A tap with normalized x above this value is a right click.
     static let defaultRightClickThreshold: Float = 0.6
 
-    /// Values offered in the menu bar. Custom values set via `defaults write` are also honoured.
+    /// Values offered in Settings. Custom values set via `defaults write` are also honoured.
     static let rightClickThresholdChoices: [Float] = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
 
     static let minRightClickThreshold: Float = 0.1
