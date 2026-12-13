@@ -54,6 +54,7 @@ class MultitouchManager {
     var onTapCandidate: ((CGPoint, Bool) -> Void)?
     var onDragLockChanged: ((CGPoint, Bool) -> Void)?
     var onDeviceChange: (() -> Void)?
+    var hasExternalDevice: Bool { !devices.isEmpty }
     var isObservingDeviceChanges: Bool { notificationPort != nil }
     private var isDragLocked = false
 
@@ -122,7 +123,7 @@ class MultitouchManager {
             externalDeviceIDs = currentIDs
         }
         start()
-        return !devices.isEmpty
+        return hasExternalDevice
     }
 
     private func externalMultitouchDeviceIDs() -> Set<UInt64>? {

@@ -27,8 +27,9 @@ SwiftPM runs 51 tests across seven suites in [`Tests/TapInsteadTests`](../Tests/
 | `AppEventDecisionsTests` | 3 | Quick Look focus and role decisions, drag-event routing, and transformed event fields |
 | `GitHubReleaseTests` | 5 | Update eligibility, download versus release-page links, confirmation, and browser-open failure handling |
 
-The [native harness](../Tests/DeviceLifecycle/) compiles `MultitouchManager`, `AppDelegate`, and `SettingsView` with a mock multitouch framework. It runs without a Magic Mouse or Accessibility permission and checks:
+The [native harness](../Tests/DeviceLifecycle/) compiles `MultitouchManager`, `AppDelegate`, and the SwiftUI views with a mock multitouch framework. It runs without a Magic Mouse or Accessibility permission and checks:
 
+- Troubleshooting results for missing permission, pending startup, disconnected devices, disabled gestures, and unavailable drag events.
 - Device ownership through callback removal and stop, release after stop, and restart across 100 cycles.
 - Gesture routing for Quick Look, right-click settings, disabled two-finger taps, and a slider setting change during tap-and-drag.
 - Delegate setter and reset wiring, including persistence, manager calls, menu state, and drag release on disable.
@@ -53,7 +54,9 @@ Use a packaged app and a Magic Mouse for live input, Accessibility, and Window S
 - [ ] Open **Settings** from the menu and verify **Enable TapInstead** updates its checkmark when toggled.
 - [ ] Choose **Quit TapInstead** and verify the app exits.
 - [ ] Launch without Accessibility permission and verify the app prompts for access. Grant permission and verify tap-to-click starts.
-- [ ] Open **Accessibility Instructions**, choose **Close window**, and verify the app stays in the menu bar and the instructions can be reopened.
+- [ ] Open **Troubleshoot** without permission. Verify Accessibility shows **Not granted** and device and drag checks show **Not checked**. Use **Open System Settings**, grant access, and choose **Check again**. Verify the permission status changes and the settings button disappears.
+- [ ] With TapInstead enabled and a Magic Mouse connected, verify all checks pass while idle. Disable TapInstead or disconnect the mouse and choose **Check again**. Verify the affected row changes without modifying settings or restarting input.
+- [ ] Verify reopening **Troubleshoot** refreshes a single window. Choose **Close** and verify TapInstead stays in the menu bar.
 - [ ] With the one-finger right-click zone enabled, tap each side of the mouse and verify it produces the expected left or right click.
 - [ ] Scroll a document and lift your finger at the end of the scroll. Verify the lift does not produce a click.
 - [ ] Change the zone size, select two-finger Right Click, keep the one-finger zone, and disable drag and TapInstead. Click Reset to default. Verify the app and drag are enabled, Quick Look is selected, and the zone is 40%. Relaunch and verify persistence. Switch to two-finger Right Click and verify the keep-zone checkbox is cleared.

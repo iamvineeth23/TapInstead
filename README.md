@@ -37,9 +37,8 @@ Use the menu bar icon to toggle tap-to-click or customize gestures in **Settings
 
 ### Taps do not register
 
-- Confirm that the Magic Mouse is connected in **System Settings → Bluetooth** and that the pointer responds.
-- Check that **Tap to Click** is enabled in the TapInstead menu.
-- Check the app's permission in **Privacy & Security**. If it stopped working after a rebuild, remove the old entry and add the current `TapInstead.app` again.
+- Confirm under **Menu → Troubleshoot** if all checks are passed.
+- Check the app's permission in **Privacy & Security**. Remove the app from **Device Control and Data Access** and add it back again.
 
 ## Privacy and compatibility
 

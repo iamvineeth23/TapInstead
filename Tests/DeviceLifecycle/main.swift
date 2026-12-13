@@ -10,7 +10,9 @@ let manager = MultitouchManager(
 
 for _ in 0..<100 {
     precondition(manager.refreshConnection(), "The mock external device should start")
+    precondition(manager.hasExternalDevice)
     manager.stop()
+    precondition(!manager.hasExternalDevice)
     precondition(mockDeviceWasReleased(), "The device should be released after stop")
 
     manager.stop()
@@ -18,6 +20,20 @@ for _ in 0..<100 {
 }
 
 print("100 device lifecycle cycles passed")
+
+func checkDiagnostics(trusted: Bool, enabled: Bool, connected: Bool?, drag: Bool, expected: [Bool?]) {
+    let report = TroubleshootingReport(trusted: trusted, enabled: enabled, connected: connected, dragTapValid: drag)
+    precondition(report.checks.map { $0.passed } == expected)
+    precondition((report.guidance == "All checks passed.") == expected.allSatisfy { $0 == true })
+}
+
+// Permission can be revoked while the manager still holds a device registration.
+checkDiagnostics(trusted: false, enabled: true, connected: true, drag: true, expected: [false, nil, true, nil])
+checkDiagnostics(trusted: true, enabled: true, connected: nil, drag: false, expected: [true, nil, true, nil])
+checkDiagnostics(trusted: true, enabled: false, connected: false, drag: true, expected: [true, false, false, true])
+checkDiagnostics(trusted: true, enabled: true, connected: true, drag: false, expected: [true, true, true, false])
+checkDiagnostics(trusted: true, enabled: true, connected: true, drag: true, expected: [true, true, true, true])
+print("Troubleshooting checks passed")
 
 func frame(_ ids: [Int32], _ timestamp: Double, states: [Int32] = []) {
     let contacts = ids.enumerated().map { index, id -> MTTouch in

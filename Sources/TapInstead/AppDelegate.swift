@@ -126,7 +126,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
     }()
     private var hasStartedMultitouch = false
     private var hasRequestedAccessibilityPrompt = false
-    private var isShowingAccessibilityInstructions = false
+    private var troubleshootWindow: NSWindow?
     private var deviceRefreshTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
     private var isSleeping = false
@@ -149,22 +149,31 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         ensureAccessibilityAndStart()
     }
 
-    @objc func showAccessibilityInstructions() {
-        guard !isShowingAccessibilityInstructions else { return }
-        isShowingAccessibilityInstructions = true
-        defer { isShowingAccessibilityInstructions = false }
-        let alert = NSAlert()
-        alert.messageText = "Accessibility Permission Required"
-        alert.informativeText = "TapInstead needs accessibility permissions to simulate clicks.\n\nPlease grant permission in:\nSystem Settings > Privacy & Security > Accessibility\n\nAfter enabling, return to TapInstead. The app will begin working as soon as permission is granted."
-        alert.alertStyle = .warning
-        alert.addButton(withTitle: "Open System Settings")
-        alert.addButton(withTitle: "Close window")
-
-        NSApp.activate(ignoringOtherApps: true)
-        let response = alert.runModal()
-        if response == .alertFirstButtonReturn {
-            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!)
+    @objc private func showTroubleshoot() {
+        let report = TroubleshootingReport(
+            trusted: AXIsProcessTrusted(),
+            enabled: isEnabled,
+            connected: multitouchManager?.hasExternalDevice,
+            dragTapValid: dragEventTap.map { CFMachPortIsValid($0) } ?? false
+        )
+        let view = TroubleshootView(report: report, rerun: { [weak self] in
+            self?.showTroubleshoot()
+        }, close: { [weak self] in
+            self?.troubleshootWindow?.close()
+        })
+        let controller = NSHostingController(rootView: view)
+        if let window = troubleshootWindow {
+            window.contentViewController = controller
+        } else {
+            let window = NSWindow(contentViewController: controller)
+            window.title = "Troubleshoot TapInstead"
+            window.styleMask = [.titled, .closable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            troubleshootWindow = window
         }
+        NSApp.activate(ignoringOtherApps: true)
+        troubleshootWindow?.makeKeyAndOrderFront(nil)
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -234,9 +243,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, ObservableObject {
         menu.addItem(withTitle: "Settings", action: #selector(showSettings), keyEquivalent: ",").target = self
 
         menu.addItem(NSMenuItem.separator())
-        let accessibilityItem = NSMenuItem(title: "Accessibility Instructions", action: #selector(showAccessibilityInstructions), keyEquivalent: "")
-        accessibilityItem.target = self
-        menu.addItem(accessibilityItem)
+        menu.addItem(withTitle: "Troubleshoot", action: #selector(showTroubleshoot), keyEquivalent: "").target = self
 
         menu.addItem(NSMenuItem.separator())
         menu.addItem(NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates(_:)), keyEquivalent: ""))
