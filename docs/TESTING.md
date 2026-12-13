@@ -94,6 +94,8 @@ Use a tag in the form `vMAJOR.MINOR.PATCH` that exactly matches `CFBundleShortVe
 
 The Actions repository variable `APPLE_SIGNING_IDENTITY` must match the SHA-1 fingerprint of the certificate in the base64-encoded PKCS#12 export. Store that export (including the private key) in `APPLE_CERTIFICATE_BASE64` and its password in `APPLE_CERTIFICATE_PASSWORD` as Actions secrets.
 
+Before compiling, the release job checks the exact identity in its temporary keychain. A missing identity should stop the job. If the identity exists but fails validation, the job verifies and imports Apple’s WWDR G3 intermediate and retries once. Signing must still fail if the identity remains invalid.
+
 To build the DMG locally, put `dmgbuild` 1.6.5 on `PATH` and run `./build.sh --dmg`. Run `hdiutil verify build/TapInstead.dmg`, then open the image and verify that you can drag TapInstead to Applications.
 
 For a certificate-signed DMG, run the following against the mounted app and compare the SHA-1 fingerprint with the configured identity.

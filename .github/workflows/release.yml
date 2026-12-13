@@ -56,17 +56,49 @@ jobs:
           umask 077
           cert="$RUNNER_TEMP/signing.p12"
           export SIGNING_KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
-          trap 'rm -f "$cert"; security delete-keychain "$SIGNING_KEYCHAIN" || true' EXIT
+          original=$(security list-keychains -d user | sed -E 's/^[[:space:]]*"//; s/"$//')
+          keychains=()
+          while IFS= read -r path; do
+            keychains+=("$path")
+          done <<< "$original"
+          cleanup() {
+            rm -f "$cert"
+            security list-keychains -d user -s "${keychains[@]}" || true
+            security delete-keychain "$SIGNING_KEYCHAIN" || true
+          }
+          trap cleanup EXIT
           password=$(openssl rand -hex 32)
           security create-keychain -p "$password" "$SIGNING_KEYCHAIN"
           security unlock-keychain -p "$password" "$SIGNING_KEYCHAIN"
+          security list-keychains -d user -s "$SIGNING_KEYCHAIN" "${keychains[@]}"
           printf '%s' "$APPLE_CERTIFICATE_BASE64" | base64 -D > "$cert"
           security import "$cert" -k "$SIGNING_KEYCHAIN" -f pkcs12 \
             -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
           security set-key-partition-list -S apple-tool:,apple:,codesign: \
-            -s -k "$password" "$SIGNING_KEYCHAIN"
+            -s -k "$password" "$SIGNING_KEYCHAIN" >/dev/null
           rm -f "$cert"
           unset APPLE_CERTIFICATE_BASE64 APPLE_CERTIFICATE_PASSWORD password
+
+          # A successful PKCS#12 import alone doesn't establish a usable signing identity.
+          has_identity() {
+            security find-identity "$@" -p codesigning "$SIGNING_KEYCHAIN" |
+              awk -v sha="$SIGNING_IDENTITY" 'toupper($2) == toupper(sha) { found=1 } END { exit !found }'
+          }
+          if ! has_identity -v; then
+            if ! has_identity; then
+              echo "::error::No matching signing identity. Check APPLE_SIGNING_IDENTITY and export the certificate with its private key in APPLE_CERTIFICATE_BASE64."
+              exit 1
+            fi
+            # The runner may lack the intermediate for Apple Development certificates.
+            intermediate="$RUNNER_TEMP/AppleWWDRCAG3.cer"
+            curl -fsS --retry 3 https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer -o "$intermediate"
+            echo "dcf21878c77f4198e4b4614f03d696d89c66c66008d4244e1b99161aac91601f  $intermediate" | shasum -a 256 -c -
+            security import "$intermediate" -k "$SIGNING_KEYCHAIN"
+            if ! has_identity -v; then
+              echo "::error::The configured identity is invalid for code signing. Check certificate expiration and the issuer chain."
+              exit 1
+            fi
+          fi
           umask 022
           ./build.sh --dmg
 
