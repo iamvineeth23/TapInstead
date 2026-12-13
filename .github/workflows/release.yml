@@ -22,8 +22,34 @@ jobs:
           "$RUNNER_TEMP/dmgbuild/bin/python" -m pip install dmgbuild==1.6.5
           echo "$RUNNER_TEMP/dmgbuild/bin" >> "$GITHUB_PATH"
 
-      - name: Build application and disk image
-        run: bash build.sh --dmg
+      - name: Sign application and build disk image
+        shell: bash
+        env:
+          APPLE_CERTIFICATE_BASE64: ${{ secrets.APPLE_CERTIFICATE_BASE64 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          SIGNING_IDENTITY: ${{ vars.APPLE_SIGNING_IDENTITY }}
+        run: |
+          set -euo pipefail
+          : "${SIGNING_IDENTITY:?Set APPLE_SIGNING_IDENTITY in Actions variables}"
+          : "${APPLE_CERTIFICATE_BASE64:?Missing signing certificate}"
+          : "${APPLE_CERTIFICATE_PASSWORD:?Missing certificate password}"
+
+          umask 077
+          cert="$RUNNER_TEMP/signing.p12"
+          export SIGNING_KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          trap 'rm -f "$cert"; security delete-keychain "$SIGNING_KEYCHAIN" || true' EXIT
+          password=$(openssl rand -hex 32)
+          security create-keychain -p "$password" "$SIGNING_KEYCHAIN"
+          security unlock-keychain -p "$password" "$SIGNING_KEYCHAIN"
+          printf '%s' "$APPLE_CERTIFICATE_BASE64" | base64 -D > "$cert"
+          security import "$cert" -k "$SIGNING_KEYCHAIN" -f pkcs12 \
+            -P "$APPLE_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: \
+            -s -k "$password" "$SIGNING_KEYCHAIN"
+          rm -f "$cert"
+          unset APPLE_CERTIFICATE_BASE64 APPLE_CERTIFICATE_PASSWORD password
+          umask 022
+          ./build.sh --dmg
 
       - name: Package source code
         run: git archive --format=zip --prefix=TapInstead/ --output=build/TapInstead-macOS.zip HEAD
